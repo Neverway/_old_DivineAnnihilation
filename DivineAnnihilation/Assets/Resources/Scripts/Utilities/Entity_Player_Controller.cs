@@ -58,6 +58,7 @@ public class Entity_Player_Controller : MonoBehaviour
 	    else if (Input.GetButton("MoveDown") || Input.GetAxisRaw("MoveDown") >= 0.01f) linearController.velocity.y = -linearController.speed;
 	    else linearController.velocity.y = 0;
 	    
+	    if (!animator) return;
 	    animator.SetFloat("MoveX", linearController.velocity.x);
 	    animator.SetFloat("MoveY", linearController.velocity.y);
     }
