@@ -15,6 +15,8 @@ public class Entity_Player_Controller : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [SerializeField] private float walkSpeed;
+    [SerializeField] private float sprintSpeed;
 
 
     //=-----------------=
@@ -58,6 +60,11 @@ public class Entity_Player_Controller : MonoBehaviour
 	    else if (Input.GetButton("MoveDown") || Input.GetAxisRaw("MoveDown") >= 0.01f) linearController.velocity.y = -linearController.speed;
 	    else linearController.velocity.y = 0;
 	    
+	    // Sprinting
+	    if (Input.GetButton("Action")) linearController.speed = sprintSpeed;
+	    else if (Input.GetButtonUp("Action")) linearController.speed = walkSpeed;
+	    
+	    // Animations
 	    if (!animator) return;
 	    animator.SetFloat("MoveX", linearController.velocity.x);
 	    animator.SetFloat("MoveY", linearController.velocity.y);
