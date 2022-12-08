@@ -98,7 +98,7 @@ public class Entity_AI_Controller : MonoBehaviour
 	    // Switch to walk speed as we get closer to target
 	    else linearController.speed = walkSpeed;
 	    // Move if far enough away from target
-	    if (targetDistance > stoppingDistance) linearController.velocity = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position).normalized;
+	    if (targetDistance > stoppingDistance) linearController.velocity = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position);
 	    // Stop when in range
 	    else linearController.velocity = new Vector2(0, 0);
     }
