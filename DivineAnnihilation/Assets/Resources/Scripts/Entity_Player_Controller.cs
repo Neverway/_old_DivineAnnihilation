@@ -28,7 +28,6 @@ public class Entity_Player_Controller : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Linear_Controller_2D linearController;
-    private Animator animator;
 
 
     //=-----------------=
@@ -37,7 +36,6 @@ public class Entity_Player_Controller : MonoBehaviour
     private void Start()
     {
 	    linearController = GetComponent<Linear_Controller_2D>();
-	    animator = gameObject.GetComponent<Animator>();
     }
 
     private void Update()
@@ -63,11 +61,6 @@ public class Entity_Player_Controller : MonoBehaviour
 	    // Sprinting
 	    if (Input.GetButton("Action")) linearController.speed = sprintSpeed;
 	    else if (Input.GetButtonUp("Action")) linearController.speed = walkSpeed;
-	    
-	    // Animations
-	    if (!animator) return;
-	    animator.SetFloat("MoveX", linearController.velocity.x);
-	    animator.SetFloat("MoveY", linearController.velocity.y);
     }
     
     
