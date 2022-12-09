@@ -199,14 +199,15 @@ GameObject:
   m_Component:
   - component: {fileID: 603448842}
   - component: {fileID: 603448849}
+  - component: {fileID: 603448845}
   - component: {fileID: 603448848}
   - component: {fileID: 603448847}
   - component: {fileID: 603448846}
-  - component: {fileID: 603448845}
+  - component: {fileID: 603448850}
   - component: {fileID: 603448844}
   - component: {fileID: 603448843}
   m_Layer: 0
-  m_Name: Fox (3)
+  m_Name: Sam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -267,12 +268,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34392b44a5a9b2a9a8659842bb2c5d8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 7
+  walkSpeed: 2
+  sprintSpeed: 2.5
   target: {fileID: 1570497549}
   nextWaypointDistance: 3
-  slowdownDistance: 3.5
-  stoppingDistance: 2.6
+  slowdownDistance: 5
+  stoppingDistance: 3
 --- !u!95 &603448845
 Animator:
   serializedVersion: 4
@@ -309,7 +310,6 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   invertHorizontalAxis: 0
   invertVerticalAxis: 0
-  useBuiltInAnimationTags: 1
 --- !u!50 &603448847
 Rigidbody2D:
   serializedVersion: 4
@@ -409,6 +409,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &603448850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603448841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26783c8c44c99a399b2cd70e5f60ff41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  faceDirection: {x: 0, y: 0}
+  idleDirection: {x: 0, y: 0}
+  linkDirectionToMovement: 1
 --- !u!1 &605985541
 GameObject:
   m_ObjectHideFlags: 0
@@ -1429,11 +1444,12 @@ GameObject:
   m_Component:
   - component: {fileID: 1216518047}
   - component: {fileID: 1216518048}
+  - component: {fileID: 1216518053}
   - component: {fileID: 1216518051}
   - component: {fileID: 1216518050}
   - component: {fileID: 1216518049}
+  - component: {fileID: 1216518054}
   - component: {fileID: 1216518052}
-  - component: {fileID: 1216518053}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -1525,7 +1541,6 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   invertHorizontalAxis: 0
   invertVerticalAxis: 0
-  useBuiltInAnimationTags: 1
 --- !u!50 &1216518050
 Rigidbody2D:
   serializedVersion: 4
@@ -1607,6 +1622,21 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &1216518054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216518046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26783c8c44c99a399b2cd70e5f60ff41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  faceDirection: {x: 0, y: 0}
+  idleDirection: {x: 0, y: 0}
+  linkDirectionToMovement: 1
 --- !u!1 &1233866436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2167,14 +2197,15 @@ GameObject:
   m_Component:
   - component: {fileID: 1570497549}
   - component: {fileID: 1570497556}
+  - component: {fileID: 1570497552}
   - component: {fileID: 1570497555}
   - component: {fileID: 1570497554}
   - component: {fileID: 1570497553}
-  - component: {fileID: 1570497552}
+  - component: {fileID: 1570497557}
   - component: {fileID: 1570497551}
   - component: {fileID: 1570497550}
   m_Layer: 0
-  m_Name: Fox (2)
+  m_Name: Casey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2235,12 +2266,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34392b44a5a9b2a9a8659842bb2c5d8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 7
+  walkSpeed: 2
+  sprintSpeed: 2.5
   target: {fileID: 1590069818}
   nextWaypointDistance: 3
-  slowdownDistance: 3.5
-  stoppingDistance: 2.6
+  slowdownDistance: 5
+  stoppingDistance: 3
 --- !u!95 &1570497552
 Animator:
   serializedVersion: 4
@@ -2277,7 +2308,6 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   invertHorizontalAxis: 0
   invertVerticalAxis: 0
-  useBuiltInAnimationTags: 1
 --- !u!50 &1570497554
 Rigidbody2D:
   serializedVersion: 4
@@ -2377,6 +2407,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &1570497557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570497548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26783c8c44c99a399b2cd70e5f60ff41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  faceDirection: {x: 0, y: 0}
+  idleDirection: {x: 0, y: 0}
+  linkDirectionToMovement: 1
 --- !u!1 &1590069817
 GameObject:
   m_ObjectHideFlags: 0
@@ -2387,14 +2432,15 @@ GameObject:
   m_Component:
   - component: {fileID: 1590069818}
   - component: {fileID: 1590069824}
+  - component: {fileID: 1590069820}
   - component: {fileID: 1590069823}
   - component: {fileID: 1590069822}
   - component: {fileID: 1590069821}
-  - component: {fileID: 1590069820}
+  - component: {fileID: 1590069826}
   - component: {fileID: 1590069819}
   - component: {fileID: 1590069825}
   m_Layer: 0
-  m_Name: Fox (1)
+  m_Name: Miyu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2427,12 +2473,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34392b44a5a9b2a9a8659842bb2c5d8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 7
+  walkSpeed: 2
+  sprintSpeed: 2.5
   target: {fileID: 1216518047}
   nextWaypointDistance: 3
-  slowdownDistance: 3.5
-  stoppingDistance: 2.6
+  slowdownDistance: 5
+  stoppingDistance: 3
 --- !u!95 &1590069820
 Animator:
   serializedVersion: 4
@@ -2469,7 +2515,6 @@ MonoBehaviour:
   velocity: {x: 0, y: 0}
   invertHorizontalAxis: 0
   invertVerticalAxis: 0
-  useBuiltInAnimationTags: 1
 --- !u!50 &1590069822
 Rigidbody2D:
   serializedVersion: 4
@@ -2597,6 +2642,21 @@ MonoBehaviour:
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
+--- !u!114 &1590069826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590069817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26783c8c44c99a399b2cd70e5f60ff41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  faceDirection: {x: 0, y: 0}
+  idleDirection: {x: 0, y: 0}
+  linkDirectionToMovement: 1
 --- !u!1 &1659164872
 GameObject:
   m_ObjectHideFlags: 0

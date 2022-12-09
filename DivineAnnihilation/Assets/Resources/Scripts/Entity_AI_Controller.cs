@@ -30,7 +30,7 @@ public class Entity_AI_Controller : MonoBehaviour
     //=-----------------=
     private Path path;
     private int currentWaypoint = 0;
-    private bool reachedEndOfPath = false;
+    //private bool reachedEndOfPath = false;
     private float targetDistance;
     
     
@@ -59,10 +59,10 @@ public class Entity_AI_Controller : MonoBehaviour
 	    if (path == null) return;
 		if (currentWaypoint >= path.vectorPath.Count)
 		{
-			reachedEndOfPath = true;
+			//reachedEndOfPath = true;
 			return;
 		}
-		else reachedEndOfPath = false;
+		//else reachedEndOfPath = false;
 
 		// Get distance to target
 		targetDistance = Vector2.Distance(gameObject.transform.position, target.position);

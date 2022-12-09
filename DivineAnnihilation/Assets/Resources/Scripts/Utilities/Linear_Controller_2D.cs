@@ -13,7 +13,6 @@ public class Linear_Controller_2D : MonoBehaviour
     public Vector2 velocity;
     [SerializeField] private bool invertHorizontalAxis;
     [SerializeField] private bool invertVerticalAxis;
-    [SerializeField] private bool useBuiltInAnimationTags;
     
 
     //=-----------------=
@@ -27,7 +26,6 @@ public class Linear_Controller_2D : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Rigidbody2D entityRigidbody;
-    private Animator animator;
     
 
 
@@ -37,17 +35,10 @@ public class Linear_Controller_2D : MonoBehaviour
     private void Start()
     {
 	    entityRigidbody = GetComponent<Rigidbody2D>();
-	    animator = gameObject.GetComponent<Animator>();
     }
 
     private void Update()
     {
-	    // Animations
-	    if (!animator || !useBuiltInAnimationTags) return;
-	    animator.SetFloat("MoveX", velocity.x);
-	    animator.SetFloat("MoveY", velocity.y);
-	    if (velocity.x != 0) animator.SetFloat("LastX", velocity.x);
-	    if (velocity.y != 0) animator.SetFloat("LastY", velocity.y);
     }
 
     private void FixedUpdate()
