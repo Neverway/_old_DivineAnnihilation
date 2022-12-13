@@ -3,7 +3,8 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Linear_Controller_2D))]
 public class Entity_Animator : MonoBehaviour
 {
     //=-----------------=

@@ -10,6 +10,8 @@
 using Pathfinding;
 using UnityEngine;
 
+[RequireComponent(typeof(Linear_Controller_2D))]
+[RequireComponent(typeof(Seeker))]
 public class Entity_AI_Controller : MonoBehaviour
 {
     //=-----------------=
