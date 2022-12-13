@@ -423,7 +423,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
-  idleDirection: {x: 0, y: 0}
   linkDirectionToMovement: 1
 --- !u!1 &605985541
 GameObject:
@@ -1453,6 +1452,7 @@ GameObject:
   - component: {fileID: 1216518052}
   - component: {fileID: 1216518056}
   - component: {fileID: 1216518055}
+  - component: {fileID: 1216518057}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -1598,7 +1598,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216518046}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1c3fb3dee95c25538c514165d19568b, type: 3}
   m_Name: 
@@ -1638,7 +1638,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
-  idleDirection: {x: 0, y: 0}
   linkDirectionToMovement: 1
 --- !u!114 &1216518055
 MonoBehaviour:
@@ -1686,6 +1685,22 @@ MonoBehaviour:
   nextWaypointDistance: 3
   slowdownDistance: 5
   stoppingDistance: 3
+--- !u!114 &1216518057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216518046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ed8fe4fa50fec8b83597c87011588b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dodgeMovementSpeed: 16
+  dodgeAirtimeDuration: 0.3
+  dodgeCooldownDuration: 1.3
+  dodgeOnCooldown: 0
 --- !u!1 &1233866436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2553,7 +2568,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
-  idleDirection: {x: 0, y: 0}
   linkDirectionToMovement: 1
 --- !u!1 &1590069817
 GameObject:
@@ -2788,7 +2802,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
-  idleDirection: {x: 0, y: 0}
   linkDirectionToMovement: 1
 --- !u!1 &1659164872
 GameObject:

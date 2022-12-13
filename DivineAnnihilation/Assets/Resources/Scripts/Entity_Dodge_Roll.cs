@@ -28,12 +28,15 @@ public class Entity_Dodge_Roll : MonoBehaviour
     // Private Variables
     //=-----------------=
     private Vector2 dodgeMovement;
-    private float BLastTapTime = 0;     // The time that has passed since the last time the [B]/[Action] button was pressed
+    private float ActionLastTapTime = 0;     // The time that has passed since the last time the [B]/[Action] button was pressed
     
     
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    private Entity_Animator entityAnimator;
+    private Linear_Controller_2D linearController;
+    private Entity_Player_Controller playerController;
 
 
     //=-----------------=
@@ -41,17 +44,42 @@ public class Entity_Dodge_Roll : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	
+	    entityAnimator = gameObject.GetComponent<Entity_Animator>();
+	    linearController = gameObject.GetComponent<Linear_Controller_2D>();
+	    playerController = gameObject.GetComponent<Entity_Player_Controller>();
     }
 
-    private void FixedUpdate()
+    private IEnumerator DodgeRoll()
     {
-	
+	    yield return new WaitForSeconds(dodgeAirtimeDuration);
+	    dodgeMovement = new Vector2(0,0);
+	    linearController.velocity = new Vector2(0, 0);
+	    dodgeOnCooldown = true;
+	    yield return new WaitForSeconds(dodgeCooldownDuration);
+	    dodgeOnCooldown = false;
     }
 
     private void Update()
     {
-	
+	    // Roll
+	    if (!Input.GetButtonDown("Action") || dodgeMovement.x != 0 || dodgeMovement.y != 0 || dodgeOnCooldown) return;
+	    if((Time.time - ActionLastTapTime) < tapSpeed)
+	    { 
+		    print("WOW!");
+		    StartCoroutine(DodgeRoll());
+		    /*
+		    if (Entity_Animator.idleDirection.y <= -0.1) dodgeMovement.y = -15;
+		    else if (Entity_Animator.idleDirection.y >= 0.1) dodgeMovement.y = 15;
+		    if (Entity_Animator.idleDirection.x <= -0.1) dodgeMovement.x = -15;
+		    else if (Entity_Animator.idleDirection.x >= 0.1) dodgeMovement.x = 15;
+		    */
+		    dodgeMovement = new Vector2(0, 29);
+		    linearController.velocity = dodgeMovement;
+	    }
+	    
+	    
+	    
+	    ActionLastTapTime = Time.time;
     }
     
     //=-----------------=

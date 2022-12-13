@@ -11,7 +11,7 @@ public class Entity_Animator : MonoBehaviour
     // Public Variables
     //=-----------------=
     public Vector2 faceDirection;
-    public Vector2 idleDirection;
+    public static Vector2 idleDirection;
     [SerializeField] private bool linkDirectionToMovement;
     
 
