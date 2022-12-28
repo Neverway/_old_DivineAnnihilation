@@ -44,6 +44,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Entity
+    uniqueID: 1882530071
+    locked: 0
   - name: Mask
     uniqueID: 2899975867
+    locked: 0
+  - name: Trigger
+    uniqueID: 1566509075
+    locked: 0
+  - name: UI
+    uniqueID: 3935240453
     locked: 0
