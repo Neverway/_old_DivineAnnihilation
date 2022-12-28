@@ -11,10 +11,10 @@ TagManager:
   - 
   - Water
   - UI
-  - Tiggers
-  - 
-  - 
-  - 
+  - Trigger
+  - Grounded Collider
+  - Collider
+  - Aerial Collider
   - 
   - 
   - 
@@ -38,6 +38,12 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Tiles
+    uniqueID: 2770246807
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Mask
+    uniqueID: 2899975867
     locked: 0
