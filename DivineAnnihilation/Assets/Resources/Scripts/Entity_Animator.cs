@@ -72,5 +72,9 @@ public class Entity_Animator : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void Play(string _stateName)
+    {
+	    animator.Play(_stateName);
+    }
 }
 
