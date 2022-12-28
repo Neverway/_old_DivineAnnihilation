@@ -1557,7 +1557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
-  linkFacingToMovement: 0
+  linkFacingToMovement: 1
 --- !u!95 &670638952
 Animator:
   serializedVersion: 4
