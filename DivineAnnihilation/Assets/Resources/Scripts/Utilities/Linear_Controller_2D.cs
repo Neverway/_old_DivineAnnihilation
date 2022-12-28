@@ -1,4 +1,4 @@
-//=========== Written by Arthur W. Sheldon AKA Lizband_UCC ====================
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
 using UnityEngine;
 

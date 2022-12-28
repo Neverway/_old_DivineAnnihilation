@@ -32,7 +32,7 @@ public class Entity_Movement : MonoBehaviour
 	    linearController = GetComponent<Linear_Controller_2D>();
 	    
 	    // Set entity initial move speed to walking
-	    linearController.speed = walkSpeed;
+	    SetMoveSpeed(walkSpeed);
     }
 
     private void Update()
@@ -48,5 +48,9 @@ public class Entity_Movement : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void SetMoveSpeed(float _moveSpeed)
+    {
+	    linearController.speed = _moveSpeed;
+    }
 }
 
