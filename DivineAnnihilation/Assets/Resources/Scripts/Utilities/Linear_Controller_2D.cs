@@ -1,6 +1,5 @@
 //=========== Written by Arthur W. Sheldon AKA Lizband_UCC ====================
 
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
