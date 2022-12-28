@@ -11,6 +11,7 @@ public class Entity_Animator : MonoBehaviour
     //=-----------------=
     [SerializeField] private Vector2 faceDirection;
     [SerializeField] private bool linkFacingToMovement = true;
+    [SerializeField] private Transform faceTarget;
 
 
     //=-----------------=
@@ -39,6 +40,13 @@ public class Entity_Animator : MonoBehaviour
 	    // Async Animation
 	    if (!linkFacingToMovement)
 	    {
+		    // If a faceTarget is set, set faceDirection to faceTarget
+		    if (faceTarget)
+		    {
+			    faceDirection = new Vector2(
+				    (transform.position.x-faceTarget.position.x)*-1, 
+				    (transform.position.y-faceTarget.position.y)*-1);
+		    }
 		    // If entity is moving, write face direction to animator move
 		    if (entityMovement.moveDirection.x != 0 || entityMovement.moveDirection.y != 0)
 		    {
