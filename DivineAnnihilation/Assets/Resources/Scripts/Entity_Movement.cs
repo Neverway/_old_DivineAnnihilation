@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
 using UnityEngine;
 
@@ -10,9 +10,7 @@ public class Entity_Movement : MonoBehaviour
     //=-----------------=
     public float walkSpeed = 3.5f;
     public float sprintSpeed = 7f;
-    [SerializeField] private Vector2 moveDirection;
-    //[SerializeField] private Vector2 faceDirection;
-    //[SerializeField] private bool linkFacingToMovement;
+    public Vector2 moveDirection;
 
 
     //=-----------------=
@@ -40,7 +38,6 @@ public class Entity_Movement : MonoBehaviour
     private void Update()
     {
 	    linearController.velocity = moveDirection;
-	    //if (linkFacingToMovement) faceDirection = moveDirection;
     }
     
     //=-----------------=

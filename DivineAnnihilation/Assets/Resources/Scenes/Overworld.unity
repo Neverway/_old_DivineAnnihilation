@@ -1386,10 +1386,12 @@ GameObject:
   m_Component:
   - component: {fileID: 670638945}
   - component: {fileID: 670638947}
+  - component: {fileID: 670638952}
   - component: {fileID: 670638946}
   - component: {fileID: 670638948}
   - component: {fileID: 670638949}
   - component: {fileID: 670638950}
+  - component: {fileID: 670638951}
   m_Layer: 0
   m_Name: Entity
   m_TagString: Untagged
@@ -1542,6 +1544,40 @@ MonoBehaviour:
   walkSpeed: 3.5
   sprintSpeed: 7
   moveDirection: {x: 0, y: 0}
+--- !u!114 &670638951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 670638944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e3dac37135f8de11a8d3a5b437c4a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  faceDirection: {x: 0, y: 0}
+  linkFacingToMovement: 0
+--- !u!95 &670638952
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 670638944}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &692325366
 GameObject:
   m_ObjectHideFlags: 0
