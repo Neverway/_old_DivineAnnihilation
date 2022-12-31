@@ -10,6 +10,7 @@ public class Entity_AI_Input : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [Tooltip("How close an entity has to be to a waypoint before it moves on to the next one")]
     [SerializeField] private float nextWaypointDistance = 3f;
     [SerializeField] private float slowdownDistance = 2f;
     [SerializeField] private float stoppingDistance = 1.5f;
@@ -24,7 +25,9 @@ public class Entity_AI_Input : MonoBehaviour
     //=-----------------=
     private Path path;
     private int currentWaypoint;
+    private bool reachedEndOfPath;
     private float targetDistance;
+    public Vector2 direction;
     
     
     //=-----------------=
@@ -49,13 +52,23 @@ public class Entity_AI_Input : MonoBehaviour
 
     private void Update()
     {
-	    // Exit if no path has been created or reached end of path
-	    if (path == null || currentWaypoint >= path.vectorPath.Count) return;
-	    // Get distance to target
+	    // Exit if no path has been created
+	    if (path == null) return;
+	    // Exit if at end of path
+	    if (currentWaypoint >= path.vectorPath.Count)
+	    {
+		    reachedEndOfPath = true;
+		    return;
+	    }
+
+	    reachedEndOfPath = false;
+
+
+	    direction = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position);
+	    //Vector2 force = direction * speed * Time.deltaTime;
 	    targetDistance = Vector2.Distance(gameObject.transform.position, followTarget.position);
-		
-		Pathing();
-		Movement();
+	    HandlePathWaypoints();
+	    FollowTarget();
     }
     
     //=-----------------=
@@ -74,40 +87,39 @@ public class Entity_AI_Input : MonoBehaviour
 	    currentWaypoint = 0;
     }
 
-	private void Pathing()
-	{
-		// Get distance to next waypoint
-		var distance = Vector2.Distance(entityRigidbody.position, path.vectorPath[currentWaypoint]);
-		// Jump to next waypoint
-		if (distance < nextWaypointDistance) currentWaypoint++;
-	}
+    private void HandlePathWaypoints()
+    {
+	    // Get distance to next waypoint
+	    float distance = Vector2.Distance(entityRigidbody.position, path.vectorPath[currentWaypoint]);
+	    // Jump to next waypoint
+	    if (distance < nextWaypointDistance) { currentWaypoint++; }
+    }
 
-	private void SetMovementSpeed()
-	{
+    private void FollowTarget()
+    {
+	    if (!followingTarget) return;
+	    
+	    SetFollowSpeed();
+	    
+	    // Move towards target, when target is out of stoppingDistance
+	    if (targetDistance > stoppingDistance) entityMovement.moveDirection = direction;
+	    // Stop when in range of target
+	    else entityMovement.moveDirection = new Vector2(0, 0);
+	    
+	    // Teleport to target if way too far
+	    if (!teleportIfOutOfRange) return;
+	    if (targetDistance >= outOfRangeDistance) gameObject.transform.position = followTarget.position;
+    }
+
+    private void SetFollowSpeed()
+    {
 	    // Switch to run speed if far away from target
 	    if (targetDistance > slowdownDistance) entityMovement.SetMoveSpeed(entityMovement.sprintSpeed);
 	    // Switch to walk speed as we get closer to target
 	    else entityMovement.SetMoveSpeed(entityMovement.walkSpeed);
-	}
-
-	private void Movement()
-	{
-	    SetMovementSpeed();
-	    // Move if far enough away from target
-	    if (targetDistance > stoppingDistance && followingTarget)
-	    {
-		    entityMovement.moveDirection = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position);
-	    }
-	    // Stop when in range
-	    else entityMovement.moveDirection = new Vector2(0, 0);
-	    // Teleport if way too far away from target
-	    if (targetDistance >= outOfRangeDistance && teleportIfOutOfRange && followingTarget)
-	    {
-		    gameObject.transform.position = followTarget.position;
-	    }
     }
-    
-    
+
+
     //=-----------------=
     // External Functions
     //=-----------------=
