@@ -5,7 +5,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Entity_Movement))]
 [RequireComponent(typeof(Seeker))]
-public class Entity_AI_Input : MonoBehaviour
+public class Entity_Follower_Input : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -17,7 +17,7 @@ public class Entity_AI_Input : MonoBehaviour
     [SerializeField] private float outOfRangeDistance = 10f;
     [SerializeField] private bool teleportIfOutOfRange = true;
     [SerializeField] private bool followingTarget = true;
-    [SerializeField] private Transform followTarget;
+    public Transform followTarget;
 
 
     //=-----------------=
@@ -52,7 +52,7 @@ public class Entity_AI_Input : MonoBehaviour
     private void Update()
     {
 	    // Exit if no path has been created or Exit if at end of path
-	    if (path == null || currentWaypoint >= path.vectorPath.Count) return;
+	    if (path == null || currentWaypoint >= path.vectorPath.Count || !followTarget) return;
 
 	    direction = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position);
 	    targetDistance = Vector2.Distance(gameObject.transform.position, followTarget.position);
@@ -65,7 +65,7 @@ public class Entity_AI_Input : MonoBehaviour
     //=-----------------=
     private void UpdatePath()
     {
-	    if (!seeker.IsDone()) return;
+	    if (!seeker.IsDone() || !followTarget) return;
 	    seeker.StartPath(entityRigidbody.position, followTarget.position, OnPathComplete);
     }
 

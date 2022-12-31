@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 1d8aac1484c13f208a345f656e3d7ef5, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 8b94e29cfca413a79b937454d3c74dc7, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.0020675685, g: 0.00147724, b: 0.0035781942, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2459,6 +2459,7 @@ GameObject:
   - component: {fileID: 1018646423}
   - component: {fileID: 1018646422}
   - component: {fileID: 1018646421}
+  - component: {fileID: 1018646430}
   m_Layer: 0
   m_Name: Chaser (Enemy)
   m_TagString: Untagged
@@ -2494,7 +2495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nextWaypointDistance: 1
-  slowdownDistance: 6
+  slowdownDistance: 7
   stoppingDistance: 0.1
   outOfRangeDistance: 10
   teleportIfOutOfRange: 0
@@ -2556,8 +2557,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2de72ca0889d30ac86352f3745c3d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 2.8
-  sprintSpeed: 2.8
+  walkSpeed: 4
+  sprintSpeed: 4
   moveDirection: {x: 0, y: 0}
 --- !u!114 &1018646425
 MonoBehaviour:
@@ -2694,6 +2695,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &1018646430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1018646419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33cf259e3bb09971ea442bbab838ef32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alertedSenseRange: 7
+  lossOfInterestRange: 8
+  direction: {x: 0, y: 0}
 --- !u!1 &1051581818
 GameObject:
   m_ObjectHideFlags: 0
