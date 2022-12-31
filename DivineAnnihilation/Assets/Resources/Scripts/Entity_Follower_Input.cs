@@ -25,7 +25,6 @@ public class Entity_AI_Input : MonoBehaviour
     //=-----------------=
     private Path path;
     private int currentWaypoint;
-    private bool reachedEndOfPath;
     private float targetDistance;
     public Vector2 direction;
     
@@ -52,20 +51,10 @@ public class Entity_AI_Input : MonoBehaviour
 
     private void Update()
     {
-	    // Exit if no path has been created
-	    if (path == null) return;
-	    // Exit if at end of path
-	    if (currentWaypoint >= path.vectorPath.Count)
-	    {
-		    reachedEndOfPath = true;
-		    return;
-	    }
-
-	    reachedEndOfPath = false;
-
+	    // Exit if no path has been created or Exit if at end of path
+	    if (path == null || currentWaypoint >= path.vectorPath.Count) return;
 
 	    direction = ((Vector2)path.vectorPath[currentWaypoint] - entityRigidbody.position);
-	    //Vector2 force = direction * speed * Time.deltaTime;
 	    targetDistance = Vector2.Distance(gameObject.transform.position, followTarget.position);
 	    HandlePathWaypoints();
 	    FollowTarget();
