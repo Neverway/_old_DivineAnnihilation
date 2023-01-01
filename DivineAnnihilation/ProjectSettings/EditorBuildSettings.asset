@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Resources/Scenes/Overworld.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Resources/Scenes/Overworld 1.unity
+    guid: d62180d845ee7bff0aa91fb7c794b9e7
   m_configObjects: {}

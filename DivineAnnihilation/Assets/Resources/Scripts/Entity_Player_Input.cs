@@ -28,6 +28,12 @@ public class Entity_Player_Input : MonoBehaviour
     private void Start()
     {
 	    entityMovement = GetComponent<Entity_Movement>();
+
+	    if (PlayerPrefs.GetInt("LoadingNewRoom", 1) != 1) return;
+	    transform.position = new Vector3(
+		    PlayerPrefs.GetFloat("NextRoomX", 0),
+		    PlayerPrefs.GetFloat("NextRoomY", 0));
+	    PlayerPrefs.SetInt("LoadingNewRoom", 0);
     }
 
     private void Update()
