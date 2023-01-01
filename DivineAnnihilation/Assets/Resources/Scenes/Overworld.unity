@@ -2002,7 +2002,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetScene: {fileID: 102900000, guid: d62180d845ee7bff0aa91fb7c794b9e7, type: 3}
   useRelativeExitPosition: 1
-  nextRoomExitPosition: {x: 11, y: 0, z: 0}
+  nextRoomExitPosition: {x: 11.5, y: 0, z: 0}
 --- !u!61 &292345583
 BoxCollider2D:
   m_ObjectHideFlags: 0

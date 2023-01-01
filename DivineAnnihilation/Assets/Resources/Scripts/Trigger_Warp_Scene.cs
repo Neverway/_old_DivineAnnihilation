@@ -1,8 +1,6 @@
 //========== Neverway 2022 Project Script | Written by Unknown Dev ============
 
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,9 +18,9 @@ public class Trigger_Warp_Scene : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private float teleportDelay = 0.25f;
-    
-    
+    private const float teleportDelay = 0.25f;
+
+
     //=-----------------=
     // Reference Variables
     //=-----------------=
@@ -52,9 +50,8 @@ public class Trigger_Warp_Scene : MonoBehaviour
 	    if (other.gameObject.GetComponent<Entity_Player_Input>())
 	    {
 		    // Play transition here
+		    StartCoroutine(TeleportObject(other.gameObject));
 	    }
-
-	    StartCoroutine(TeleportObject(other.gameObject));
     }
     
     //=-----------------=
@@ -63,8 +60,20 @@ public class Trigger_Warp_Scene : MonoBehaviour
     private IEnumerator TeleportObject(GameObject _object)
     {
 	    yield return new WaitForSeconds(teleportDelay);
-	    if (useRelativeExitPosition) _object.transform.position = transform.position+nextRoomExitPosition;
-	    else _object.transform.position = nextRoomExitPosition;
+	    
+	    if (useRelativeExitPosition)
+	    {
+		    PlayerPrefs.SetFloat("NextRoomX", transform.position.x+nextRoomExitPosition.x);
+		    PlayerPrefs.SetFloat("NextRoomY", transform.position.y+nextRoomExitPosition.y);
+	    }
+	    else
+	    {
+		    PlayerPrefs.SetFloat("NextRoomX", nextRoomExitPosition.x);
+		    PlayerPrefs.SetFloat("NextRoomY", nextRoomExitPosition.y);
+	    }
+	    
+	    PlayerPrefs.SetInt("LoadingNewRoom", 1);
+	    
 	    SceneManager.LoadScene(targetScene.name);
     }
 
