@@ -1,7 +1,5 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,7 +30,7 @@ public class UI_Shelf_Action : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	
+	    currentAction = PlayerPrefs.GetInt("CurrentShelfAction", 0);
     }
 
     private void Update()
@@ -57,6 +55,7 @@ public class UI_Shelf_Action : MonoBehaviour
 		    if (currentAction + 1 > 2) currentAction = 0;
 		    else currentAction++;
 	    }
+	    PlayerPrefs.SetInt("CurrentShelfAction", currentAction);
     }
     private void SetIconColors()
     {

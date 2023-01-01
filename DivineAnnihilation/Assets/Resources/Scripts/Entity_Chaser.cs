@@ -2,7 +2,6 @@
 
 using Pathfinding;
 using UnityEngine;
-using UnityEngine.Events;
 
 [RequireComponent(typeof(Entity_Follower_Input))]
 public class Entity_Chaser : MonoBehaviour
