@@ -741,7 +741,7 @@ GameObject:
   - component: {fileID: 221374932}
   - component: {fileID: 221374931}
   m_Layer: 5
-  m_Name: Action Shelf (1)
+  m_Name: Magic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -780,7 +780,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.13333334}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1919,6 +1919,7 @@ GameObject:
   m_Component:
   - component: {fileID: 605985542}
   - component: {fileID: 605985543}
+  - component: {fileID: 605985544}
   m_Layer: 5
   m_Name: '[HUD]'
   m_TagString: Untagged
@@ -1956,6 +1957,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 605985541}
   m_CullTransparentMesh: 1
+--- !u!114 &605985544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605985541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c48e03ab291672ae7b52f7752334c98a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentAction: 0
+  actionSelectorActive: 1
+  actionIcons:
+  - {fileID: 1094170830}
+  - {fileID: 221374931}
+  - {fileID: 1903162308}
 --- !u!1 &631406441
 GameObject:
   m_ObjectHideFlags: 0
@@ -3831,7 +3850,7 @@ GameObject:
   - component: {fileID: 1094170831}
   - component: {fileID: 1094170830}
   m_Layer: 5
-  m_Name: Action Shelf (2)
+  m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5352,7 +5371,7 @@ GameObject:
   - component: {fileID: 1903162309}
   - component: {fileID: 1903162308}
   m_Layer: 5
-  m_Name: Action Shelf (3)
+  m_Name: Utility
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5391,14 +5410,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.13333334}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7d26752afe8f022148d9e4585cb11b8a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ed599e1bc84eb14a6bdea45592bb5057, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
