@@ -31,6 +31,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     private void OnDrawGizmos()
     {
 	    Gizmos.color = new Color(0.4f,0.2f,0.5f,0.1f);
+	    if (!exitTarget) return;
 	    Gizmos.DrawLine(transform.position, exitTarget.position);
 	    Gizmos.DrawIcon(exitTarget.position+exitOffset, "trigger_warp_exit.png", true);
     }
