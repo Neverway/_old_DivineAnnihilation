@@ -1,0 +1,81 @@
+//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class Entity_Stats : MonoBehaviour
+{
+    //=-----------------=
+    // Public Variables
+    //=-----------------=
+    public float maxHealth = 100f;
+    public float currentHealth = 100f;
+    public float invulnerabilityDuration = 0f;
+
+
+    //=-----------------=
+    // Private Variables
+    //=-----------------=
+    private bool invulnerable;
+    private float currentInvulnerabilityDuration;
+    
+    
+    //=-----------------=
+    // Reference Variables
+    //=-----------------=
+
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
+    private void Update()
+    {
+	    if (currentHealth <= 0) Die();
+    }
+
+    private IEnumerator Invulnerability()
+    {
+	    invulnerable = true;
+	    yield return new WaitForSeconds(invulnerabilityDuration);
+	    invulnerable = false;
+    }
+
+    //=-----------------=
+    // Internal Functions
+    //=-----------------=
+    private void Die()
+    {
+	    if (GetComponent<Entity_Player_Input>())
+	    {
+		    SceneManager.LoadScene("GameOver");
+	    }
+	    else if (GetComponent<Entity_Chaser>())
+	    {
+		    Destroy(gameObject);
+	    }
+    }
+    
+    
+    //=-----------------=
+    // External Functions
+    //=-----------------=
+    public void ModifyHealthValue(float _amount)
+    {
+	    if (_amount > 0)
+	    {
+		    // Entity is being healed
+		    if ((currentHealth + _amount) > maxHealth) currentHealth = maxHealth;
+		    else currentHealth += _amount;
+	    }
+	    else if (_amount < 0 && !invulnerable)
+	    {
+		    // Entity is being hurt
+		    if ((currentHealth + _amount) < 0) currentHealth = 0;
+		    else currentHealth += _amount;
+		    StartCoroutine(Invulnerability());
+	    }
+    }
+}
+
