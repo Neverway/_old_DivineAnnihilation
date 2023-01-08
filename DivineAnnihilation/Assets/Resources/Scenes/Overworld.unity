@@ -4066,7 +4066,7 @@ GameObject:
   - component: {fileID: 597361599}
   - component: {fileID: 597361598}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4141,6 +4141,7 @@ GameObject:
   - component: {fileID: 605985542}
   - component: {fileID: 605985543}
   - component: {fileID: 605985544}
+  - component: {fileID: 605985545}
   m_Layer: 5
   m_Name: '[HUD]'
   m_TagString: Untagged
@@ -4196,6 +4197,19 @@ MonoBehaviour:
   - {fileID: 1094170830}
   - {fileID: 221374931}
   - {fileID: 1903162308}
+--- !u!114 &605985545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605985541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa2ddd74052a39f1aaa4fd887fbf820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthBar: {fileID: 597361598}
 --- !u!1 &631406441
 GameObject:
   m_ObjectHideFlags: 0
