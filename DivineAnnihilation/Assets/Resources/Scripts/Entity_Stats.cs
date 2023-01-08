@@ -79,6 +79,7 @@ public class Entity_Stats : MonoBehaviour
 		    if ((currentHealth + _amount) < 0) currentHealth = 0;
 		    else currentHealth += _amount;
 		    // Play hurt animation
+		    if (GetComponent<Entity_Animator>()) GetComponent<Entity_Animator>().Play("Hurt");
 		    StartCoroutine(Invulnerability());
 	    }
     }
