@@ -10,6 +10,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.UIElements;
 using UnityEngine;
 
 public class Trigger_Hurtbox : MonoBehaviour
@@ -21,13 +22,13 @@ public class Trigger_Hurtbox : MonoBehaviour
     public float triggerLifetime;
     public bool destroyOnActivated;
     public float lifetimeOnActivated;
-    public Entity_Stats targetEntity;
-    public bool inTrigger;
+    public string[] hurtsEntitiesOnTag;
 
 
     //=-----------------=
     // Private Variables
     //=-----------------=
+    public List<GameObject> targetEntities;
     
     
     //=-----------------=
@@ -45,23 +46,34 @@ public class Trigger_Hurtbox : MonoBehaviour
 
     private void Update()
     {
-        if (!inTrigger) return;
-        targetEntity.ModifyHealthValue(-damageAmount);
+        foreach (var entity in targetEntities)
+        {
+            entity.GetComponent<Entity_Stats>().ModifyHealthValue(-damageAmount);
+        }
         if (!destroyOnActivated) return;
         Destroy(gameObject, lifetimeOnActivated);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.GetComponent<Entity_Stats>()) return;
-        targetEntity = other.GetComponent<Entity_Stats>();
-        inTrigger = true;
+        for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+        {
+            if (other.CompareTag(hurtsEntitiesOnTag[i]))
+            {
+                targetEntities.Add(other.gameObject);
+            }
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.GetComponent<Entity_Stats>()) return;
-        inTrigger = false;
+        for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+        {
+            if (other.CompareTag(hurtsEntitiesOnTag[i]))
+            {
+                targetEntities.Remove(other.gameObject);
+            }
+        }
     }
 
     //=-----------------=

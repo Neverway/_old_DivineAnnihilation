@@ -47,11 +47,15 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     private void Die()
     {
-	    if (GetComponent<Entity_Player_Input>())
+	    if (gameObject.CompareTag("Ent_Player"))
 	    {
 		    SceneManager.LoadScene("GameOver");
+	    } 
+	    else if (gameObject.CompareTag("Ent_Party"))
+	    {
+		    Debug.Log("Party member '" + gameObject.name + "' is critically injured!");
 	    }
-	    else if (GetComponent<Entity_Chaser>())
+	    else if (gameObject.CompareTag("Ent_Hostile"))
 	    {
 		    Destroy(gameObject);
 	    }
@@ -74,6 +78,7 @@ public class Entity_Stats : MonoBehaviour
 		    // Entity is being hurt
 		    if ((currentHealth + _amount) < 0) currentHealth = 0;
 		    else currentHealth += _amount;
+		    // Play hurt animation
 		    StartCoroutine(Invulnerability());
 	    }
     }

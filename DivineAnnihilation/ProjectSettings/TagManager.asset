@@ -3,7 +3,11 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ent_Player
+  - Ent_Party
+  - Ent_Peaceful
+  - Ent_Hostile
   layers:
   - Default
   - TransparentFX
@@ -15,7 +19,7 @@ TagManager:
   - Grounded Collider
   - Collider
   - Aerial Collider
-  - 
+  - Entity
   - 
   - 
   - 

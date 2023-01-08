@@ -1797,7 +1797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAACYn+s7bFF+WQIAABYFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VE2T2jAM/SuMz6UTsiyU3trAsj2wMEs7e8nFiRXiwbEztsPn8N8rOwlJ6ewpsvQkvyfJuRIuTQmpVXqpOVspBuT7gDibfBl0wVc40Z2SW36BFvPBmc0diHrMO7VcoX/k0owqwGqe/pA74cABOivJM6WLBdtBpIw16M6oMIAhrazLlui6DsgJP8OZSzmjFU6ddUFrFgxuaKYgLegO2gJbWI2qZCpoUQJzlDvwKGjhaHmgRDkNJvj67OorIbhp2BB7Lr3abZmDBieXcYriPIMQjznwXW6bwz13nWUGbMNK0/Oca+xRXZT8VHXjCmr2NbUDFZW75unb2JOqi67+iw9HPpxpVby299aSbM7T/Ts9p9TYXmf77nlHfOQ7dKRiTxMBHznIN7XUqpIMg1ZXLrUyEM67411alEO67/w11QdnVX4+H6fh5tWfIsGLxDd+XDu2Qvl2++mDxtH8QsJ+N0xTAr2OxR8Dv+muv0RN4IVrYzHUqJSOXqIq7aBk4Xvm1FQ2UlqC7lcoQVJhzxusYx9n+BD7POuFuvfS3N7E2mfwkOLdHT4IHkIbdbxPy+TquAKTrysruISu1S7who2KlJT1ivUltWnbSmc07aXtKs7+3S0SZmzKxixNxmNIwqdkOEtmT5NJEtDJ85SFMCF++bhEnVRsaqJNe3BssisucdHa38hgqWnp151pelzyS6FMh+QyU9tUA8h1XeFOHDRegu+SLRjHBm3BWi79wMk1JkKle2DxvVDslS5OVtO4qxKTkh+UdZ6YRP6/ERPnvi/zRsOBw9Fd3ha7kdtfUEsDBBQAAAgIAACYn+uKQivWbQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrSSUVqKeYpJSnKSiUlqkpFxkq5lkqWxmVmSQaKZqXmKUaqZUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAACYn+s7bFF+WQIAABYFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAACYn+uKQivWbQAAAHgAAAAJACQAAAAAAAAAAAAAAKYCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAXgMAAAAA
+    dataString: UEsDBBQAAAgIAACYn+tn5rUiWQIAABcFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VE2T2jAM/SuMz6UTWBZKb21g2R5YmKWdveTixEriwbEztsPn8N8rOwlJ6ewptvQkvSfJuRIuTQmJVXqlOVsrBuT7gLgz+TLonK9wopmSO36BFvPBmc0diHrMO7VcoX3kwowqwGqe/JCZcOAAjZXkqdLFkmUQKmMNmlMqDKBLK+uiJZquA3LCz3DuQs54Gs/c6YKneTC44TEBaUF30BbYwmpUJRNBixKYo9yBR0ELx5MHSpTTYIKvzy6/EoKbhg2x59Kr3ZU5aHByGacozjMY4zUHnuW2udxjN2lqwDasND0vuMYe1UnJT1U3rqBmX1M7UFG5Mk/fJp5UnXT9n3848u5Uq+K1rVtLsjlP9u/0nFBje53tmxcd8ZHv0JGKPY0FfOQg39RKq0oydFpdudDKwHjRXe/SwhySfWevqT4Yq/Lz+TgNN6/+FApexL7xk9qwE8q3208fNI7mFxL2u2GaFGh1LP4Y+E2z/hI1jheujUVXo1I6erGqtIOSpe+ZU1PZUGkJup+hBEmFPW8xj32c4YPv86gX6t5LU73xtc/gIcSbO3wQPLi26niflsnVcQ0m31RWcAldq53jDRsVKinrFetLasN2lU5p0gvLKs7+3S0yTtmMTVgSTyYQj5/i4TyeP02ncUCnzzM2hinxy8cl6qRiWxNt2oNjk11yiYvW/kYGK01Lv+5M0+OKXwrVJ8hlqnaJBpCbOsWdOWisgg+TLRnHDu3AWi79xMk1IkIle2DRvWbkpS5PVtOoyxKRkh+UdZaIhP7HERFnvm/zVsOBw9EVb5PdyO0vUEsDBBQAAAgIAACYn+uKQivWbQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrSSUVqKeYpJSnKSiUlqkpFxkq5lkqWxmVmSQaKZqXmKUaqZUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAACYn+tn5rUiWQIAABcFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAACYn+uKQivWbQAAAHgAAAAJACQAAAAAAAAAAAAAAKYCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAXgMAAAAA
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -4511,9 +4511,9 @@ GameObject:
   - component: {fileID: 670638951}
   - component: {fileID: 670638954}
   - component: {fileID: 670638953}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fox (Entity)
-  m_TagString: Untagged
+  m_TagString: Ent_Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5679,9 +5679,10 @@ GameObject:
   - component: {fileID: 1003316075}
   - component: {fileID: 1003316074}
   - component: {fileID: 1003316073}
-  m_Layer: 0
+  - component: {fileID: 1003316082}
+  m_Layer: 10
   m_Name: Sam (Entity)
-  m_TagString: Untagged
+  m_TagString: Ent_Party
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5827,7 +5828,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.09}
@@ -5915,6 +5916,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &1003316082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003316071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  currentHealth: 100
+  invulnerabilityDuration: 1
 --- !u!1 &1017109787
 GameObject:
   m_ObjectHideFlags: 0
@@ -6046,9 +6062,9 @@ GameObject:
   - component: {fileID: 1018646422}
   - component: {fileID: 1018646421}
   - component: {fileID: 1018646430}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Chaser (Enemy)
-  m_TagString: Untagged
+  m_TagString: Ent_Hostile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6087,7 +6103,7 @@ MonoBehaviour:
   stoppingDistance: 0.1
   outOfRangeDistance: 10
   teleportIfOutOfRange: 0
-  followingTarget: 1
+  followingTarget: 0
   followTarget: {fileID: 670638945}
   direction: {x: 0, y: 0}
 --- !u!114 &1018646422
@@ -6195,7 +6211,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.09}
@@ -6838,9 +6854,10 @@ GameObject:
   - component: {fileID: 1255867625}
   - component: {fileID: 1255867624}
   - component: {fileID: 1255867623}
-  m_Layer: 0
+  - component: {fileID: 1255867632}
+  m_Layer: 10
   m_Name: Casey (Entity)
-  m_TagString: Untagged
+  m_TagString: Ent_Party
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6986,7 +7003,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.09}
@@ -7074,6 +7091,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
+--- !u!114 &1255867632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1255867621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  currentHealth: 100
+  invulnerabilityDuration: 1
 --- !u!1 &1309465235
 GameObject:
   m_ObjectHideFlags: 0
@@ -7803,9 +7835,10 @@ GameObject:
   - component: {fileID: 1624336352}
   - component: {fileID: 1624336351}
   - component: {fileID: 1624336359}
-  m_Layer: 0
+  - component: {fileID: 1624336360}
+  m_Layer: 10
   m_Name: Miyu (Entity)
-  m_TagString: Untagged
+  m_TagString: Ent_Party
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7931,7 +7964,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0.09}
@@ -8039,6 +8072,21 @@ MonoBehaviour:
   followingTarget: 1
   followTarget: {fileID: 670638945}
   direction: {x: 0, y: 0}
+--- !u!114 &1624336360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624336347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  currentHealth: 100
+  invulnerabilityDuration: 1
 --- !u!1 &1816896885
 GameObject:
   m_ObjectHideFlags: 0
@@ -8472,7 +8520,7 @@ Camera:
   m_Depth: 100
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 1079
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -8688,8 +8736,10 @@ MonoBehaviour:
   triggerLifetime: 0
   destroyOnActivated: 0
   lifetimeOnActivated: 0
-  targetEntity: {fileID: 0}
-  inTrigger: 0
+  hurtsEntitiesOnTag:
+  - Ent_Player
+  - Ent_Party
+  targetEntities: []
 --- !u!1 &2047125374
 GameObject:
   m_ObjectHideFlags: 0
