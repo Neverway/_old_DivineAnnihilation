@@ -11,7 +11,7 @@ public class Entity_Stats : MonoBehaviour
     // Public Variables
     //=-----------------=
     [Tooltip("Always use a unique ID for every new entity, this value is used to store and retrieve the entity stats")]
-    public int uniqueEntityID = 0;
+    public string uniqueEntityID;
     public float maxHealth = 100f;
     public float currentHealth = 100f;
     public float invulnerabilityDuration = 0f;
@@ -40,7 +40,7 @@ public class Entity_Stats : MonoBehaviour
     private void Update()
     {
 	    if (currentHealth <= 0) Die();
-	    else PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", currentHealth);
+	    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", currentHealth);
     }
 
     private IEnumerator Invulnerability()
@@ -55,10 +55,10 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     private void Die()
     {
-	    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
 	    if (gameObject.CompareTag("Ent_Player"))
 	    {
 		    SceneManager.LoadScene("GameOver");
+		    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
 	    } 
 	    else if (gameObject.CompareTag("Ent_Party"))
 	    {
