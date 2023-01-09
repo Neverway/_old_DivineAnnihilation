@@ -12,6 +12,7 @@ public class UI_Textbox_Manager : MonoBehaviour
     // Public Variables
     //=-----------------=
     public Textbox_Data textboxData;
+    public bool active;
 
 
     //=-----------------=
@@ -42,7 +43,7 @@ public class UI_Textbox_Manager : MonoBehaviour
         {
             currentTextContent += letter;
             _output.text = currentTextContent;
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.1f);
         }
     }
 
@@ -72,6 +73,15 @@ public class UI_Textbox_Manager : MonoBehaviour
                 yield return currentLetter;
             }
         }
+    }
+    
+    private void Update()
+    {
+        //menuPausing.active = active;
+        
+        if (!Input.GetButtonDown("Interact") || active == false) return;
+        if (currentTextContent == currentLineData.textContent)
+            NextLine();
     }
     
     
@@ -110,7 +120,7 @@ public class UI_Textbox_Manager : MonoBehaviour
         if (displayMode == "Dia")
         {
             // Hide the unused textbox (in case it was open, for some reason... I mean it shouldn't be, but this is in case it was)
-            gameObject.transform.GetChild(0).gameObject.SetActive(true);
+            gameObject.transform.GetChild(0).gameObject.SetActive(false);
             
             // Show the used textbox
             gameObject.transform.GetChild(1).gameObject.SetActive(true);
@@ -126,11 +136,11 @@ public class UI_Textbox_Manager : MonoBehaviour
         else
         {
             // Hide the unused textbox (in case it was open, for some reason... I mean it shouldn't be, but this is in case it was)
-            gameObject.transform.GetChild(1).gameObject.SetActive(true);
+            gameObject.transform.GetChild(1).gameObject.SetActive(false);
             
             // Show the used textbox
             gameObject.transform.GetChild(0).gameObject.SetActive(true);
-            //active = true;
+            active = true;
             
             // Begin typing the current text content
             StartCoroutine(TypePrint(currentLineData.textContent, monoTextField));
@@ -157,7 +167,7 @@ public class UI_Textbox_Manager : MonoBehaviour
     {
         gameObject.transform.GetChild(0).gameObject.SetActive(false);
         gameObject.transform.GetChild(1).gameObject.SetActive(false);
-        //active = false;
+        active = false;
     }
     
     

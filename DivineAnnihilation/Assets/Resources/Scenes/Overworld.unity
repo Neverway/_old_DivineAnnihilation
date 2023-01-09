@@ -2862,6 +2862,7 @@ GameObject:
   - component: {fileID: 421065656}
   - component: {fileID: 421065659}
   - component: {fileID: 421065658}
+  - component: {fileID: 421065660}
   m_Layer: 6
   m_Name: Trigger Interact
   m_TagString: Untagged
@@ -2962,6 +2963,56 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &421065660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421065655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620749e286ff22dd1aab55f3a9abe6aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textboxData:
+    textboxLines:
+    - name: 
+      textContent: This is not a sign!
+      portraits: []
+      OnLineFinish:
+        m_PersistentCalls:
+          m_Calls: []
+    - name: Fox
+      textContent: Uh...
+      portraits:
+      - {fileID: 21300000, guid: 89bc5ba76cd1932088ec4f9ce470886a, type: 3}
+      OnLineFinish:
+        m_PersistentCalls:
+          m_Calls: []
+    - name: Fox
+      textContent: Okay?
+      portraits:
+      - {fileID: 21300000, guid: 89bc5ba76cd1932088ec4f9ce470886a, type: 3}
+      OnLineFinish:
+        m_PersistentCalls:
+          m_Calls: []
+    OnTextboxFinish:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 421065660}
+          m_TargetAssemblyTypeName: Trigger_Interact, Assembly-CSharp
+          m_MethodName: Reactivate
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  eventTrigger: 0
 --- !u!1 &481316088
 GameObject:
   m_ObjectHideFlags: 0
@@ -4983,6 +5034,7 @@ GameObject:
   m_Component:
   - component: {fileID: 698898748}
   - component: {fileID: 698898751}
+  - component: {fileID: 698898752}
   m_Layer: 5
   m_Name: '[Textbox]'
   m_TagString: Untagged
@@ -5020,6 +5072,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 698898747}
   m_CullTransparentMesh: 1
+--- !u!114 &698898752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698898747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 900ccc78ab5778d82b98b1239d6805b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textboxData:
+    textboxLines: []
+    OnTextboxFinish:
+      m_PersistentCalls:
+        m_Calls: []
+  active: 0
+  monoTextField: {fileID: 1639629173}
+  diaTextField: {fileID: 1861044333}
+  nameField: {fileID: 932923147}
+  portraitField: {fileID: 584767321}
 --- !u!1 &704314656
 GameObject:
   m_ObjectHideFlags: 0
