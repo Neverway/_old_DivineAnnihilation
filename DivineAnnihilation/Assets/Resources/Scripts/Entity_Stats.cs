@@ -10,6 +10,7 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [Tooltip("Always use a unique ID for every new entity, this value is used to store and retrieve the entity stats")]
     public int uniqueEntityID = 0;
     public float maxHealth = 100f;
     public float currentHealth = 100f;
