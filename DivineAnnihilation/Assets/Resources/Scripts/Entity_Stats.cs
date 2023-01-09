@@ -30,9 +30,15 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
+    private void Awake()
+    {
+	    currentHealth = PlayerPrefs.GetFloat("ent_currentHealth"+gameObject.name, maxHealth);
+    }
+
     private void Update()
     {
 	    if (currentHealth <= 0) Die();
+	    else PlayerPrefs.SetFloat("ent_currentHealth"+gameObject.name, currentHealth);
     }
 
     private IEnumerator Invulnerability()
@@ -47,6 +53,7 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     private void Die()
     {
+	    PlayerPrefs.SetFloat("ent_currentHealth"+gameObject.name, maxHealth);
 	    if (gameObject.CompareTag("Ent_Player"))
 	    {
 		    SceneManager.LoadScene("GameOver");
