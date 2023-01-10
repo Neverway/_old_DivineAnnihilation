@@ -1,5 +1,6 @@
 //========== Neverway 2022 Project Script | Written by Unknown Dev ============
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -28,6 +29,7 @@ public class UI_Textbox_Manager : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    private Menu_Pausing menuPausing;
     [SerializeField] private TMP_Text monoTextField;
     [SerializeField] private TMP_Text diaTextField;
     [SerializeField] private TMP_Text nameField;
@@ -74,10 +76,15 @@ public class UI_Textbox_Manager : MonoBehaviour
             }
         }
     }
-    
+
+    private void Start()
+    {
+        menuPausing = GetComponent<Menu_Pausing>();
+    }
+
     private void Update()
     {
-        //menuPausing.active = active;
+        menuPausing.active = active;
         
         if (!Input.GetButtonDown("Interact") || active == false) return;
         if (currentTextContent == currentLineData.textContent)

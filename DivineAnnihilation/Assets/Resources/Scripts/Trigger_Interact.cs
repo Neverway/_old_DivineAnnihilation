@@ -26,6 +26,7 @@ public class Trigger_Interact : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private UI_Textbox_Manager textboxManager;
+    private System_MenuManager menuManager;
 
 
     //=-----------------=
@@ -42,6 +43,7 @@ public class Trigger_Interact : MonoBehaviour
     private void Start()
     {
 	    textboxManager = FindObjectOfType<UI_Textbox_Manager>();
+	    menuManager = FindObjectOfType<System_MenuManager>();
     }
 
     private void Update()
@@ -49,7 +51,7 @@ public class Trigger_Interact : MonoBehaviour
 	    if (!inTrigger || textboxManager.active || activated) return;
 	    
 	    // Triggered via activation
-	    if (Input.GetButtonDown("Interact") && !eventTrigger) //&& !menuManager.menuOpen)
+	    if (Input.GetButtonDown("Interact") && !eventTrigger && !menuManager.menuOpen)
 	    {
 		    TransmitDataToTextboxManager();
 	    }

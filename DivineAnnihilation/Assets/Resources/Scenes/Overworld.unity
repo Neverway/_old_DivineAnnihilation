@@ -4991,6 +4991,8 @@ GameObject:
   m_Component:
   - component: {fileID: 692325369}
   - component: {fileID: 692325370}
+  - component: {fileID: 692325371}
+  - component: {fileID: 692325372}
   m_Layer: 0
   m_Name: System Manager
   m_TagString: Untagged
@@ -5025,6 +5027,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7c3c291b7ca79412ac9d93134aada34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &692325371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692325366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10fcf6197a3f927bb8a0ab5fb7f7aa26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuOpen: 0
+  OnPausingMenusOpen:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 692325372}
+        m_TargetAssemblyTypeName: System_Pause_Manager, Assembly-CSharp
+        m_MethodName: PausePlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnPausingMenusClosed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 692325372}
+        m_TargetAssemblyTypeName: System_Pause_Manager, Assembly-CSharp
+        m_MethodName: UnpausePlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &692325372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692325366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 000adc2389169fec9a1b9b581d6600e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &698898747
 GameObject:
   m_ObjectHideFlags: 0
@@ -5036,6 +5093,7 @@ GameObject:
   - component: {fileID: 698898748}
   - component: {fileID: 698898751}
   - component: {fileID: 698898752}
+  - component: {fileID: 698898753}
   m_Layer: 5
   m_Name: '[Textbox]'
   m_TagString: Untagged
@@ -5095,6 +5153,19 @@ MonoBehaviour:
   diaTextField: {fileID: 1861044333}
   nameField: {fileID: 932923147}
   portraitField: {fileID: 584767321}
+--- !u!114 &698898753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698898747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22586b71515195a7db212d9391742d28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  active: 0
 --- !u!1 &704314656
 GameObject:
   m_ObjectHideFlags: 0
