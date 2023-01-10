@@ -4977,6 +4977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uniqueEntityID: fox
   maxHealth: 100
   currentHealth: 100
   invulnerabilityDuration: 1
@@ -6387,6 +6388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uniqueEntityID: sam
   maxHealth: 100
   currentHealth: 100
   invulnerabilityDuration: 1
@@ -6785,6 +6787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uniqueEntityID: dev_chaser
   maxHealth: 100
   currentHealth: 100
   invulnerabilityDuration: 0
@@ -7564,6 +7567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uniqueEntityID: casey
   maxHealth: 100
   currentHealth: 100
   invulnerabilityDuration: 1
@@ -8548,6 +8552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f7116db42d3b6c99a7bf1aece95a798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uniqueEntityID: miyu
   maxHealth: 100
   currentHealth: 100
   invulnerabilityDuration: 1

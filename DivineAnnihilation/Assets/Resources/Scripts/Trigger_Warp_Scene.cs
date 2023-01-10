@@ -74,6 +74,7 @@ public class Trigger_Warp_Scene : MonoBehaviour
 	    
 	    PlayerPrefs.SetInt("LoadingNewRoom", 1);
 	    
+	    PlayerPrefs.SetString("CurrentRoom", targetScene.name);
 	    SceneManager.LoadScene(targetScene.name);
     }
 
