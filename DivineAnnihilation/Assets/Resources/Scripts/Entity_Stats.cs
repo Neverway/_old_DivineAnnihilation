@@ -35,6 +35,8 @@ public class Entity_Stats : MonoBehaviour
     private void Awake()
     {
 	    currentHealth = PlayerPrefs.GetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
+	    // This is for resetting the players health if they just reloaded from the game over screen
+	    if (currentHealth == 0 && gameObject.CompareTag("Ent_Player")) currentHealth = maxHealth;
     }
 
     private void Update()
