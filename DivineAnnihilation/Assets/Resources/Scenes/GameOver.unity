@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.0020675685, g: 0.00147724, b: 0.0035781942, a: 1}
+  m_IndirectSpecularColor: {r: 0.0020675685, g: 0.001476285, b: 0.0035762838, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -397,7 +397,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Try again
+  m_text: '[z] Try again'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
@@ -535,6 +535,7 @@ GameObject:
   - component: {fileID: 854043097}
   - component: {fileID: 854043096}
   - component: {fileID: 854043095}
+  - component: {fileID: 854043099}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -638,6 +639,18 @@ Canvas:
   m_SortingLayerID: -359726843
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &854043099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 854043093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 831ed93f04453493a93d2658497ba39f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &881924815
 GameObject:
   m_ObjectHideFlags: 0
@@ -1529,7 +1542,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Give up
+  m_text: '[x] Give up'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
