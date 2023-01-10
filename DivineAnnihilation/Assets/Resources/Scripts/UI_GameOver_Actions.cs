@@ -19,5 +19,9 @@ public class UI_GameOver_Actions : MonoBehaviour
             PlayerPrefs.SetInt("LoadingNewRoom", 1);
             SceneManager.LoadScene(PlayerPrefs.GetString("CurrentRoom", "Overworld"));
         }
+        if (Input.GetButtonDown("Action"))
+        {
+            Application.Quit();
+        }
     }
 }
