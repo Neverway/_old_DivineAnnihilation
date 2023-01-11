@@ -2,12 +2,14 @@
 
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Trigger_Interact : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [SerializeField] private UnityEvent OnActivated;
     [SerializeField] private Textbox_Data textboxData;
     
     [Tooltip("If true, the trigger will activate when entered")]
@@ -83,6 +85,7 @@ public class Trigger_Interact : MonoBehaviour
     //=-----------------=
     private void TransmitDataToTextboxManager()
     {
+	    OnActivated.Invoke();
 	    activated = true;
 	    textboxManager.textboxData = textboxData;
 	    textboxManager.StartTextbox();
