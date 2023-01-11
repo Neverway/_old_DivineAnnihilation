@@ -4,25 +4,20 @@ using UnityEngine;
 
 public class System_Pause_Manager : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    private GameObject player;
 
     public void PausePlayer()
     {
-        GameObject.FindWithTag("Ent_Player").GetComponent<Entity_Player_Input>().enabled = false;
+        player = GameObject.FindWithTag("Ent_Player");
+        if (!player) return;
+        player.GetComponent<Entity_Player_Input>().enabled = false;
+        player.GetComponent<Entity_Movement>().moveDirection = new Vector2(0, 0);
     }
 
     public void UnpausePlayer()
     {
-        GameObject.FindWithTag("Ent_Player").GetComponent<Entity_Player_Input>().enabled = true;
+        player = GameObject.FindWithTag("Ent_Player");
+        if (!player) return;
+        player.GetComponent<Entity_Player_Input>().enabled = true;
     }
 }
