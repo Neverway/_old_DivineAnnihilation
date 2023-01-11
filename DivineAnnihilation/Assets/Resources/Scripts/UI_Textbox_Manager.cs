@@ -45,7 +45,7 @@ public class UI_Textbox_Manager : MonoBehaviour
         {
             currentTextContent += letter;
             _output.text = currentTextContent;
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.04f);
         }
     }
 
