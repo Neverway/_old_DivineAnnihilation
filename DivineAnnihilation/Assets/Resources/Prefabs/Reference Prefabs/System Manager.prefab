@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1161497447896185081}
   - component: {fileID: 1161497447896185080}
   - component: {fileID: 1161497447896185087}
+  - component: {fileID: 1631251365614465530}
   m_Layer: 0
   m_Name: System Manager
   m_TagString: Untagged
@@ -101,3 +102,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 000adc2389169fec9a1b9b581d6600e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1631251365614465530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161497447896185077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3770b39e5b75d842a56708b63794e49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  items:
+    weapons:
+      bladed:
+      - ID: Sword
+        Sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+      bludgeoning:
+      - ID: Bat
+        Sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+      poleArm:
+      - ID: Spear
+        Sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+      ranged:
+      - ID: Boomerang
+        Sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+      - ID: Crossbow
+        Sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+    defense:
+    - ID: Wooden Shield
+      Sprite: {fileID: 21300000, guid: ed599e1bc84eb14a6bdea45592bb5057, type: 3}
+    equipment:
+    - ID: Lantern
+      Sprite: {fileID: 21300000, guid: 2379fb88d2d3bf3f9bf58d1f89e6c59a, type: 3}
+    consumables:
+    - ID: Health Potion
+      Sprite: {fileID: 21300000, guid: 7d26752afe8f022148d9e4585cb11b8a, type: 3}
