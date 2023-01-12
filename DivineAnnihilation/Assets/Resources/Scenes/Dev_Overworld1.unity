@@ -3965,6 +3965,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6111577683980407621, guid: 601762f434c5d2a51850c34c9f5d5c31, type: 3}
   m_PrefabInstance: {fileID: 1837358803}
   m_PrefabAsset: {fileID: 0}
+--- !u!20 &1837358805 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 6111577683083397804, guid: 601762f434c5d2a51850c34c9f5d5c31, type: 3}
+  m_PrefabInstance: {fileID: 1837358803}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1874155478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3980,6 +3985,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4621730543529585934, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1837358805}
     - target: {fileID: 4621730543606862745, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
       propertyPath: m_Name
       value: '[System] (Overworld)'
