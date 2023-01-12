@@ -17,6 +17,8 @@ public class Entity_Animator : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private Vector2 startingFaceDirection;
+    private Transform startingFaceTarget;
     
     
     //=-----------------=
@@ -33,6 +35,8 @@ public class Entity_Animator : MonoBehaviour
     {
 	    entityMovement = GetComponent<Entity_Movement>();
 	    animator = GetComponent<Animator>();
+	    startingFaceDirection = faceDirection;
+	    startingFaceTarget = faceTarget;
     }
 
     private void Update()
@@ -83,6 +87,17 @@ public class Entity_Animator : MonoBehaviour
     public void Play(string _stateName)
     {
 	    animator.Play(_stateName);
+    }
+
+    public void SetFaceTarget(GameObject _faceTarget)
+    {
+	    if (_faceTarget != null) faceTarget = _faceTarget.transform;
+    }
+
+    public void ResetFaceDirection()
+    {
+	    faceTarget = startingFaceTarget;
+	    faceDirection = startingFaceDirection;
     }
 }
 

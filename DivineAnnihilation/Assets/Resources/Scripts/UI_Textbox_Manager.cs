@@ -131,7 +131,7 @@ public class UI_Textbox_Manager : MonoBehaviour
             
             // Show the used textbox
             gameObject.transform.GetChild(1).gameObject.SetActive(true);
-            //active = true;
+            active = true;
             
             // Assign name
             nameField.text = currentLineData.name;
