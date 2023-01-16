@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1899773262795107572}
   - component: {fileID: 3624307450571170220}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 1-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -474,7 +474,7 @@ GameObject:
   - component: {fileID: 8705533793592920875}
   - component: {fileID: 141141349505126459}
   m_Layer: 5
-  m_Name: Name
+  m_Name: Name 1-2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -609,7 +609,7 @@ GameObject:
   - component: {fileID: 166014653652910619}
   - component: {fileID: 2924801675855783492}
   m_Layer: 5
-  m_Name: Name
+  m_Name: Name 1-5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1093,7 +1093,7 @@ GameObject:
   - component: {fileID: 6679117334413908814}
   - component: {fileID: 6447336250104029134}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 1-5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1268,7 +1268,7 @@ GameObject:
   - component: {fileID: 147214999713338481}
   - component: {fileID: 3338845371203146891}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Icon 1-5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1868,7 +1868,7 @@ GameObject:
   - component: {fileID: 8545642119798129208}
   - component: {fileID: 2989729957806401503}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Icon 1-3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2079,7 +2079,7 @@ GameObject:
   - component: {fileID: 4136200991958675935}
   - component: {fileID: 7817171212993844767}
   m_Layer: 5
-  m_Name: Name
+  m_Name: Name 1-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2290,7 +2290,7 @@ GameObject:
   - component: {fileID: 2746996045857308936}
   - component: {fileID: 3389643482641393158}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Icon 1-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4276,7 +4276,7 @@ GameObject:
   - component: {fileID: 7146462582080569608}
   - component: {fileID: 7069472616200246834}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Icon 1-2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4838,7 +4838,7 @@ GameObject:
   - component: {fileID: 1510667665425668749}
   - component: {fileID: 8951863012801500761}
   m_Layer: 5
-  m_Name: Name
+  m_Name: Name 1-3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5184,7 +5184,7 @@ GameObject:
   - component: {fileID: 5092724123075417809}
   - component: {fileID: 917688261906563904}
   m_Layer: 5
-  m_Name: Name
+  m_Name: Name 1-4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5744,7 +5744,7 @@ GameObject:
   - component: {fileID: 874421427932577382}
   - component: {fileID: 8461900874035343006}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 1-3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5899,7 +5899,7 @@ GameObject:
   - component: {fileID: 4990612434767169648}
   - component: {fileID: 2671418786085527996}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 1-4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6051,7 +6051,7 @@ GameObject:
   - component: {fileID: 7579719170334443530}
   - component: {fileID: 8419036674615042589}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 1-2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6176,6 +6176,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   active: 0
+  itemImageTargets:
+  - {fileID: 3389643482641393158}
+  - {fileID: 7069472616200246834}
+  - {fileID: 2989729957806401503}
+  - {fileID: 2322858904366217263}
+  - {fileID: 3338845371203146891}
+  - {fileID: 3501303841448420450}
+  - {fileID: 28189529568827572}
+  - {fileID: 1117714335157165989}
+  - {fileID: 311209375550072882}
+  - {fileID: 6764884476599063127}
+  equipImageTargets:
+  - {fileID: 3624307450571170220}
+  - {fileID: 8419036674615042589}
+  - {fileID: 8461900874035343006}
+  - {fileID: 2671418786085527996}
+  - {fileID: 6447336250104029134}
+  - {fileID: 3607761367964014741}
+  - {fileID: 8717994807134955087}
+  - {fileID: 5573404450805673896}
+  - {fileID: 3852065620235649897}
+  - {fileID: 7820007883688213086}
+  itemTextTargets:
+  - {fileID: 7817171212993844767}
+  - {fileID: 141141349505126459}
+  - {fileID: 8951863012801500761}
+  - {fileID: 917688261906563904}
+  - {fileID: 2924801675855783492}
+  - {fileID: 2666777233952555798}
+  - {fileID: 7843954501260528664}
+  - {fileID: 3270646565539658865}
+  - {fileID: 6720789924444054526}
+  - {fileID: 4176909586585971400}
 --- !u!114 &1676944115889892164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6489,7 +6522,7 @@ GameObject:
   - component: {fileID: 2757674913325404439}
   - component: {fileID: 2322858904366217263}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Icon 1-4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

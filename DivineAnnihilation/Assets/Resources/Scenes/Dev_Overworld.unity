@@ -5105,6 +5105,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1631251365614465530, guid: 543ce57d85d6df640876ee61d29e4c15, type: 3}
+      propertyPath: unknownIcon
+      value: 
+      objectReference: {fileID: 21300000, guid: d5f6051e4d35f019f8f4c68cd91f2d5d, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 543ce57d85d6df640876ee61d29e4c15, type: 3}
 --- !u!1 &977627614
@@ -8641,6 +8645,7 @@ GameObject:
   - component: {fileID: 1976265975}
   - component: {fileID: 1976265978}
   - component: {fileID: 1976265977}
+  - component: {fileID: 1976265979}
   m_Layer: 6
   m_Name: Trigger Pickup
   m_TagString: Untagged
@@ -8741,6 +8746,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1976265979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976265974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab35883048017c88a360dac7fedf7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemID: Health Potion
 --- !u!1 &2046668350
 GameObject:
   m_ObjectHideFlags: 0

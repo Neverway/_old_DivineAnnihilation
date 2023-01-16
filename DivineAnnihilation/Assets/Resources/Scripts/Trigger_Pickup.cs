@@ -9,6 +9,7 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class Trigger_Pickup : MonoBehaviour
@@ -16,6 +17,8 @@ public class Trigger_Pickup : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    private bool inTrigger; // Is true if the player is in the trigger
+    public string itemID;
 
 
     //=-----------------=
@@ -26,6 +29,7 @@ public class Trigger_Pickup : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    private UI_Inventory_Manager inventoryManager;
 
 
     //=-----------------=
@@ -33,12 +37,29 @@ public class Trigger_Pickup : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	
+	    inventoryManager = FindObjectOfType<UI_Inventory_Manager>();
     }
 
     private void Update()
     {
-	
+	    if (!inTrigger) return;
+	    if (Input.GetButtonDown("Interact") && inventoryManager.CanAddItem(itemID))
+	    {
+		    inventoryManager.AddItem(itemID);
+		    Destroy(gameObject.transform.parent);
+	    }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+	    if (!other.CompareTag("Ent_Player")) return;
+	    inTrigger = true;
+    }
+    
+    private void OnTriggerExit2D(Collider2D other)
+    {
+	    if (!other.CompareTag("Ent_Player")) return;
+	    inTrigger = false;
     }
     
     //=-----------------=
