@@ -46,7 +46,7 @@ public class Trigger_Pickup : MonoBehaviour
 	    if (Input.GetButtonDown("Interact") && inventoryManager.CanAddItem(itemID))
 	    {
 		    inventoryManager.AddItem(itemID);
-		    Destroy(gameObject.transform.parent);
+		    Destroy(gameObject.transform.parent.gameObject);
 	    }
     }
 

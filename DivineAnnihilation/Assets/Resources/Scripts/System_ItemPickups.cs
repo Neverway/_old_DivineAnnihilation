@@ -62,49 +62,56 @@ public class System_ItemPickups : MonoBehaviour
     public class Bladed
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class Bludgeoning
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class PoleArm
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class Ranged
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class Defense
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class Equipment
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     [Serializable]
     public class Consumable
     {
         public string ID;
-        public Sprite Sprite;
+        public Sprite sprite;
+        public string description;
     }
     
     
@@ -132,14 +139,26 @@ public class System_ItemPickups : MonoBehaviour
     
     public Sprite GetItemIcon(string _itemID)
     {
-        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.defense) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.equipment) { if (item.ID == _itemID) return item.Sprite; }
-        foreach (var item in items.consumables) { if (item.ID == _itemID) return item.Sprite; }
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.defense) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.equipment) { if (item.ID == _itemID) return item.sprite; }
+        foreach (var item in items.consumables) { if (item.ID == _itemID) return item.sprite; }
         return unknownIcon;
+    }
+    
+    public String GetItemDescription(string _itemID)
+    {
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.defense) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.equipment) { if (item.ID == _itemID) return item.description; }
+        foreach (var item in items.consumables) { if (item.ID == _itemID) return item.description; }
+        return "Unknown";
     }
 }
 

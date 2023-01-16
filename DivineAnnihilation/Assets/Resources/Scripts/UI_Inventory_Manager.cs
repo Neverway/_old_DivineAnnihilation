@@ -1,5 +1,6 @@
 //========== Neverway 2022 Project Script | Written by Unknown Dev ============
 
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ public class UI_Inventory_Manager : MonoBehaviour
     // Public Variables
     //=-----------------=
     public bool active;
-    public string[] items;
+    public Inventory inventory;
 
 
     //=-----------------=
@@ -36,12 +37,15 @@ public class UI_Inventory_Manager : MonoBehaviour
     {
 	    menuPausing = GetComponent<Menu_Pausing>();
 	    menuManager = FindObjectOfType<System_MenuManager>();
+	    itemPickups = FindObjectOfType<System_ItemPickups>();
     }
 
     private void Update()
     {
 	    menuPausing.active = active;
 	    ToggleMenuInput();
+	    if (!active) return;
+	    UpdateInventory();
     }
     
     //=-----------------=
@@ -63,9 +67,24 @@ public class UI_Inventory_Manager : MonoBehaviour
 
     private int GetNextOpenSlot(string _itemGroup)
     {
-	    var value = 0;
-	    
-	    return value;
+	    for (int i = 0; i < 4; i++)
+	    {
+		    if (_itemGroup == "Item" && inventory.items[i].name == "---") return i;
+		    if (_itemGroup == "Equipment" && inventory.equipment[i].name == "---") return i;
+	    }
+	    return -1;
+    }
+
+    private void UpdateInventory()
+    {
+	    for (int i = 0; i < inventory.items.Length; i++)
+	    {
+		    itemImageTargets[i].sprite = inventory.items[i].icon;
+		    itemImageTargets[i+5].sprite = inventory.equipment[i].icon;
+		    
+		    itemTextTargets[i].text = inventory.items[i].name;
+		    itemTextTargets[i+5].text = inventory.equipment[i].name;
+	    }
     }
     
     
@@ -74,16 +93,47 @@ public class UI_Inventory_Manager : MonoBehaviour
     //=-----------------=
     public bool CanAddItem(string _itemID)
     {
-	    var value = false;
-	    return value;
+	    var group = itemPickups.GetItemGroup(_itemID);
+	    var slot = GetNextOpenSlot(group);
+	    if (slot == -1) return false;
+	    return true;
     }
     public void AddItem(string _itemID)
     {
 	    // What group should the item fall under? (item or equipment?)
+	    var group = itemPickups.GetItemGroup(_itemID);
 	    // What's the next empty slot
-	    var slot = GetNextOpenSlot(itemPickups.GetItemGroup(_itemID));
+	    var slot = GetNextOpenSlot(group);
+	    if (slot == -1) return;
+	    
 	    // Assign icon to that slot
+	    if (group == "Item") inventory.items[slot].icon = itemPickups.GetItemIcon(_itemID);
+	    if (group == "Equipment") inventory.equipment[slot].icon = itemPickups.GetItemIcon(_itemID);
+	    
 	    // Assign name to that slot
+	    if (group == "Item") inventory.items[slot].name = _itemID;
+	    if (group == "Equipment") inventory.equipment[slot].name = _itemID;
+	    
+	    // Assign name to that slot
+	    if (group == "Item") inventory.items[slot].description = itemPickups.GetItemDescription(_itemID);
+	    if (group == "Equipment") inventory.equipment[slot].description = itemPickups.GetItemDescription(_itemID);
+    }
+
+    [Serializable]
+    public class Inventory
+    {
+	    public Slot[] items;
+	    public Slot[] equipment;
+    }
+
+    [Serializable]
+    public class Slot
+    {
+	    public string name;
+	    public Sprite icon;
+	    public string description;
+	    public string group;
+	    public int equipped;
     }
 }
 

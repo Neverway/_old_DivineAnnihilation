@@ -6176,6 +6176,59 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   active: 0
+  inventory:
+    items:
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    equipment:
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
+    - name: ---
+      icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
+      description: 
+      group: 
+      equipped: 0
   itemImageTargets:
   - {fileID: 3389643482641393158}
   - {fileID: 7069472616200246834}
