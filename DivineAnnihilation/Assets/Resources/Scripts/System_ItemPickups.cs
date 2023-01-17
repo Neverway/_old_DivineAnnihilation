@@ -64,6 +64,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -72,6 +73,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -80,6 +82,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -88,6 +91,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -96,6 +100,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -104,6 +109,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     [Serializable]
@@ -112,6 +118,7 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
+        public bool discardable;
     }
     
     

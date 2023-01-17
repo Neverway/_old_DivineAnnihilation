@@ -120,31 +120,39 @@ MonoBehaviour:
       - ID: Sword
         sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
         description: Slashy slashy!
+        discardable: 0
       bludgeoning:
       - ID: Bat
         sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
         description: Swings like a charm!
+        discardable: 1
       poleArm:
       - ID: Spear
         sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
         description: Better than a Halberd? Maybe.
+        discardable: 1
       ranged:
       - ID: Boomerang
         sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
         description: 
+        discardable: 1
       - ID: Crossbow
         sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
         description: 
+        discardable: 1
     defense:
     - ID: Wooden Shield
       sprite: {fileID: 21300000, guid: ed599e1bc84eb14a6bdea45592bb5057, type: 3}
       description: +5 Def.
+      discardable: 1
     equipment:
     - ID: Lantern
       sprite: {fileID: 21300000, guid: 2379fb88d2d3bf3f9bf58d1f89e6c59a, type: 3}
       description: Lights dark areas.
+      discardable: 0
     consumables:
     - ID: Health Potion
       sprite: {fileID: 21300000, guid: e5f16745687f73f539c6cb529e5cd8e1, type: 3}
       description: Heals 5 HP.
+      discardable: 1
   unknownIcon: {fileID: 21300000, guid: d5f6051e4d35f019f8f4c68cd91f2d5d, type: 3}
