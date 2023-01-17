@@ -7,6 +7,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,12 +26,15 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private int selectedSlot;
+    public Textbox_Data textboxData;
     
     
     //=-----------------=
     // Reference Variables
     //=-----------------=
     private UI_Inventory_Manager inventoryManager;
+    private UI_Textbox_Manager textboxManager;
 
 
     //=-----------------=
@@ -39,6 +43,7 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     private void Start()
     {
 	    inventoryManager = FindObjectOfType<UI_Inventory_Manager>();
+	    textboxManager = FindObjectOfType<UI_Textbox_Manager>();
     }
 
     private void Update()
@@ -56,10 +61,11 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     //=-----------------=
     public void OpenActionMenu(int _currentSelectedSlot)
     {
-	    if (_currentSelectedSlot < 5 && inventoryManager.inventory.items[_currentSelectedSlot].name == "---") return;
-	    if (_currentSelectedSlot > 4 && inventoryManager.inventory.equipment[_currentSelectedSlot-5].name == "---") return;
+	    selectedSlot = _currentSelectedSlot;
+	    if (selectedSlot < 5 && inventoryManager.inventory.items[selectedSlot].name == "---") return;
+	    if (selectedSlot > 4 && inventoryManager.inventory.equipment[selectedSlot-5].name == "---") return;
 	    
-	    gameObject.transform.GetChild(0).gameObject.transform.localPosition = actionMenuPositions[_currentSelectedSlot];
+	    gameObject.transform.GetChild(0).gameObject.transform.localPosition = actionMenuPositions[selectedSlot];
 	    gameObject.transform.GetChild(0).gameObject.SetActive(true);
 	    OnOpenMenu.Invoke();
     }
@@ -76,6 +82,10 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     
     public void ActionInspect()
     {
+	    if (selectedSlot < 5) textboxData.textboxLines[0].textContent = inventoryManager.inventory.items[selectedSlot].description;
+	    else if (selectedSlot > 4) textboxData.textboxLines[0].textContent = inventoryManager.inventory.equipment[selectedSlot].description;
+	    textboxManager.textboxData = textboxData;
+	    textboxManager.StartTextbox();
     }
     
     public void ActionSwap()
@@ -84,6 +94,11 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     
     public void ActionDiscard()
     {
+    }
+
+    public void SetSelectedSlot(int _selectedSlot)
+    {
+	    selectedSlot = _selectedSlot;
     }
 }
 

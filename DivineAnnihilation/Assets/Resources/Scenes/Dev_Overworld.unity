@@ -4531,6 +4531,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5691230293260743960, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5844916075954021878, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351376877063666159, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7659151786474958650, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: textboxData.textboxLines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7659151786474958650, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
+      propertyPath: textboxData.textboxLines.Array.data[0].portraits.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9124243083044457895, guid: 67ff0e970d1dd97a0a785d2915159e1c, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1

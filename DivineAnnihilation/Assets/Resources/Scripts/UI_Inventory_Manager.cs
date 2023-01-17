@@ -126,7 +126,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    if (group == "Item") inventory.items[slot].name = _itemID;
 	    if (group == "Equipment") inventory.equipment[slot].name = _itemID;
 	    
-	    // Assign name to that slot
+	    // Assign description to that slot
 	    if (group == "Item") inventory.items[slot].description = itemPickups.GetItemDescription(_itemID);
 	    if (group == "Equipment") inventory.equipment[slot].description = itemPickups.GetItemDescription(_itemID);
     }
