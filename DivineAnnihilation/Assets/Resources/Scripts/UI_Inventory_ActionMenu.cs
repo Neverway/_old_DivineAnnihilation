@@ -30,6 +30,7 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    private UI_Inventory_Manager inventoryManager;
 
 
     //=-----------------=
@@ -37,7 +38,7 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	
+	    inventoryManager = FindObjectOfType<UI_Inventory_Manager>();
     }
 
     private void Update()
@@ -55,6 +56,9 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     //=-----------------=
     public void OpenActionMenu(int _currentSelectedSlot)
     {
+	    if (_currentSelectedSlot < 5 && inventoryManager.inventory.items[_currentSelectedSlot].name == "---") return;
+	    if (_currentSelectedSlot > 4 && inventoryManager.inventory.equipment[_currentSelectedSlot-5].name == "---") return;
+	    
 	    gameObject.transform.GetChild(0).gameObject.transform.localPosition = actionMenuPositions[_currentSelectedSlot];
 	    gameObject.transform.GetChild(0).gameObject.SetActive(true);
 	    OnOpenMenu.Invoke();
