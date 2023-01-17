@@ -10,6 +10,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 {
@@ -30,6 +31,8 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
     //=-----------------=
     [SerializeField] private UI_ScrollControl_Text previousMenu;
     [SerializeField] private UI_ScrollControl_Text nextMenu;
+    [SerializeField] private UnityEvent OnSwitchPrevious;
+    [SerializeField] private UnityEvent OnSwitchNext;
 
 
     //=-----------------=
@@ -62,6 +65,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				previousMenu.SetScrollIndex(currentMenu.GetScrollIndex());
 				currentMenu.SetToDeselected();
 				currentMenu.enabled = false;
+				OnSwitchPrevious.Invoke();
 			}
 			else if (Input.GetButton("MoveDown") && nextMenu)
 			{
@@ -70,6 +74,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				nextMenu.SetScrollIndex(currentMenu.GetScrollIndex());
 				currentMenu.SetToDeselected();
 				currentMenu.enabled = false;
+				OnSwitchNext.Invoke();
 			}
 		}
 	    
@@ -83,6 +88,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				previousMenu.SetScrollIndex(currentMenu.GetScrollIndex());
 				currentMenu.SetToDeselected();
 				currentMenu.enabled = false;
+				OnSwitchPrevious.Invoke();
 			}
 			else if (Input.GetButton("MoveRight") && nextMenu)
 			{
@@ -91,6 +97,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				nextMenu.SetScrollIndex(currentMenu.GetScrollIndex());
 				currentMenu.SetToDeselected();
 				currentMenu.enabled = false;
+				OnSwitchNext.Invoke();
 			}
 		}
     }

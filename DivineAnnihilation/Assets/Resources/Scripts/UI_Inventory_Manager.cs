@@ -63,6 +63,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    else if (Input.GetButtonDown("Select") && active)
 	    {
 		    active = false;
+		    transform.GetComponentInChildren<UI_Inventory_ActionMenu>().CloseActionMenu();
 		    transform.GetChild(0).gameObject.SetActive(false);
 	    }
     }
@@ -142,6 +143,11 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    public string description;
 	    public string group;
 	    public int equipped;
+    }
+
+    public void InspectItem()
+    {
+	    
     }
 }
 
