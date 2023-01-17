@@ -70,7 +70,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 
     private int GetNextOpenSlot(string _itemGroup)
     {
-	    for (int i = 0; i < 4; i++)
+	    for (int i = 0; i < 5; i++)
 	    {
 		    if (_itemGroup == "Item" && inventory.items[i].name == "---") return i;
 		    if (_itemGroup == "Equipment" && inventory.equipment[i].name == "---") return i;
