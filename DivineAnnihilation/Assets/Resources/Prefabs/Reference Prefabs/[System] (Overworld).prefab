@@ -558,9 +558,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -693,9 +693,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -807,8 +807,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400832
+  m_fontColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -828,9 +828,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -1021,8 +1021,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400832
+  m_fontColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1042,9 +1042,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -2163,9 +2163,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -4584,6 +4584,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7187295118429045725}
   - component: {fileID: 451532540264989805}
+  - component: {fileID: 1437978694443565167}
+  - component: {fileID: 5617873837710658034}
   m_Layer: 5
   m_Name: Items
   m_TagString: Untagged
@@ -4624,6 +4626,95 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5712987096595298711}
   m_CullTransparentMesh: 1
+--- !u!114 &1437978694443565167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5712987096595298711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e421c1a275fcc946a8eaacf7b4d004b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
+  unselectedColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
+  wrapAroundScrolling: 0
+  horizontalScrolling: 0
+  usingTextMeshPro: 1
+  textOption:
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 4040649632113719336}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 900017144764092565}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 6488090194510390291}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 6703186002282163833}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 922749755512401847}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  onBack:
+    m_PersistentCalls:
+      m_Calls: []
+  scroll: {fileID: 0}
+  selectSuccess: {fileID: 0}
+  selectDenied: {fileID: 0}
+--- !u!114 &5617873837710658034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5712987096595298711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69522c1dd63e8a6e58a6e5b9c6f4f174, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  horizontalScrolling: 1
+  previousMenu: {fileID: 0}
+  nextMenu: {fileID: 6378083078152926773}
 --- !u!1 &6138534853212729539
 GameObject:
   m_ObjectHideFlags: 0
@@ -4786,6 +4877,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7228208525189042604}
   - component: {fileID: 1985908171552710032}
+  - component: {fileID: 6378083078152926773}
+  - component: {fileID: 6976251968712586684}
   m_Layer: 5
   m_Name: Equipment
   m_TagString: Untagged
@@ -4826,6 +4919,95 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6405306912610530994}
   m_CullTransparentMesh: 1
+--- !u!114 &6378083078152926773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6405306912610530994}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e421c1a275fcc946a8eaacf7b4d004b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  selectedColor: {r: 1, g: 1, b: 1, a: 1}
+  unselectedColor: {r: 0.25, g: 0.25, b: 0.25, a: 1}
+  wrapAroundScrolling: 0
+  horizontalScrolling: 0
+  usingTextMeshPro: 1
+  textOption:
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 6512093647034909891}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 7047415005133780531}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 927984427409603198}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 1344283362995202042}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: ---
+    textSelected: ---
+    selectable: 0
+    textObject: {fileID: 7169056187875641440}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  onBack:
+    m_PersistentCalls:
+      m_Calls: []
+  scroll: {fileID: 0}
+  selectSuccess: {fileID: 0}
+  selectDenied: {fileID: 0}
+--- !u!114 &6976251968712586684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6405306912610530994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69522c1dd63e8a6e58a6e5b9c6f4f174, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  horizontalScrolling: 1
+  previousMenu: {fileID: 1437978694443565167}
+  nextMenu: {fileID: 0}
 --- !u!1 &6488090194510390291
 GameObject:
   m_ObjectHideFlags: 0
@@ -4922,9 +5104,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5036,8 +5218,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400832
+  m_fontColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5057,9 +5239,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5268,9 +5450,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5458,8 +5640,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400832
+  m_fontColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5479,9 +5661,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -5672,8 +5854,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4282400832
+  m_fontColor: {r: 0.2509804, g: 0.2509804, b: 0.2509804, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5693,9 +5875,9 @@ MonoBehaviour:
   m_fontSize: 33
   m_fontSizeBase: 33
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -6262,6 +6444,8 @@ MonoBehaviour:
   - {fileID: 3270646565539658865}
   - {fileID: 6720789924444054526}
   - {fileID: 4176909586585971400}
+  itemScrollControl: {fileID: 1437978694443565167}
+  equipmentScrollControl: {fileID: 6378083078152926773}
 --- !u!114 &1676944115889892164
 MonoBehaviour:
   m_ObjectHideFlags: 0

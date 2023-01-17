@@ -28,6 +28,8 @@ public class UI_Inventory_Manager : MonoBehaviour
     [SerializeField] private Image[] itemImageTargets;
     [SerializeField] private Image[] equipImageTargets;
     [SerializeField] private TMP_Text[] itemTextTargets;
+    [SerializeField] private UI_ScrollControl_Text itemScrollControl;
+    [SerializeField] private UI_ScrollControl_Text equipmentScrollControl;
 
 
     //=-----------------=
@@ -82,8 +84,14 @@ public class UI_Inventory_Manager : MonoBehaviour
 		    itemImageTargets[i].sprite = inventory.items[i].icon;
 		    itemImageTargets[i+5].sprite = inventory.equipment[i].icon;
 		    
+		    // Setting the name twice since the first one covers if the menu is disabled (This sucks, but I'm tired)
 		    itemTextTargets[i].text = inventory.items[i].name;
 		    itemTextTargets[i+5].text = inventory.equipment[i].name;
+		    
+		    itemScrollControl.SetNormalText(i, inventory.items[i].name);
+		    itemScrollControl.SetSelectedText(i, inventory.items[i].name);
+		    equipmentScrollControl.SetNormalText(i, inventory.equipment[i].name);
+		    equipmentScrollControl.SetSelectedText(i, inventory.equipment[i].name);
 	    }
     }
     
