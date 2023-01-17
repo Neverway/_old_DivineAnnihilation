@@ -145,6 +145,6 @@ MonoBehaviour:
       description: Lights dark areas.
     consumables:
     - ID: Health Potion
-      sprite: {fileID: 21300000, guid: 7d26752afe8f022148d9e4585cb11b8a, type: 3}
+      sprite: {fileID: 21300000, guid: e5f16745687f73f539c6cb529e5cd8e1, type: 3}
       description: Heals 5 HP.
   unknownIcon: {fileID: 21300000, guid: d5f6051e4d35f019f8f4c68cd91f2d5d, type: 3}

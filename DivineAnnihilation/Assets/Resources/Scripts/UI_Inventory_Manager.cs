@@ -3,6 +3,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class UI_Inventory_Manager : MonoBehaviour
@@ -12,6 +13,7 @@ public class UI_Inventory_Manager : MonoBehaviour
     //=-----------------=
     public bool active;
     public Inventory inventory;
+    [SerializeField] private UnityEvent OnCloseMenu;
 
 
     //=-----------------=
@@ -65,6 +67,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 		    active = false;
 		    transform.GetComponentInChildren<UI_Inventory_ActionMenu>().CloseActionMenu();
 		    transform.GetChild(0).gameObject.SetActive(false);
+		    OnCloseMenu.Invoke();
 	    }
     }
 
