@@ -83,7 +83,7 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     public void ActionInspect()
     {
 	    if (selectedSlot < 5) textboxData.textboxLines[0].textContent = inventoryManager.inventory.items[selectedSlot].description;
-	    else if (selectedSlot > 4) textboxData.textboxLines[0].textContent = inventoryManager.inventory.equipment[selectedSlot].description;
+	    else if (selectedSlot > 4) textboxData.textboxLines[0].textContent = inventoryManager.inventory.equipment[selectedSlot-5].description;
 	    textboxManager.textboxData = textboxData;
 	    textboxManager.StartTextbox();
     }
