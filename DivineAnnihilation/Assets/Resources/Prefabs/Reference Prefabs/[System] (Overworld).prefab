@@ -1269,6 +1269,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6004301903818173173}
+        m_TargetAssemblyTypeName: UI_ScrollControl_Text, Assembly-CSharp
+        m_MethodName: SetScrollIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnCloseMenu:
     m_PersistentCalls:
       m_Calls:
@@ -5120,20 +5132,10 @@ MonoBehaviour:
   horizontalScrolling: 0
   usingTextMeshPro: 1
   textOption:
-  - textNormal: Equip
-    textSelected: '>Equip'
+  - textNormal: Discard
+    textSelected: '>Discard'
     selectable: 0
     textObject: {fileID: 6985853796586142889}
-    onHovered:
-      m_PersistentCalls:
-        m_Calls: []
-    onSelected:
-      m_PersistentCalls:
-        m_Calls: []
-  - textNormal: Inspect
-    textSelected: '>Inspect'
-    selectable: 0
-    textObject: {fileID: 2211381041043076079}
     onHovered:
       m_PersistentCalls:
         m_Calls: []
@@ -5143,6 +5145,16 @@ MonoBehaviour:
   - textNormal: Swap
     textSelected: '>Swap'
     selectable: 0
+    textObject: {fileID: 2211381041043076079}
+    onHovered:
+      m_PersistentCalls:
+        m_Calls: []
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - textNormal: Inspect
+    textSelected: '>Inspect'
+    selectable: 0
     textObject: {fileID: 5252505708036763582}
     onHovered:
       m_PersistentCalls:
@@ -5150,8 +5162,8 @@ MonoBehaviour:
     onSelected:
       m_PersistentCalls:
         m_Calls: []
-  - textNormal: Discard
-    textSelected: '>Discard'
+  - textNormal: Equip
+    textSelected: '>Equip'
     selectable: 0
     textObject: {fileID: 8377647642015925379}
     onHovered:
