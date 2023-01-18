@@ -19,6 +19,7 @@ public class System_ItemPickups : MonoBehaviour
     //=-----------------=
     public Items items;
     public Sprite unknownIcon;
+    public Sprite blankIcon;
 
 
     //=-----------------=
@@ -166,6 +167,18 @@ public class System_ItemPickups : MonoBehaviour
         foreach (var item in items.equipment) { if (item.ID == _itemID) return item.description; }
         foreach (var item in items.consumables) { if (item.ID == _itemID) return item.description; }
         return "Unknown";
+    }
+    
+    public bool GetItemDiscardable(string _itemID)
+    {
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.defense) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.equipment) { if (item.ID == _itemID) return item.discardable; }
+        foreach (var item in items.consumables) { if (item.ID == _itemID) return item.discardable; }
+        return false;
     }
 }
 

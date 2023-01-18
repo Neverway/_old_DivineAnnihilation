@@ -1891,7 +1891,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Inspect
+  m_text: Swap
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
@@ -5131,7 +5131,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Swap
+  m_text: Inspect
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
@@ -5597,7 +5597,19 @@ MonoBehaviour:
         m_Calls: []
     onSelected:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 7659151786474958650}
+          m_TargetAssemblyTypeName: UI_Inventory_ActionMenu, Assembly-CSharp
+          m_MethodName: ActionDiscard
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - textNormal: Swap
     textSelected: '>Swap'
     selectable: 0
@@ -6843,7 +6855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Equip
+  m_text: Discard
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
@@ -7634,7 +7646,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Discard
+  m_text: Equip
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
   m_sharedMaterial: {fileID: -1095409463162654243, guid: 8a5f4c06268e26b8db713f7b37d2280a, type: 2}
@@ -7921,52 +7933,62 @@ MonoBehaviour:
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     equipment:
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
+      discardable: 0
       group: 
       equipped: 0
   OnCloseMenu:

@@ -110,6 +110,28 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    if (slot == -1) return false;
 	    return true;
     }
+    public void RemoveItem(int _itemSlot, string _itemGroup)
+    {
+	    // What group should the item fall under? (item or equipment?)
+	    var group = _itemGroup;
+	    
+	    // Assign icon to that slot
+	    if (group == "Item") inventory.items[_itemSlot].icon = itemPickups.blankIcon;
+	    if (group == "Equipment") inventory.equipment[_itemSlot].icon = itemPickups.blankIcon;
+	    
+	    // Assign name to that slot
+	    if (group == "Item") inventory.items[_itemSlot].name = "---";
+	    if (group == "Equipment") inventory.equipment[_itemSlot].name = "---";
+	    
+	    // Assign description to that slot
+	    if (group == "Item") inventory.items[_itemSlot].description = "";
+	    if (group == "Equipment") inventory.equipment[_itemSlot].description = "";
+	    
+	    // Assign description to that slot
+	    if (group == "Item") inventory.items[_itemSlot].discardable = false;
+	    if (group == "Equipment") inventory.equipment[_itemSlot].discardable = false;
+    }
+    
     public void AddItem(string _itemID)
     {
 	    // What group should the item fall under? (item or equipment?)
@@ -129,6 +151,10 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    // Assign description to that slot
 	    if (group == "Item") inventory.items[slot].description = itemPickups.GetItemDescription(_itemID);
 	    if (group == "Equipment") inventory.equipment[slot].description = itemPickups.GetItemDescription(_itemID);
+	    
+	    // Assign description to that slot
+	    if (group == "Item") inventory.items[slot].discardable = itemPickups.GetItemDiscardable(_itemID);
+	    if (group == "Equipment") inventory.equipment[slot].discardable = itemPickups.GetItemDiscardable(_itemID);
     }
 
     [Serializable]
@@ -144,6 +170,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    public string name;
 	    public Sprite icon;
 	    public string description;
+	    public bool discardable;
 	    public string group;
 	    public int equipped;
     }

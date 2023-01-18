@@ -156,3 +156,4 @@ MonoBehaviour:
       description: Heals 5 HP.
       discardable: 1
   unknownIcon: {fileID: 21300000, guid: d5f6051e4d35f019f8f4c68cd91f2d5d, type: 3}
+  blankIcon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}

@@ -94,6 +94,15 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     
     public void ActionDiscard()
     {
+	    if (selectedSlot < 5 && inventoryManager.inventory.items[selectedSlot].discardable)
+	    {
+		    inventoryManager.RemoveItem(selectedSlot, "Item");
+	    }
+	    else if (selectedSlot > 4 && inventoryManager.inventory.equipment[selectedSlot-5].discardable)
+	    {
+		    inventoryManager.RemoveItem(selectedSlot-5, "Equipment");
+	    }
+	    CloseActionMenu();
     }
 
     public void SetSelectedSlot(int _selectedSlot)
