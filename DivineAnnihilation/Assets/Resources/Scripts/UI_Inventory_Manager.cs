@@ -107,14 +107,14 @@ public class UI_Inventory_Manager : MonoBehaviour
 
     private void UpdateEquipIndicators()
     {
-	    for (int i = 0; i < equipIndicators.Length-3; i++)
+	    for (int i = 0; i < equipIndicators.Length; i++)
 	    {
 		    equipIndicators[i].enabled = false;
 	    }
 	    if (inventory.equippedUtility == 0) equipIndicators[10].enabled = true;
 	    else
 	    {
-		    equipIndicators[inventory.equippedUtility - 1].sprite = equipIndicatorWeapon;
+		    equipIndicators[inventory.equippedUtility - 1].sprite = equipIndicatorUtility;
 		    equipIndicators[inventory.equippedUtility - 1].enabled = true;
 	    }
 
@@ -125,14 +125,14 @@ public class UI_Inventory_Manager : MonoBehaviour
 		    equipIndicators[inventory.equippedWeapon - 1].enabled = true;
 	    }
 
-	    if (inventory.equippedMagic == 0) equipIndicators[11].enabled = true;
+	    if (inventory.equippedMagic == 0) equipIndicators[12].enabled = true;
 	    else
 	    {
 		    equipIndicators[inventory.equippedMagic - 1].sprite = equipIndicatorMagic;
 		    equipIndicators[inventory.equippedMagic - 1].enabled = true;
 	    }
 
-	    if (inventory.equippedDefence == 0) equipIndicators[11].enabled = true;
+	    if (inventory.equippedDefence == 0) equipIndicators[13].enabled = true;
 	    else
 	    {
 		    equipIndicators[inventory.equippedDefence - 1].sprite = equipIndicatorDefense;
