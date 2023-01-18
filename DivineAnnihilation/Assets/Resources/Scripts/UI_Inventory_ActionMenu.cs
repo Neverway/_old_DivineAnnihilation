@@ -78,6 +78,44 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
     
     public void ActionEquip()
     {
+	    if (selectedSlot < 5)
+	    {
+		    if (inventoryManager.inventory.items[selectedSlot].itemClass is "Equipment" or "Consumable" )
+		    {
+			    inventoryManager.inventory.equippedUtility = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.items[selectedSlot].itemClass is "Bladed" or "Bludgeoning" or "Pole-Arm" or "Ranged")
+		    {
+			    inventoryManager.inventory.equippedWeapon = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.items[selectedSlot].itemClass == "Magic")
+		    {
+			    inventoryManager.inventory.equippedMagic = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.items[selectedSlot].itemClass is "Defense")
+		    {
+			    inventoryManager.inventory.equippedDefence = selectedSlot+1;
+		    }
+	    }
+	    if (selectedSlot > 4)
+	    {
+		    if (inventoryManager.inventory.equipment[selectedSlot-5].itemClass is "Equipment" or "Consumable" )
+		    {
+			    inventoryManager.inventory.equippedUtility = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.equipment[selectedSlot-5].itemClass is "Bladed" or "Bludgeoning" or "Pole-Arm" or "Ranged")
+		    {
+			    inventoryManager.inventory.equippedWeapon = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.equipment[selectedSlot-5].itemClass == "Magic")
+		    {
+			    inventoryManager.inventory.equippedMagic = selectedSlot+1;
+		    }
+		    if (inventoryManager.inventory.equipment[selectedSlot-5].itemClass is "Defense")
+		    {
+			    inventoryManager.inventory.equippedDefence = selectedSlot+1;
+		    }
+	    }
     }
     
     public void ActionInspect()

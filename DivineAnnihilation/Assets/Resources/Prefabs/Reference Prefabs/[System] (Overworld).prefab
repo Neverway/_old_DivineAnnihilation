@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 391830294764140630}
   - component: {fileID: 7820007883688213086}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon2-5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -398,7 +398,7 @@ GameObject:
   - component: {fileID: 8379255355624851410}
   - component: {fileID: 3852065620235649897}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 2-4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5212,7 +5212,7 @@ GameObject:
   - component: {fileID: 1103934152616431694}
   - component: {fileID: 5573404450805673896}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 2-3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5663,7 +5663,19 @@ MonoBehaviour:
         m_Calls: []
     onSelected:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 7659151786474958650}
+          m_TargetAssemblyTypeName: UI_Inventory_ActionMenu, Assembly-CSharp
+          m_MethodName: ActionEquip
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   onBack:
     m_PersistentCalls:
       m_Calls:
@@ -6936,7 +6948,7 @@ GameObject:
   - component: {fileID: 6712580903585446275}
   - component: {fileID: 3607761367964014741}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 2-1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7929,68 +7941,72 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   active: 0
   inventory:
+    equippedUtility: 0
+    equippedWeapon: 0
+    equippedMagic: 0
+    equippedDefence: 0
     items:
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     equipment:
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
     - name: ---
       icon: {fileID: 21300000, guid: f7ff821f4466670f4b808b24dc0a7c9c, type: 3}
       description: 
       discardable: 0
       group: 
-      equipped: 0
+      itemClass: 
   OnCloseMenu:
     m_PersistentCalls:
       m_Calls:
@@ -8030,6 +8046,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  equipIndicatorPositions: []
   itemImageTargets:
   - {fileID: 3389643482641393158}
   - {fileID: 7069472616200246834}
@@ -8041,17 +8058,6 @@ MonoBehaviour:
   - {fileID: 1117714335157165989}
   - {fileID: 311209375550072882}
   - {fileID: 6764884476599063127}
-  equipImageTargets:
-  - {fileID: 3624307450571170220}
-  - {fileID: 8419036674615042589}
-  - {fileID: 8461900874035343006}
-  - {fileID: 2671418786085527996}
-  - {fileID: 6447336250104029134}
-  - {fileID: 3607761367964014741}
-  - {fileID: 8717994807134955087}
-  - {fileID: 5573404450805673896}
-  - {fileID: 3852065620235649897}
-  - {fileID: 7820007883688213086}
   itemTextTargets:
   - {fileID: 7817171212993844767}
   - {fileID: 141141349505126459}
@@ -8063,8 +8069,27 @@ MonoBehaviour:
   - {fileID: 3270646565539658865}
   - {fileID: 6720789924444054526}
   - {fileID: 4176909586585971400}
+  equipIndicators:
+  - {fileID: 3624307450571170220}
+  - {fileID: 8419036674615042589}
+  - {fileID: 8461900874035343006}
+  - {fileID: 2671418786085527996}
+  - {fileID: 6447336250104029134}
+  - {fileID: 3607761367964014741}
+  - {fileID: 8717994807134955087}
+  - {fileID: 5573404450805673896}
+  - {fileID: 3852065620235649897}
+  - {fileID: 7820007883688213086}
+  - {fileID: 1688112746997001595}
+  - {fileID: 3045356911581680626}
+  - {fileID: 1619601631628457865}
+  - {fileID: 7207433006365758251}
   itemScrollControl: {fileID: 1437978694443565167}
   equipmentScrollControl: {fileID: 6378083078152926773}
+  equipIndicatorUtility: {fileID: 21300000, guid: 968d77777f99485b6916621f6149c76c, type: 3}
+  equipIndicatorWeapon: {fileID: 21300000, guid: 028a10f0613cbde9a8b233c5e38ddce7, type: 3}
+  equipIndicatorMagic: {fileID: 21300000, guid: b6304140e0e014ac990c0e242269cd3d, type: 3}
+  equipIndicatorDefense: {fileID: 21300000, guid: 00954cd017e186e81a6fa9f5453573b2, type: 3}
 --- !u!114 &1676944115889892164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8437,7 +8462,7 @@ GameObject:
   - component: {fileID: 7329206934289418838}
   - component: {fileID: 8717994807134955087}
   m_Layer: 5
-  m_Name: EquipIcon
+  m_Name: EquipIcon 2-2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

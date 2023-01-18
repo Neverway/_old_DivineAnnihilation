@@ -14,6 +14,7 @@ public class UI_Inventory_Manager : MonoBehaviour
     public bool active;
     public Inventory inventory;
     [SerializeField] private UnityEvent OnCloseMenu;
+    [SerializeField] private Vector3[] equipIndicatorPositions;
 
 
     //=-----------------=
@@ -28,10 +29,14 @@ public class UI_Inventory_Manager : MonoBehaviour
     private System_MenuManager menuManager;
     private System_ItemPickups itemPickups;
     [SerializeField] private Image[] itemImageTargets;
-    [SerializeField] private Image[] equipImageTargets;
     [SerializeField] private TMP_Text[] itemTextTargets;
+    [SerializeField] private Image[] equipIndicators;
     [SerializeField] private UI_ScrollControl_Text itemScrollControl;
     [SerializeField] private UI_ScrollControl_Text equipmentScrollControl;
+    [SerializeField] private Sprite equipIndicatorUtility;
+    [SerializeField] private Sprite equipIndicatorWeapon;
+    [SerializeField] private Sprite equipIndicatorMagic;
+    [SerializeField] private Sprite equipIndicatorDefense;
 
 
     //=-----------------=
@@ -50,6 +55,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    ToggleMenuInput();
 	    if (!active) return;
 	    UpdateInventory();
+	    UpdateEquipIndicators();
     }
     
     //=-----------------=
@@ -96,6 +102,41 @@ public class UI_Inventory_Manager : MonoBehaviour
 		    itemScrollControl.SetSelectedText(i, inventory.items[i].name);
 		    equipmentScrollControl.SetNormalText(i, inventory.equipment[i].name);
 		    equipmentScrollControl.SetSelectedText(i, inventory.equipment[i].name);
+	    }
+    }
+
+    private void UpdateEquipIndicators()
+    {
+	    for (int i = 0; i < equipIndicators.Length-3; i++)
+	    {
+		    equipIndicators[i].enabled = false;
+	    }
+	    if (inventory.equippedUtility == 0) equipIndicators[10].enabled = true;
+	    else
+	    {
+		    equipIndicators[inventory.equippedUtility - 1].sprite = equipIndicatorWeapon;
+		    equipIndicators[inventory.equippedUtility - 1].enabled = true;
+	    }
+
+	    if (inventory.equippedWeapon == 0) equipIndicators[11].enabled = true;
+	    else
+	    {
+		    equipIndicators[inventory.equippedWeapon - 1].sprite = equipIndicatorWeapon;
+		    equipIndicators[inventory.equippedWeapon - 1].enabled = true;
+	    }
+
+	    if (inventory.equippedMagic == 0) equipIndicators[11].enabled = true;
+	    else
+	    {
+		    equipIndicators[inventory.equippedMagic - 1].sprite = equipIndicatorMagic;
+		    equipIndicators[inventory.equippedMagic - 1].enabled = true;
+	    }
+
+	    if (inventory.equippedDefence == 0) equipIndicators[11].enabled = true;
+	    else
+	    {
+		    equipIndicators[inventory.equippedDefence - 1].sprite = equipIndicatorDefense;
+		    equipIndicators[inventory.equippedDefence - 1].enabled = true;
 	    }
     }
     
@@ -152,14 +193,22 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    if (group == "Item") inventory.items[slot].description = itemPickups.GetItemDescription(_itemID);
 	    if (group == "Equipment") inventory.equipment[slot].description = itemPickups.GetItemDescription(_itemID);
 	    
-	    // Assign description to that slot
+	    // Assign discardable to that slot
 	    if (group == "Item") inventory.items[slot].discardable = itemPickups.GetItemDiscardable(_itemID);
 	    if (group == "Equipment") inventory.equipment[slot].discardable = itemPickups.GetItemDiscardable(_itemID);
+	    
+	    // Assign item class to that slot
+	    if (group == "Item") inventory.items[slot].itemClass = itemPickups.GetItemClass(_itemID);
+	    if (group == "Equipment") inventory.equipment[slot].itemClass = itemPickups.GetItemClass(_itemID);
     }
 
     [Serializable]
     public class Inventory
     {
+	    [Range(0,10)]public int equippedUtility;
+        [Range(0,10)]public int equippedWeapon;
+        [Range(0,10)]public int equippedMagic;
+        [Range(0,10)]public int equippedDefence;
 	    public Slot[] items;
 	    public Slot[] equipment;
     }
@@ -172,12 +221,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    public string description;
 	    public bool discardable;
 	    public string group;
-	    public int equipped;
-    }
-
-    public void InspectItem()
-    {
-	    
+	    public string itemClass;
     }
 }
 
