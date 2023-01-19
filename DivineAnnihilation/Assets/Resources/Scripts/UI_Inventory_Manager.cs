@@ -139,6 +139,16 @@ public class UI_Inventory_Manager : MonoBehaviour
 		    equipIndicators[inventory.equippedDefence - 1].enabled = true;
 	    }
     }
+
+    public void UnequipIfEquipped(int _itemSlot)
+    {
+	    print(_itemSlot);
+	    _itemSlot++;
+	    if (inventory.equippedUtility == _itemSlot) inventory.equippedUtility = 0;
+	    if (inventory.equippedWeapon == _itemSlot) inventory.equippedWeapon = 0;
+	    if (inventory.equippedMagic == _itemSlot) inventory.equippedMagic = 0;
+	    if (inventory.equippedDefence == _itemSlot) inventory.equippedDefence = 0;
+    }
     
     
     //=-----------------=
@@ -171,6 +181,10 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    // Assign description to that slot
 	    if (group == "Item") inventory.items[_itemSlot].discardable = false;
 	    if (group == "Equipment") inventory.equipment[_itemSlot].discardable = false;
+	    
+	    if (group == "Item") UnequipIfEquipped(_itemSlot);
+	    if (group == "Equipment") UnequipIfEquipped(_itemSlot+5);
+	    
     }
     
     public void AddItem(string _itemID)
