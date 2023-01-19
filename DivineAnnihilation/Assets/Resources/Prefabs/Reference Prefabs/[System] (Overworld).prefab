@@ -1552,7 +1552,14 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
   textboxData:
-    textboxLines: []
+    textboxLines:
+    - name: 
+      textContent: 
+      portraits:
+      - {fileID: 0}
+      OnLineFinish:
+        m_PersistentCalls:
+          m_Calls: []
     OnTextboxFinish:
       m_PersistentCalls:
         m_Calls:
@@ -4197,7 +4204,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textboxData:
-    textboxLines: []
+    textboxLines:
+    - name: 
+      textContent: 
+      portraits:
+      - {fileID: 0}
+      OnLineFinish:
+        m_PersistentCalls:
+          m_Calls: []
     OnTextboxFinish:
       m_PersistentCalls:
         m_Calls: []
@@ -8355,6 +8369,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   equipIndicatorPositions: []
+  menuManager: {fileID: 0}
   itemImageTargets:
   - {fileID: 3389643482641393158}
   - {fileID: 7069472616200246834}
