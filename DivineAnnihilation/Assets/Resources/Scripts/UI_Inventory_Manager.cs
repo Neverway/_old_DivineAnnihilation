@@ -26,7 +26,7 @@ public class UI_Inventory_Manager : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Menu_Pausing menuPausing;
-    private System_MenuManager menuManager;
+    public System_MenuManager menuManager;
     private System_ItemPickups itemPickups;
     [SerializeField] private Image[] itemImageTargets;
     [SerializeField] private TMP_Text[] itemTextTargets;
@@ -51,6 +51,7 @@ public class UI_Inventory_Manager : MonoBehaviour
 
     private void Update()
     {
+	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>(); // This fixes lost reference, resulting in menus getting stuck open
 	    menuPausing.active = active;
 	    ToggleMenuInput();
 	    if (!active) return;
