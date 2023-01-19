@@ -11,6 +11,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     // Public Variables
     //=-----------------=
     [SerializeField] private Vector3 exitOffset;
+    public string[] teleportEntitiesOnTag;
 
 
     //=-----------------=
@@ -43,7 +44,13 @@ public class Trigger_Warp_Area : MonoBehaviour
 		    // Play transition here
 	    }
 
-	    StartCoroutine(TeleportObject(other.gameObject));
+	    for (int i = 0; i < teleportEntitiesOnTag.Length; i++)
+	    {
+		    if (other.CompareTag(teleportEntitiesOnTag[i]))
+		    {
+			    StartCoroutine(TeleportObject(other.gameObject));
+		    }
+	    }
     }
     
     //=-----------------=

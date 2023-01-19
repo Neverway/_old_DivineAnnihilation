@@ -20,7 +20,7 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private bool invulnerable;
+    public bool invulnerable;
     private float currentInvulnerabilityDuration;
     
     
@@ -68,7 +68,7 @@ public class Entity_Stats : MonoBehaviour
 	    }
 	    else if (gameObject.CompareTag("Ent_Hostile"))
 	    {
-		    Destroy(gameObject);
+		    //Destroy(gameObject);
 	    }
     }
     

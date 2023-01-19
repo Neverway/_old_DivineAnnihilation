@@ -38,6 +38,7 @@ public class Trigger_Hurtbox : MonoBehaviour
     {
         foreach (var entity in targetEntities)
         {
+            if (!entity.GetComponent<Entity_Stats>()) return;
             entity.GetComponent<Entity_Stats>().ModifyHealthValue(-damageAmount);
         }
         if (!destroyOnActivated) return;
