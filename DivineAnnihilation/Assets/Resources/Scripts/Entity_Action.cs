@@ -4,7 +4,10 @@ using UnityEngine;
 
 public class Entity_Action : MonoBehaviour
 {
-    public bool doAction;
+    [Range(0,3)]
+    public int direction;
+
+    public Quaternion[] directionAngles;
 
     public GameObject swordActionHandle;
     // Start is called before the first frame update
@@ -16,19 +19,28 @@ public class Entity_Action : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!doAction) return;
+    }
+
+    private void SpellAction()
+    {
+        // Get weapon type
+        // Do appropriate action
+    }
+
+    private void UtilityAction()
+    {
+        // Get weapon type
+        // Do appropriate action
+    }
+    
+    private void SwingSword()
+    {
+        
+        swordActionHandle.transform.localRotation = directionAngles[direction];
         var entityAnimator = GetComponent<Entity_Animator>();
-        if (entityAnimator.faceDirection.x != 0)
-        {
-            print("Hiya");
-            if (entityAnimator.faceDirection.x > 0.1) swordActionHandle.transform.localRotation = new Quaternion(0,0,90,0);
-            if (entityAnimator.faceDirection.x < -0.1) swordActionHandle.transform.localRotation = new Quaternion(0,0,-90,0);
-        }
-        else if (entityAnimator.faceDirection.y != 0)
-        {
-            print("Wahoo");
-            if (entityAnimator.faceDirection.y > 0.1) swordActionHandle.transform.localRotation = new Quaternion(0,0,0,0);
-            if (entityAnimator.faceDirection.y < -0.1) swordActionHandle.transform.localRotation = new Quaternion(0,0,180,0);
-        }
+        if (entityAnimator.faceDirection.y > 0.1) direction = 0;
+        if (entityAnimator.faceDirection.y < -0.1) direction = 1;
+        if (entityAnimator.faceDirection.x > 0.1) direction = 3;
+        if (entityAnimator.faceDirection.x < -0.1) direction = 2;
     }
 }
