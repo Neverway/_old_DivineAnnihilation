@@ -9,7 +9,7 @@ public class Entity_Animator : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private Vector2 faceDirection;
+    public Vector2 faceDirection;
     [SerializeField] private bool linkFacingToMovement = true;
     [SerializeField] private Transform faceTarget;
 
@@ -98,6 +98,23 @@ public class Entity_Animator : MonoBehaviour
     {
 	    faceTarget = startingFaceTarget;
 	    faceDirection = startingFaceDirection;
+    }
+
+    public string GetFaceDirection()
+    {
+	    var facingHorizontal = Mathf.Max(Mathf.Abs(faceDirection.x), Mathf.Abs(faceDirection.y)) == Mathf.Abs(faceDirection.x);
+	    print(facingHorizontal + " |" + Mathf.Abs(faceDirection.x));
+	    if (facingHorizontal)
+	    {
+		    if (faceDirection.x >= 0.1) return "Left";
+		    if (faceDirection.x <= -0.1) return "Right";
+	    }
+	    else
+	    {
+		    if (faceDirection.y > 0.1) return "Front";
+		    if (faceDirection.y < -0.1) return "Back";
+	    }
+	    return "";
     }
 }
 
