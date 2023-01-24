@@ -1,6 +1,5 @@
 //========== Neverway 2022 Project Script | Written by Unknown Dev ============
 
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;

@@ -1,11 +1,38 @@
-using System.Collections;
-using System.Collections.Generic;
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+
 using UnityEngine;
 
 public class System_Pause_Manager : MonoBehaviour
 {
+    //=-----------------=
+    // Public Variables
+    //=-----------------=
+
+
+    //=-----------------=
+    // Private Variables
+    //=-----------------=
+    
+    
+    //=-----------------=
+    // Reference Variables
+    //=-----------------=
     private GameObject player;
 
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
+    
+    
+    //=-----------------=
+    // Internal Functions
+    //=-----------------=
+    
+    
+    //=-----------------=
+    // External Functions
+    //=-----------------=
     public void PausePlayer()
     {
         player = GameObject.FindWithTag("Ent_Player");

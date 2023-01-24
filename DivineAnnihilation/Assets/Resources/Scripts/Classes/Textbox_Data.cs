@@ -1,9 +1,8 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
 using System;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI;
 
 [Serializable]
 public class Textbox_Data

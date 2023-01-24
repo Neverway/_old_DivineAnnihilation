@@ -1,17 +1,28 @@
-using System.Collections;
-using System.Collections.Generic;
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class UI_GameOver_Actions : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    //=-----------------=
+    // Public Variables
+    //=-----------------=
+    
 
-    // Update is called once per frame
+    //=-----------------=
+    // Private Variables
+    //=-----------------=
+
+
+    //=-----------------=
+    // Reference Variables
+    //=-----------------=
+
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
     void Update()
     {
         if (Input.GetButtonDown("Interact"))
@@ -24,4 +35,14 @@ public class UI_GameOver_Actions : MonoBehaviour
             Application.Quit();
         }
     }
+    
+    
+    //=-----------------=
+    // Internal Functions
+    //=-----------------=
+
+
+    //=-----------------=
+    // External Functions
+    //=-----------------=
 }

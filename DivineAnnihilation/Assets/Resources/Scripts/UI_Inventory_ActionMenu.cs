@@ -1,15 +1,5 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
-// 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
-//
-//=============================================================================
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -45,11 +35,7 @@ public class UI_Inventory_ActionMenu : MonoBehaviour
 	    inventoryManager = FindObjectOfType<UI_Inventory_Manager>();
 	    textboxManager = FindObjectOfType<UI_Textbox_Manager>();
     }
-
-    private void Update()
-    {
-	
-    }
+    
     
     //=-----------------=
     // Internal Functions

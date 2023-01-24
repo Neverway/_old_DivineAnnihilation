@@ -36,10 +36,6 @@ public class Linear_Controller_2D : MonoBehaviour
         entityRigidbody = GetComponent<Rigidbody2D>();
     }
 
-    private void Update()
-    {
-    }
-
     private void FixedUpdate()
     {
         // Invert horizontal axis

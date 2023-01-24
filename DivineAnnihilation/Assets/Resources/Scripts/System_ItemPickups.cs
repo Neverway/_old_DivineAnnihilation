@@ -1,15 +1,6 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
-// 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
-//
-//=============================================================================
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class System_ItemPickups : MonoBehaviour
