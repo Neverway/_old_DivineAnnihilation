@@ -8572,7 +8572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   faceDirection: {x: 0, y: 0}
   linkFacingToMovement: 0
-  faceTarget: {fileID: 0}
+  faceTarget: {fileID: 670638945}
 --- !u!114 &1687854020
 MonoBehaviour:
   m_ObjectHideFlags: 0
