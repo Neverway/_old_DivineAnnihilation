@@ -1,0 +1,93 @@
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class Entity_Actions : MonoBehaviour
+{
+    //=-----------------=
+    // Public Variables
+    //=-----------------=
+    [SerializeField] private string[] hurtsEntitiesOnTag;
+    [SerializeField] private string weaponID;
+    [SerializeField] private float TEMPweaponLifetime;
+    [SerializeField] private Vector3 weaponOffset;
+
+
+    //=-----------------=
+    // Private Variables
+    //=-----------------=
+    private bool performingAction;
+    
+    
+    //=-----------------=
+    // Reference Variables
+    //=-----------------=
+    private System_ItemPickups itemPickups;
+    [SerializeField] private GameObject bladedPrefab;
+
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
+    private IEnumerator ActionTime(float _ActionDuration)
+    {
+	    yield return new WaitForSeconds(_ActionDuration);
+	    performingAction = false;
+    }
+
+    private void Start()
+    {
+	    itemPickups = FindObjectOfType<System_ItemPickups>();
+    }
+
+    private void Update()
+    {
+	
+    }
+    
+    //=-----------------=
+    // Internal Functions
+    //=-----------------=
+    private Quaternion GetDirection()
+    {
+	    // Added direction checker
+	    return new Quaternion(0, 0, 0, 0);
+    }
+    
+    
+    //=-----------------=
+    // External Functions
+    //=-----------------=
+    public void UseWeapon()
+    {
+	    if (performingAction) return;
+	    performingAction = true;
+	    StartCoroutine(ActionTime(TEMPweaponLifetime));
+	    // Create weapon
+	    var weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+	    var weaponHurtBox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
+	    var weaponGraphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
+	    // Assign damage
+	    if (weaponHurtBox) weaponHurtBox.damageAmount = 5; // replace with getting system item damage value
+	    // Assign targets
+	    if (weaponHurtBox) weaponHurtBox.hurtsEntitiesOnTag = hurtsEntitiesOnTag;
+	    // Assign graphic
+	    if (weaponGraphic) weaponGraphic.sprite = itemPickups.GetItemIcon(weaponID);
+	    // Destroy weapon
+	    Destroy(weapon, TEMPweaponLifetime);
+    }
+
+    public void UseMagic()
+    {
+	    
+    }
+
+    public void UseUtility()
+    {
+	    
+    }
+}
+

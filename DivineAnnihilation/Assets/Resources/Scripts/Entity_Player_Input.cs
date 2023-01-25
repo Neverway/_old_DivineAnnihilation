@@ -20,6 +20,7 @@ public class Entity_Player_Input : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Entity_Movement entityMovement;
+    private Entity_Actions entityActions;
 
 
     //=-----------------=
@@ -28,6 +29,7 @@ public class Entity_Player_Input : MonoBehaviour
     private void Start()
     {
 	    entityMovement = GetComponent<Entity_Movement>();
+	    entityActions = GetComponent<Entity_Actions>();
 
 	    if (PlayerPrefs.GetInt("LoadingNewRoom", 1) != 1) return;
 	    transform.position = new Vector3(
@@ -54,6 +56,9 @@ public class Entity_Player_Input : MonoBehaviour
 
 	    // Apply player movement to entity
 	    entityMovement.moveDirection = movement;
+	    
+	    // Interact
+	    if (Input.GetButton("Interact") && entityActions) entityActions.UseWeapon(); // Replace UseWeapon with generic ExecuteAction function
     }
     
     //=-----------------=
