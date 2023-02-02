@@ -50,7 +50,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     private IEnumerator TeleportObject(GameObject _object)
     {
 	    yield return new WaitForSeconds(teleportDelay);
-	    _object.transform.position = exitTarget.position + exitOffset;
+	    if (_object != null) _object.transform.position = exitTarget.position + exitOffset;
     }
 
 
