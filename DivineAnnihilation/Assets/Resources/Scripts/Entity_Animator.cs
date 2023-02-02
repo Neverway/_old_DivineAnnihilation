@@ -99,5 +99,10 @@ public class Entity_Animator : MonoBehaviour
 	    faceTarget = startingFaceTarget;
 	    faceDirection = startingFaceDirection;
     }
+
+    public Vector2 GetFaceDirection()
+    {
+	    return faceDirection;
+    }
 }
 

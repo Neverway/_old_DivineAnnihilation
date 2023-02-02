@@ -1904,7 +1904,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 420709675}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8, y: -4, z: 0}
+  m_LocalPosition: {x: -10, y: -4, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2171,6 +2171,8 @@ MonoBehaviour:
   weaponID: 
   TEMPweaponLifetime: 0
   weaponOffset: {x: 0, y: 0, z: 0}
+  wows: {x: 0, y: 0, z: 0}
+  wowows: {x: 0, y: 0, z: 0}
   bladedPrefab: {fileID: 0}
 --- !u!1 &425990849
 GameObject:
@@ -3254,6 +3256,8 @@ MonoBehaviour:
   weaponID: Sword
   TEMPweaponLifetime: 1
   weaponOffset: {x: 0, y: 1, z: 0}
+  wows: {x: 0, y: 0, z: 0}
+  wowows: {x: 0, y: 0, z: 0}
   bladedPrefab: {fileID: 7829260362259405512, guid: 9dea074db34446cfb9b4b258778506a6, type: 3}
 --- !u!1 &692325366
 GameObject:
@@ -4661,7 +4665,7 @@ GameObject:
   - component: {fileID: 968135774}
   m_Layer: 10
   m_Name: Entity
-  m_TagString: Ent_Hostile
+  m_TagString: Ent_Peaceful
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5909,7 +5913,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1253917274}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: -4, z: 0}
+  m_LocalPosition: {x: -8, y: -4, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6161,6 +6165,8 @@ MonoBehaviour:
   weaponID: 
   TEMPweaponLifetime: 0
   weaponOffset: {x: 0, y: 0, z: 0}
+  wows: {x: 0, y: 0, z: 0}
+  wowows: {x: 0, y: 0, z: 0}
   bladedPrefab: {fileID: 0}
 --- !u!1 &1316786638
 GameObject:
@@ -7655,7 +7661,7 @@ GameObject:
   - component: {fileID: 1593446996}
   m_Layer: 10
   m_Name: Passive
-  m_TagString: Ent_Hostile
+  m_TagString: Ent_Peaceful
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

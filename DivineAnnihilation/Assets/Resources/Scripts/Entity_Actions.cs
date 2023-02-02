@@ -14,6 +14,8 @@ public class Entity_Actions : MonoBehaviour
     [SerializeField] private string weaponID;
     [SerializeField] private float TEMPweaponLifetime;
     [SerializeField] private Vector3 weaponOffset;
+    [SerializeField] private Vector3 wows;
+    [SerializeField] private Vector3 wowows;
 
 
     //=-----------------=
@@ -54,6 +56,11 @@ public class Entity_Actions : MonoBehaviour
     private Quaternion GetDirection()
     {
 	    // Added direction checker
+	    var entityAnimator = GetComponent<Entity_Animator>();
+	    if (entityAnimator.GetFaceDirection().y > 0.1) return new Quaternion(0, 0, 0, 0);
+	    if (entityAnimator.GetFaceDirection().y < -0.1) return new Quaternion(0, 0, 180, 0);
+	    if (entityAnimator.GetFaceDirection().x > 0.1) return new Quaternion(90, 90, 0, 0);
+	    if (entityAnimator.GetFaceDirection().x < -0.1) return new Quaternion(90, -90, 0, 0);
 	    return new Quaternion(0, 0, 0, 0);
     }
     
