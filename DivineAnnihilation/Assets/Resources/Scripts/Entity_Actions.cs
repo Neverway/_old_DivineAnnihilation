@@ -14,8 +14,6 @@ public class Entity_Actions : MonoBehaviour
     [SerializeField] private string weaponID;
     [SerializeField] private float TEMPweaponLifetime;
     [SerializeField] private Vector3 weaponOffset;
-    [SerializeField] private Vector3 wows;
-    [SerializeField] private Vector3 wowows;
 
 
     //=-----------------=
