@@ -3254,7 +3254,7 @@ MonoBehaviour:
   hurtsEntitiesOnTag:
   - Ent_Hostile
   weaponID: Sword
-  TEMPweaponLifetime: 1
+  TEMPweaponLifetime: 0.45
   weaponOffset: {x: 0, y: 1, z: 0}
   wows: {x: 0, y: 0, z: 0}
   wowows: {x: 0, y: 0, z: 0}

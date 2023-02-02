@@ -42,11 +42,7 @@ public class Entity_Actions : MonoBehaviour
     {
 	    itemPickups = FindObjectOfType<System_ItemPickups>();
     }
-
-    private void Update()
-    {
-	
-    }
+    
     
     //=-----------------=
     // Internal Functions
