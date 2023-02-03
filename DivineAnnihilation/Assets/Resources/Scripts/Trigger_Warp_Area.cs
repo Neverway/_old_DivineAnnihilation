@@ -36,6 +36,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
+	    if (other.CompareTag("Ent_Hitbox")) return;
 	    if (other.gameObject.GetComponent<Entity_Player_Input>())
 	    {
 		    // Play transition here

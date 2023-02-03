@@ -12,12 +12,13 @@ public class Angular_Controller_2D : MonoBehaviour
     public Vector3 startingRotation;
     public Vector3 endingRotation;
     public bool repeating;
+    public bool invertDirection;
     
 
     //=-----------------=
     // Private Variables
     //=-----------------=
-    public bool rotating;
+    private bool rotating;
     
     
     //=-----------------=
@@ -49,11 +50,13 @@ public class Angular_Controller_2D : MonoBehaviour
         Quaternion targetRotation = transform.localRotation * Quaternion.Euler(endingRotation.x, endingRotation.y, endingRotation.z);
         while (timeElapsed < duration)
         {
-            transform.localRotation = Quaternion.Slerp(startRotation, targetRotation, timeElapsed / duration);
+            if (!invertDirection) transform.localRotation = Quaternion.Slerp(startRotation, targetRotation, timeElapsed / duration);
+            else transform.localRotation = Quaternion.Slerp(targetRotation, startRotation, timeElapsed / duration);
             timeElapsed += Time.deltaTime;
             yield return null;
         }
-        transform.localRotation = targetRotation;
+        if (!invertDirection) transform.localRotation = targetRotation;
+        else transform.localRotation = startRotation;
         if (repeating) rotating = false;
     }
 

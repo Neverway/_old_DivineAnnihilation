@@ -1,8 +1,6 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Entity_Actions : MonoBehaviour
@@ -20,6 +18,7 @@ public class Entity_Actions : MonoBehaviour
     // Private Variables
     //=-----------------=
     private bool performingAction;
+    private bool alternatingAttackDirection;
     
     
     //=-----------------=
@@ -71,12 +70,16 @@ public class Entity_Actions : MonoBehaviour
 	    var weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
 	    var weaponHurtBox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
 	    var weaponGraphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
+	    var weaponAngularController = weapon.GetComponent<Angular_Controller_2D>();
 	    // Assign damage
 	    if (weaponHurtBox) weaponHurtBox.damageAmount = 5; // replace with getting system item damage value
 	    // Assign targets
 	    if (weaponHurtBox) weaponHurtBox.hurtsEntitiesOnTag = hurtsEntitiesOnTag;
 	    // Assign graphic
 	    if (weaponGraphic) weaponGraphic.sprite = itemPickups.GetItemIcon(weaponID);
+	    // Assign alternating slash direction
+	    alternatingAttackDirection = !alternatingAttackDirection;
+	    weaponAngularController.invertDirection = alternatingAttackDirection;
 	    // Destroy weapon
 	    Destroy(weapon, TEMPweaponLifetime);
     }

@@ -14,6 +14,7 @@ public class Entity_Stats : MonoBehaviour
     public float maxHealth = 100f;
     public float currentHealth = 100f;
     public float invulnerabilityDuration = 0f;
+    public bool debugEntityCantDie;
 
 
     //=-----------------=
@@ -58,15 +59,18 @@ public class Entity_Stats : MonoBehaviour
     {
 	    if (gameObject.CompareTag("Ent_Player"))
 	    {
+		    if (debugEntityCantDie) return;
 		    SceneManager.LoadScene("GameOver");
 		    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
 	    } 
 	    else if (gameObject.CompareTag("Ent_Party"))
 	    {
+		    if (debugEntityCantDie) return;
 		    Debug.Log("Party member '" + gameObject.name + "' is critically injured!");
 	    }
 	    else if (gameObject.CompareTag("Ent_Hostile"))
 	    {
+		    if (debugEntityCantDie) return;
 		    Destroy(gameObject);
 	    }
     }
