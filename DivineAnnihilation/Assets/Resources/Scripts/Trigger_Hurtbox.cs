@@ -13,7 +13,7 @@ public class Trigger_Hurtbox : MonoBehaviour
     public bool destroyOnActivated;
     public bool onlyAffectsFootColliders;
     public float lifetimeOnActivated;
-    public string[] hurtsEntitiesOnTag;
+    public string[] effectsEntitiesOnTag;
 
 
     //=-----------------=
@@ -51,16 +51,16 @@ public class Trigger_Hurtbox : MonoBehaviour
         {
             if (!other.CompareTag("Ent_Hitbox")) return;
             var entity = other.transform.parent.gameObject;
-            for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                if (entity.CompareTag(hurtsEntitiesOnTag[i])) targetEntities.Add(entity.gameObject);
+                if (entity.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Add(entity.gameObject);
             }
         }
         else
         {
-            for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                if (other.CompareTag(hurtsEntitiesOnTag[i])) targetEntities.Add(other.gameObject);
+                if (other.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Add(other.gameObject);
             }
         }
     }
@@ -71,16 +71,16 @@ public class Trigger_Hurtbox : MonoBehaviour
         {
             if (!other.CompareTag("Ent_Hitbox")) return;
             var entity = other.transform.parent.gameObject;
-            for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                if (entity.CompareTag(hurtsEntitiesOnTag[i])) targetEntities.Remove(entity.gameObject);
+                if (entity.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Remove(entity.gameObject);
             }
         }
         else
         {
-            for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                if (other.CompareTag(hurtsEntitiesOnTag[i])) targetEntities.Remove(other.gameObject);
+                if (other.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Remove(other.gameObject);
             }
         }
     }

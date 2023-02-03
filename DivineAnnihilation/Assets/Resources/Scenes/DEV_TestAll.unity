@@ -1999,7 +1999,6 @@ GameObject:
   - component: {fileID: 420709679}
   - component: {fileID: 420709678}
   - component: {fileID: 420709677}
-  - component: {fileID: 420709688}
   m_Layer: 10
   m_Name: Chaser
   m_TagString: Ent_Hostile
@@ -2057,7 +2056,7 @@ MonoBehaviour:
   stoppingDistance: 0.1
   outOfRangeDistance: 10
   teleportIfOutOfRange: 0
-  followingTarget: 0
+  followingTarget: 1
   followTarget: {fileID: 670638945}
 --- !u!114 &420709679
 MonoBehaviour:
@@ -2100,8 +2099,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uniqueEntityID: dev_chaser
-  maxHealth: 100
-  currentHealth: 100
+  maxHealth: 50
+  currentHealth: 50
   invulnerabilityDuration: 0.5
   debugEntityCantDie: 1
 --- !u!114 &420709681
@@ -2269,23 +2268,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 1
---- !u!114 &420709688
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 420709675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4342eb54a6408d160942a4615b8059ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hurtsEntitiesOnTag: []
-  weaponID: 
-  TEMPweaponLifetime: 0
-  weaponOffset: {x: 0, y: 0, z: 0}
-  bladedPrefab: {fileID: 0}
 --- !u!1 &425990849
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,7 +3347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4342eb54a6408d160942a4615b8059ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hurtsEntitiesOnTag:
+  effectsEntitiesOnTag:
   - Ent_Hostile
   weaponID: Sword
   TEMPweaponLifetime: 0.45
@@ -6275,7 +6257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4342eb54a6408d160942a4615b8059ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hurtsEntitiesOnTag: []
+  effectsEntitiesOnTag: []
   weaponID: 
   TEMPweaponLifetime: 0
   weaponOffset: {x: 0, y: 0, z: 0}
@@ -7957,7 +7939,7 @@ MonoBehaviour:
   destroyOnActivated: 0
   onlyAffectsFootColliders: 1
   lifetimeOnActivated: 0
-  hurtsEntitiesOnTag:
+  effectsEntitiesOnTag:
   - Ent_Player
   - Ent_Party
   targetEntities: []
@@ -10311,7 +10293,7 @@ Camera:
   m_Depth: 100
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 1143
+    m_Bits: 1079
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0

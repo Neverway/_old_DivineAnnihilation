@@ -21,6 +21,7 @@ public class Entity_Player_Input : MonoBehaviour
     //=-----------------=
     private Entity_Movement entityMovement;
     private Entity_Actions entityActions;
+    private UI_Shelf_Action shelfAction;
 
 
     //=-----------------=
@@ -58,7 +59,8 @@ public class Entity_Player_Input : MonoBehaviour
 	    entityMovement.moveDirection = movement;
 	    
 	    // Interact
-	    if (Input.GetButton("Interact") && entityActions) entityActions.UseWeapon(); // Replace UseWeapon with generic ExecuteAction function
+	    if (Input.GetButton("Interact") && entityActions && PlayerPrefs.GetInt("CurrentShelfAction", 0)==0) 
+		    entityActions.UseWeapon(); // Replace UseWeapon with generic ExecuteAction function
     }
     
     //=-----------------=
