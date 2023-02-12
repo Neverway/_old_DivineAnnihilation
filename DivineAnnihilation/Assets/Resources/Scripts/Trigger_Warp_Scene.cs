@@ -10,7 +10,7 @@ public class Trigger_Warp_Scene : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private SceneAsset targetScene;
+    [SerializeField] private string targetScene;
     [SerializeField] private bool useRelativeExitPosition;
     [SerializeField] private Vector3 nextRoomExitPosition;
 
@@ -32,7 +32,7 @@ public class Trigger_Warp_Scene : MonoBehaviour
     private void OnDrawGizmos()
     {
 	    Gizmos.color = new Color(0.4f,0.2f,0.5f,0.1f);
-	    if (!targetScene) return;
+	    if (targetScene == "") return;
 	    if (useRelativeExitPosition)
 	    {
 		    Gizmos.DrawLine(transform.position, transform.position+nextRoomExitPosition);
@@ -74,8 +74,8 @@ public class Trigger_Warp_Scene : MonoBehaviour
 	    
 	    PlayerPrefs.SetInt("LoadingNewRoom", 1);
 	    
-	    PlayerPrefs.SetString("CurrentRoom", targetScene.name);
-	    SceneManager.LoadScene(targetScene.name);
+	    PlayerPrefs.SetString("CurrentRoom", targetScene);
+	    SceneManager.LoadScene(targetScene);
     }
 
 
