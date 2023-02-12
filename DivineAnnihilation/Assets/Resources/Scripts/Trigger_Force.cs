@@ -82,8 +82,6 @@ public class Trigger_Force : MonoBehaviour
         var forceDirection = new Vector2(
             Mathf.Clamp((wielder.transform.position.x - _entity.transform.position.x)*-1, -1, 1),
             Mathf.Clamp((wielder.transform.position.y - _entity.transform.position.y)*-1, -1, 1));
-        
-        print("x:" + forceDirection.x + " | y:" + forceDirection.y);
         linearController2D.velocity = forceDirection;
         linearController2D.speed = force;
         Destroy(linearController2D, effectDuration);
