@@ -25,6 +25,7 @@ public class Entity_Actions : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private System_ItemPickups itemPickups;
+    [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
 
 
@@ -63,25 +64,31 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public void UseWeapon()
     {
+	    if (inventoryManager) weaponID = inventoryManager.GetEquippedWeapon();
+	    if (weaponID == "") return;
 	    if (performingAction) return;
 	    performingAction = true;
 	    StartCoroutine(ActionTime(TEMPweaponLifetime));
+	    
 	    // Create weapon
 	    var weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
 	    var weaponForce = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
 	    var weaponHurtBox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
 	    var weaponGraphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
 	    var weaponAngularController = weapon.GetComponent<Angular_Controller_2D>();
-	    // Assign damage
-	    if (weaponHurtBox) weaponHurtBox.damageAmount = 40; // replace with getting system item damage value
-	    // Assign targets
-	    if (weaponForce) weaponForce.effectsEntitiesOnTag = effectsEntitiesOnTag;
-	    if (weaponHurtBox) weaponHurtBox.effectsEntitiesOnTag = effectsEntitiesOnTag;
-	    // Assign graphic
+	    
+	    // Assign weapon data
 	    if (weaponGraphic) weaponGraphic.sprite = itemPickups.GetItemIcon(weaponID);
+	    if (weaponHurtBox) weaponHurtBox.effectsEntitiesOnTag = effectsEntitiesOnTag;
+	    if (weaponHurtBox) weaponHurtBox.damageAmount = itemPickups.GetWeaponDamage(weaponID); // replace with getting system item damage value
+	    if (weaponForce) weaponForce.effectsEntitiesOnTag = effectsEntitiesOnTag;
+	    if (weaponForce) weaponForce.force = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
+	    if (weaponForce) weaponForce.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
+	    
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
 	    weaponAngularController.invertDirection = alternatingAttackDirection;
+	    
 	    // Destroy weapon
 	    Destroy(weapon, TEMPweaponLifetime);
     }

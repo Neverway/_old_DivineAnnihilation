@@ -56,7 +56,10 @@ public class System_ItemPickups : MonoBehaviour
         public string ID;
         public Sprite sprite;
         public string description;
-        public bool discardable;
+        public bool discardable = true;
+        public float damage = 30f;
+        public float knockbackForce = 10f;
+        public float knockbackDuration = 0.15f;
     }
     
     [Serializable]
@@ -66,6 +69,9 @@ public class System_ItemPickups : MonoBehaviour
         public Sprite sprite;
         public string description;
         public bool discardable;
+        public float damage;
+        public float knockbackForce;
+        public float knockbackDuration;
     }
     
     [Serializable]
@@ -75,6 +81,9 @@ public class System_ItemPickups : MonoBehaviour
         public Sprite sprite;
         public string description;
         public bool discardable;
+        public float damage;
+        public float knockbackForce;
+        public float knockbackDuration;
     }
     
     [Serializable]
@@ -84,6 +93,9 @@ public class System_ItemPickups : MonoBehaviour
         public Sprite sprite;
         public string description;
         public bool discardable;
+        public float damage;
+        public float knockbackForce;
+        public float knockbackDuration;
     }
     
     [Serializable]
@@ -170,6 +182,33 @@ public class System_ItemPickups : MonoBehaviour
         foreach (var item in items.equipment) { if (item.ID == _itemID) return item.discardable; }
         foreach (var item in items.consumables) { if (item.ID == _itemID) return item.discardable; }
         return false;
+    }
+
+    public float GetWeaponDamage(string _itemID)
+    {
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.damage; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.damage; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.damage; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.damage; }
+        return 1;
+    }
+
+    public float GetWeaponKnockbackForce(string _itemID)
+    {
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.knockbackForce; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.knockbackForce; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.knockbackForce; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.knockbackForce; }
+        return 1;
+    }
+
+    public float GetWeaponEffectDuration(string _itemID)
+    {
+        foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.knockbackDuration; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.knockbackDuration; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.knockbackDuration; }
+        foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.knockbackDuration; }
+        return 1;
     }
 }
 
