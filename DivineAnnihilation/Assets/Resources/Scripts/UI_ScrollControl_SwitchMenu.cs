@@ -44,7 +44,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 	    // Scroll up and down through the menu
 	    if (!horizontalScrolling)
 		{
-			if (Input.GetButton("MoveUp") && previousMenu)
+			if (Input.GetButton("MoveUp") && previousMenu || Input.GetAxisRaw("MoveUp") >= 0.01f && previousMenu)
 			{
 				var currentMenu = gameObject.GetComponent<UI_ScrollControl_Text>();
 				previousMenu.enabled = true;
@@ -53,7 +53,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				currentMenu.enabled = false;
 				OnSwitchPrevious.Invoke();
 			}
-			else if (Input.GetButton("MoveDown") && nextMenu)
+			else if (Input.GetButton("MoveDown") && nextMenu || Input.GetAxisRaw("MoveDown") >= 0.01f && nextMenu)
 			{
 				var currentMenu = gameObject.GetComponent<UI_ScrollControl_Text>();
 				nextMenu.enabled = true;
@@ -67,7 +67,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 	    // Scroll left and right through the menu
 		else
 		{
-			if (Input.GetButton("MoveLeft") && previousMenu)
+			if (Input.GetButton("MoveLeft") && previousMenu || Input.GetAxisRaw("MoveLeft") >= 0.01f && previousMenu)
 			{
 				var currentMenu = gameObject.GetComponent<UI_ScrollControl_Text>();
 				previousMenu.enabled = true;
@@ -76,7 +76,7 @@ public class UI_ScrollControl_SwitchMenu : MonoBehaviour
 				currentMenu.enabled = false;
 				OnSwitchPrevious.Invoke();
 			}
-			else if (Input.GetButton("MoveRight") && nextMenu)
+			else if (Input.GetButton("MoveRight") && nextMenu || Input.GetAxisRaw("MoveRight") >= 0.01f && nextMenu)
 			{
 				var currentMenu = gameObject.GetComponent<UI_ScrollControl_Text>();
 				nextMenu.enabled = true;

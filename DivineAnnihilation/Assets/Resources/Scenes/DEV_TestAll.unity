@@ -5279,6 +5279,8 @@ MonoBehaviour:
   weaponOffset: {x: 0, y: 1, z: 0}
   inventoryManager: {fileID: 1510072996379140181}
   bladedPrefab: {fileID: 7829260362259405512, guid: 9dea074db34446cfb9b4b258778506a6, type: 3}
+  bludgeoningPrefab: {fileID: 7829260362259405512, guid: 59c35f702f6ee891ab696c5bf9c4d4b5, type: 3}
+  polearmPrefab: {fileID: 7829260362259405512, guid: 02eaa200f220b54368c63f12ba673560, type: 3}
 --- !u!1 &692325366
 GameObject:
   m_ObjectHideFlags: 0
@@ -9730,6 +9732,8 @@ MonoBehaviour:
   weaponOffset: {x: 0, y: 0, z: 0}
   inventoryManager: {fileID: 0}
   bladedPrefab: {fileID: 0}
+  bludgeoningPrefab: {fileID: 0}
+  polearmPrefab: {fileID: 0}
 --- !u!1 &1263292180
 GameObject:
   m_ObjectHideFlags: 0
@@ -19425,7 +19429,7 @@ MonoBehaviour:
         knockbackDuration: 0.2
       poleArm:
       - ID: Spear
-        sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+        sprite: {fileID: 21300000, guid: 91da7eb833f7e32ce9d39bbc8c2d0775, type: 3}
         description: Better than a Halberd? Maybe. | Atk. 20 | Knb. -10 |
         discardable: 1
         damage: 20

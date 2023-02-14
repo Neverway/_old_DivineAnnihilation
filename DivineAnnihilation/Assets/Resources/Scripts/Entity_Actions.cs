@@ -19,6 +19,7 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     private bool performingAction;
     private bool alternatingAttackDirection;
+    private GameObject weapon;
     
     
     //=-----------------=
@@ -27,6 +28,8 @@ public class Entity_Actions : MonoBehaviour
     private System_ItemPickups itemPickups;
     [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
+    [SerializeField] private GameObject bludgeoningPrefab;
+    [SerializeField] private GameObject polearmPrefab;
 
 
     //=-----------------=
@@ -71,7 +74,13 @@ public class Entity_Actions : MonoBehaviour
 	    StartCoroutine(ActionTime(TEMPweaponLifetime));
 	    
 	    // Create weapon
-	    var weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+	    if (itemPickups.GetItemClass(weaponID) == "Bladed") 
+		    weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+	    else if (itemPickups.GetItemClass(weaponID) == "Bludgeoning") 
+		    weapon = Instantiate(bludgeoningPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+	    else if (itemPickups.GetItemClass(weaponID) == "Pole-Arm") 
+		    weapon = Instantiate(polearmPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+	    else return;
 	    var weaponForce = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
 	    var weaponHurtBox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
 	    var weaponGraphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
