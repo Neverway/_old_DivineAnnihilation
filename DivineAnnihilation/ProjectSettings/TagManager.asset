@@ -8,6 +8,7 @@ TagManager:
   - Ent_Party
   - Ent_Peaceful
   - Ent_Hostile
+  - Ent_Hitbox
   layers:
   - Default
   - TransparentFX

@@ -26,7 +26,7 @@ public class Entity_Follower_Input : MonoBehaviour
     private Path path;
     private int currentWaypoint;
     private float targetDistance;
-    public Vector2 direction;
+    private Vector2 direction;
     
     
     //=-----------------=

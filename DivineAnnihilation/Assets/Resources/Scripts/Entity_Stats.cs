@@ -14,6 +14,8 @@ public class Entity_Stats : MonoBehaviour
     public float maxHealth = 100f;
     public float currentHealth = 100f;
     public float invulnerabilityDuration = 0f;
+    public bool usePersistentEntityData = true;
+    public bool debugEntityCantDie;
 
 
     //=-----------------=
@@ -33,7 +35,7 @@ public class Entity_Stats : MonoBehaviour
     //=-----------------=
     private void Awake()
     {
-	    currentHealth = PlayerPrefs.GetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
+	    if (usePersistentEntityData) currentHealth = PlayerPrefs.GetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
 	    // This is for resetting the players health if they just reloaded from the game over screen
 	    if (currentHealth == 0 && gameObject.CompareTag("Ent_Player")) currentHealth = maxHealth;
     }
@@ -41,7 +43,7 @@ public class Entity_Stats : MonoBehaviour
     private void Update()
     {
 	    if (currentHealth <= 0) Die();
-	    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", currentHealth);
+	    if (usePersistentEntityData) PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", currentHealth);
     }
 
     private IEnumerator Invulnerability()
@@ -58,15 +60,18 @@ public class Entity_Stats : MonoBehaviour
     {
 	    if (gameObject.CompareTag("Ent_Player"))
 	    {
+		    if (debugEntityCantDie) return;
 		    SceneManager.LoadScene("GameOver");
 		    PlayerPrefs.SetFloat("ent_"+uniqueEntityID+"_currentHealth", maxHealth);
 	    } 
 	    else if (gameObject.CompareTag("Ent_Party"))
 	    {
+		    if (debugEntityCantDie) return;
 		    Debug.Log("Party member '" + gameObject.name + "' is critically injured!");
 	    }
 	    else if (gameObject.CompareTag("Ent_Hostile"))
 	    {
+		    if (debugEntityCantDie) return;
 		    Destroy(gameObject);
 	    }
     }

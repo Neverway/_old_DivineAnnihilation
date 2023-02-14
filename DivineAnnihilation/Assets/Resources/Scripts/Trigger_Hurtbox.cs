@@ -11,8 +11,9 @@ public class Trigger_Hurtbox : MonoBehaviour
     public float damageAmount;
     public float triggerLifetime;
     public bool destroyOnActivated;
+    public bool onlyAffectsFootColliders;
     public float lifetimeOnActivated;
-    public string[] hurtsEntitiesOnTag;
+    public string[] effectsEntitiesOnTag;
 
 
     //=-----------------=
@@ -46,22 +47,40 @@ public class Trigger_Hurtbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+        if (!onlyAffectsFootColliders)
         {
-            if (other.CompareTag(hurtsEntitiesOnTag[i]))
+            if (!other.CompareTag("Ent_Hitbox")) return;
+            var entity = other.transform.parent.gameObject;
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                targetEntities.Add(other.gameObject);
+                if (entity.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Add(entity.gameObject);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
+            {
+                if (other.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Add(other.gameObject);
             }
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        for (int i = 0; i < hurtsEntitiesOnTag.Length; i++)
+        if (!onlyAffectsFootColliders)
         {
-            if (other.CompareTag(hurtsEntitiesOnTag[i]))
+            if (!other.CompareTag("Ent_Hitbox")) return;
+            var entity = other.transform.parent.gameObject;
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
             {
-                targetEntities.Remove(other.gameObject);
+                if (entity.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Remove(entity.gameObject);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < effectsEntitiesOnTag.Length; i++)
+            {
+                if (other.CompareTag(effectsEntitiesOnTag[i])) targetEntities.Remove(other.gameObject);
             }
         }
     }

@@ -217,6 +217,13 @@ public class UI_Inventory_Manager : MonoBehaviour
 	    if (group == "Equipment") inventory.equipment[slot].itemClass = itemPickups.GetItemClass(_itemID);
     }
 
+    public string GetEquippedWeapon()
+    {
+	    if (inventory.equippedWeapon == 0) return "";
+	    if (inventory.equippedWeapon > 5) return inventory.equipment[inventory.equippedWeapon-6].name;
+	    return inventory.equipment[inventory.equippedWeapon].name;
+    }
+
     [Serializable]
     public class Inventory
     {

@@ -19,7 +19,6 @@ public class Entity_Chaser : MonoBehaviour
     private Path path;
     private int currentWaypoint;
     private float targetDistance;
-    public Vector2 direction;
     
     
     //=-----------------=
