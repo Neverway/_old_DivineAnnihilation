@@ -45,7 +45,8 @@ public class Linear_Controller_2D : MonoBehaviour
         if (invertVerticalAxis) velocity.y *= -1;
 
         // Update object position
-        entityRigidbody.MovePosition(entityRigidbody.position + new Vector2(velocity.x, velocity.y) * (speed * Time.fixedDeltaTime));
+        print(transform.position);
+        entityRigidbody.MovePosition(transform.position + new Vector3(velocity.x, velocity.y, transform.position.z) * (speed * Time.fixedDeltaTime));
     }
     
     //=-----------------=

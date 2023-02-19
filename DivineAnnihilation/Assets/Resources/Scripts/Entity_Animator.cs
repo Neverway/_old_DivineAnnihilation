@@ -10,7 +10,7 @@ public class Entity_Animator : MonoBehaviour
     // Public Variables
     //=-----------------=
     [SerializeField] private Vector2 faceDirection;
-    [SerializeField] private bool linkFacingToMovement = true;
+    public bool linkFacingToMovement = true;
     [SerializeField] private Transform faceTarget;
 
 

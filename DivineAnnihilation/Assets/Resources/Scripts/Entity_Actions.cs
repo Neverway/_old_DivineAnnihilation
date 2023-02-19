@@ -17,7 +17,7 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private bool performingAction;
+    public bool performingAction;
     private bool alternatingAttackDirection;
     
     
@@ -30,6 +30,7 @@ public class Entity_Actions : MonoBehaviour
     private SpriteRenderer graphic;
     private Angular_Controller_2D angularController2D;
     private Trigger_Force forcebox;
+    private Entity_Animator entityAnimator;
     [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
     [SerializeField] private GameObject bludgeoningPrefab;
@@ -42,12 +43,15 @@ public class Entity_Actions : MonoBehaviour
     private IEnumerator ActionDuration(float _ActionDuration)
     {
 	    yield return new WaitForSeconds(_ActionDuration);
+	    Destroy(weapon);
 	    performingAction = false;
+	    if (entityAnimator) entityAnimator.linkFacingToMovement = true;
     }
 
     private void Start()
     {
 	    itemPickups = FindObjectOfType<System_ItemPickups>();
+	    entityAnimator = GetComponent<Entity_Animator>();
     }
     
     
@@ -57,7 +61,7 @@ public class Entity_Actions : MonoBehaviour
     private Quaternion GetDirection()
     {
 	    // Added direction checker
-	    var entityAnimator = GetComponent<Entity_Animator>();
+	    entityAnimator = GetComponent<Entity_Animator>();
 	    if (entityAnimator.GetFaceDirection().y > 0.1) return new Quaternion(0, 0, 0, 0);
 	    if (entityAnimator.GetFaceDirection().y < -0.1) return new Quaternion(0, 0, 180, 0);
 	    if (entityAnimator.GetFaceDirection().x > 0.1) return new Quaternion(90, 90, 0, 0);
@@ -71,22 +75,27 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public void UseWeapon()
     {
+	    if (performingAction) return; // DON'T COMBINE THIS WITH THE RETURN STATMENT BELOW! I put it here for a reason. (It will erase the reference to the current weapon if the player spams the action, and the old one will never be destroyed)
 	    if (inventoryManager) weaponID = inventoryManager.GetEquippedWeapon();
-	    if (weaponID == "" || performingAction) return;
+	    if (weaponID == "") return;
 	    performingAction = true;
-	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
 	    
 	    // Create weapon
 	    switch (itemPickups.GetItemClass(weaponID))
 	    {
 		    case "Bladed":
 			    weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    StartCoroutine(ActionDuration(TEMPweaponLifetime));
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
+				//Destroy(weapon, TEMPweaponLifetime);
 			    break;
 		    case "Bludgeoning":
 			    weapon = Instantiate(bludgeoningPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
 			    break;
 		    case "Pole-Arm":
 			    weapon = Instantiate(polearmPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
 			    break;
 		    default:
 			    return;
@@ -113,16 +122,19 @@ public class Entity_Actions : MonoBehaviour
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
 	    angularController2D.invertDirection = alternatingAttackDirection;
-	    
-	    // Destroy weapon
-	    Destroy(weapon, TEMPweaponLifetime);
     }
 
     public void ReleaseWeapon()
-    {
+    {	    
+	    if (!performingAction) return;
 	    print("released");
 	    if (itemPickups.GetItemClass(weaponID) != "Bludgeoning" &&
-	        itemPickups.GetItemClass(weaponID) != "Pole-Arm") return;
+	        itemPickups.GetItemClass(weaponID) != "Pole-Arm") return; 
+	    // Hey! Something causes this to occasionally fire after the weapon shouldn't exist. (I just put null checkers to keep it from erroring out)
+	    if (hurtbox) hurtbox.enabled = true;
+	    if (forcebox) forcebox.enabled = true;
+	    if (angularController2D) angularController2D.enabled = true;
+	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
     }
 
     public void UseMagic()

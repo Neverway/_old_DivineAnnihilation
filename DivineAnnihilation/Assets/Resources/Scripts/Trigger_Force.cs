@@ -46,6 +46,7 @@ public class Trigger_Force : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (!enabled) return;
         if (!onlyAffectsFootColliders)
         {
             if (!other.CompareTag("Ent_Hitbox")) return;
