@@ -9999,8 +9999,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2de72ca0889d30ac86352f3745c3d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 4
+  walkSpeed: 3
+  sprintSpeed: 3
   moveDirection: {x: 0, y: 0}
 --- !u!114 &1273075031
 MonoBehaviour:
