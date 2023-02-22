@@ -2754,7 +2754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &420709676
 Transform:
   m_ObjectHideFlags: 0
@@ -2848,8 +2848,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uniqueEntityID: dev_chaser
-  maxHealth: 50
-  currentHealth: 50
+  maxHealth: 90
+  currentHealth: 90
   invulnerabilityDuration: 0.5
   usePersistentEntityData: 0
   debugEntityCantDie: 1
@@ -2880,8 +2880,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2de72ca0889d30ac86352f3745c3d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 4
+  walkSpeed: 3
+  sprintSpeed: 3
   moveDirection: {x: 0, y: 0}
 --- !u!114 &420709683
 MonoBehaviour:
@@ -3323,7 +3323,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &454603665
 Transform:
   m_ObjectHideFlags: 0
@@ -3449,8 +3449,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2de72ca0889d30ac86352f3745c3d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 4
+  walkSpeed: 3
+  sprintSpeed: 3
   moveDirection: {x: 0, y: 0}
 --- !u!114 &454603672
 MonoBehaviour:
@@ -10163,7 +10163,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1305922090
 Transform:
   m_ObjectHideFlags: 0
@@ -10289,8 +10289,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2de72ca0889d30ac86352f3745c3d01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
-  sprintSpeed: 4
+  walkSpeed: 3
+  sprintSpeed: 3
   moveDirection: {x: 0, y: 0}
 --- !u!114 &1305922097
 MonoBehaviour:
