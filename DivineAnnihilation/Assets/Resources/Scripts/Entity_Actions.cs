@@ -19,6 +19,7 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public bool performingAction;
     private bool alternatingAttackDirection;
+    private bool invertZDepth; // Adding this to fix the weapon drawing the backface towards the camera when the entity is facing left or right
     
     
     //=-----------------=
@@ -62,10 +63,13 @@ public class Entity_Actions : MonoBehaviour
     {
 	    // Added direction checker
 	    entityAnimator = GetComponent<Entity_Animator>();
+	    invertZDepth = false;
 	    if (entityAnimator.GetFaceDirection().y > 0.1) return new Quaternion(0, 0, 0, 0);
 	    if (entityAnimator.GetFaceDirection().y < -0.1) return new Quaternion(0, 0, 180, 0);
+	    invertZDepth = true;
 	    if (entityAnimator.GetFaceDirection().x > 0.1) return new Quaternion(90, 90, 0, 0);
 	    if (entityAnimator.GetFaceDirection().x < -0.1) return new Quaternion(90, -90, 0, 0);
+	    invertZDepth = false;
 	    return new Quaternion(0, 0, 0, 0);
     }
     
@@ -119,6 +123,14 @@ public class Entity_Actions : MonoBehaviour
 		    forcebox.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
 	    }
 	    
+	    // Fix rendering issue caused by z depth
+	    var weaponScale = weapon.transform.localScale;
+	    weapon.transform.localScale = invertZDepth switch
+	    {
+		    true => new Vector3(weaponScale.x, weaponScale.y, -1),
+		    false => new Vector3(weaponScale.x, weaponScale.y, 1),
+	    };
+
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
 	    angularController2D.invertDirection = alternatingAttackDirection;
