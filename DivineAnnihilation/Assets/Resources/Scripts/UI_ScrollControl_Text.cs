@@ -96,7 +96,7 @@ public class UI_ScrollControl_Text : MonoBehaviour
 	    // Scroll up and down through the menu
 	    if (!horizontalScrolling)
 		{
-			if (Input.GetButton("MoveUp"))
+			if (Input.GetButton("MoveUp") || Input.GetAxisRaw("MoveUp") >= 0.01f)
 			{
 				if (!acceptingInput) { return; }
 				acceptingInput = false;
@@ -105,7 +105,7 @@ public class UI_ScrollControl_Text : MonoBehaviour
 				textOption[scrollIndex].onHovered.Invoke();
 				StartCoroutine(RepeatPressDelay());
 			}
-			else if (Input.GetButton("MoveDown"))
+			else if (Input.GetButton("MoveDown") || Input.GetAxisRaw("MoveDown") >= 0.01f)
 			{
 				if (!acceptingInput) { return; }
 				acceptingInput = false;
@@ -119,7 +119,7 @@ public class UI_ScrollControl_Text : MonoBehaviour
 	    // Scroll left and right through the menu
 		else
 		{
-			if (Input.GetButton("MoveLeft"))
+			if (Input.GetButton("MoveLeft") || Input.GetAxisRaw("MoveLeft") >= 0.01f)
 			{
 				if (!acceptingInput) { return; }
 				acceptingInput = false;
@@ -128,7 +128,7 @@ public class UI_ScrollControl_Text : MonoBehaviour
 				textOption[scrollIndex].onHovered.Invoke();
 				StartCoroutine(RepeatPressDelay());
 			}
-			else if (Input.GetButton("MoveRight"))
+			else if (Input.GetButton("MoveRight") || Input.GetAxisRaw("MoveRight") >= 0.01f)
 			{
 				if (!acceptingInput) { return; }
 				acceptingInput = false;

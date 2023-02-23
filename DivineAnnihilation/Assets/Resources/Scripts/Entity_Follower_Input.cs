@@ -73,7 +73,7 @@ public class Entity_Follower_Input : MonoBehaviour
     {
 	    if (_path.error) return;
 	    path = _path;
-	    currentWaypoint = 0;
+	    currentWaypoint = 1;
     }
 
     private void HandlePathWaypoints()

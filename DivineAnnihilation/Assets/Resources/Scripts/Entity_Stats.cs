@@ -67,7 +67,7 @@ public class Entity_Stats : MonoBehaviour
 	    else if (gameObject.CompareTag("Ent_Party"))
 	    {
 		    if (debugEntityCantDie) return;
-		    Debug.Log("Party member '" + gameObject.name + "' is critically injured!");
+		    //Debug.Log("Party member '" + gameObject.name + "' is critically injured!");
 	    }
 	    else if (gameObject.CompareTag("Ent_Hostile"))
 	    {

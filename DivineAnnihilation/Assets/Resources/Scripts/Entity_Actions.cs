@@ -17,30 +17,42 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private bool performingAction;
+    public bool performingAction;
     private bool alternatingAttackDirection;
+    private bool invertZDepth; // Adding this to fix the weapon drawing the backface towards the camera when the entity is facing left or right
     
     
     //=-----------------=
     // Reference Variables
     //=-----------------=
     private System_ItemPickups itemPickups;
+    private GameObject weapon;
+    private Trigger_Hurtbox hurtbox;
+    private SpriteRenderer graphic;
+    private Angular_Controller_2D angularController2D;
+    private Trigger_Force forcebox;
+    private Entity_Animator entityAnimator;
     [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
+    [SerializeField] private GameObject bludgeoningPrefab;
+    [SerializeField] private GameObject polearmPrefab;
 
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private IEnumerator ActionTime(float _ActionDuration)
+    private IEnumerator ActionDuration(float _ActionDuration)
     {
 	    yield return new WaitForSeconds(_ActionDuration);
+	    Destroy(weapon);
 	    performingAction = false;
+	    if (entityAnimator) entityAnimator.linkFacingToMovement = true;
     }
 
     private void Start()
     {
 	    itemPickups = FindObjectOfType<System_ItemPickups>();
+	    entityAnimator = GetComponent<Entity_Animator>();
     }
     
     
@@ -50,11 +62,14 @@ public class Entity_Actions : MonoBehaviour
     private Quaternion GetDirection()
     {
 	    // Added direction checker
-	    var entityAnimator = GetComponent<Entity_Animator>();
+	    entityAnimator = GetComponent<Entity_Animator>();
+	    invertZDepth = false;
 	    if (entityAnimator.GetFaceDirection().y > 0.1) return new Quaternion(0, 0, 0, 0);
 	    if (entityAnimator.GetFaceDirection().y < -0.1) return new Quaternion(0, 0, 180, 0);
+	    invertZDepth = true;
 	    if (entityAnimator.GetFaceDirection().x > 0.1) return new Quaternion(90, 90, 0, 0);
 	    if (entityAnimator.GetFaceDirection().x < -0.1) return new Quaternion(90, -90, 0, 0);
+	    invertZDepth = false;
 	    return new Quaternion(0, 0, 0, 0);
     }
     
@@ -64,33 +79,74 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public void UseWeapon()
     {
+	    if (performingAction) return; // DON'T COMBINE THIS WITH THE RETURN STATMENT BELOW! I put it here for a reason. (It will erase the reference to the current weapon if the player spams the action, and the old one will never be destroyed)
 	    if (inventoryManager) weaponID = inventoryManager.GetEquippedWeapon();
 	    if (weaponID == "") return;
-	    if (performingAction) return;
 	    performingAction = true;
-	    StartCoroutine(ActionTime(TEMPweaponLifetime));
 	    
 	    // Create weapon
-	    var weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
-	    var weaponForce = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
-	    var weaponHurtBox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
-	    var weaponGraphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
-	    var weaponAngularController = weapon.GetComponent<Angular_Controller_2D>();
+	    switch (itemPickups.GetItemClass(weaponID))
+	    {
+		    case "Bladed":
+			    weapon = Instantiate(bladedPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    StartCoroutine(ActionDuration(TEMPweaponLifetime));
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
+				//Destroy(weapon, TEMPweaponLifetime);
+			    break;
+		    case "Bludgeoning":
+			    weapon = Instantiate(bludgeoningPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
+			    break;
+		    case "Pole-Arm":
+			    weapon = Instantiate(polearmPrefab, transform.position+weaponOffset, GetDirection(), gameObject.transform);
+			    if (entityAnimator) entityAnimator.linkFacingToMovement = false;
+			    break;
+		    default:
+			    return;
+	    }
+	    forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
+	    hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
+	    graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
+	    angularController2D = weapon.GetComponent<Angular_Controller_2D>();
 	    
 	    // Assign weapon data
-	    if (weaponGraphic) weaponGraphic.sprite = itemPickups.GetItemIcon(weaponID);
-	    if (weaponHurtBox) weaponHurtBox.effectsEntitiesOnTag = effectsEntitiesOnTag;
-	    if (weaponHurtBox) weaponHurtBox.damageAmount = itemPickups.GetWeaponDamage(weaponID); // replace with getting system item damage value
-	    if (weaponForce) weaponForce.effectsEntitiesOnTag = effectsEntitiesOnTag;
-	    if (weaponForce) weaponForce.force = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
-	    if (weaponForce) weaponForce.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
+	    if (graphic) graphic.sprite = itemPickups.GetItemIcon(weaponID);
+	    if (hurtbox)
+	    {
+		    hurtbox.effectsEntitiesOnTag = effectsEntitiesOnTag;	
+		    hurtbox.damageAmount = itemPickups.GetWeaponDamage(weaponID); // replace with getting system item damage value
+	    }
+	    if (forcebox)
+	    {
+		    forcebox.effectsEntitiesOnTag = effectsEntitiesOnTag;
+		    forcebox.force = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
+		    forcebox.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
+	    }
 	    
+	    // Fix rendering issue caused by z depth
+	    var weaponScale = weapon.transform.localScale;
+	    weapon.transform.localScale = invertZDepth switch
+	    {
+		    true => new Vector3(weaponScale.x, weaponScale.y, -1),
+		    false => new Vector3(weaponScale.x, weaponScale.y, 1),
+	    };
+
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
-	    weaponAngularController.invertDirection = alternatingAttackDirection;
-	    
-	    // Destroy weapon
-	    Destroy(weapon, TEMPweaponLifetime);
+	    angularController2D.invertDirection = alternatingAttackDirection;
+    }
+
+    public void ReleaseWeapon()
+    {	    
+	    if (!performingAction) return;
+	    print("released");
+	    if (itemPickups.GetItemClass(weaponID) != "Bludgeoning" &&
+	        itemPickups.GetItemClass(weaponID) != "Pole-Arm") return; 
+	    // Hey! Something causes this to occasionally fire after the weapon shouldn't exist. (I just put null checkers to keep it from erroring out)
+	    if (hurtbox) hurtbox.enabled = true;
+	    if (forcebox) forcebox.enabled = true;
+	    if (angularController2D) angularController2D.enabled = true;
+	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
     }
 
     public void UseMagic()

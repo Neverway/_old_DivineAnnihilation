@@ -61,6 +61,8 @@ public class Entity_Player_Input : MonoBehaviour
 	    // Interact
 	    if (Input.GetButton("Interact") && entityActions && PlayerPrefs.GetInt("CurrentShelfAction", 0)==0) 
 		    entityActions.UseWeapon(); // Replace UseWeapon with generic ExecuteAction function
+	    if (Input.GetButtonUp("Interact") && entityActions && PlayerPrefs.GetInt("CurrentShelfAction", 0) == 0)
+		    entityActions.ReleaseWeapon();
     }
     
     //=-----------------=
