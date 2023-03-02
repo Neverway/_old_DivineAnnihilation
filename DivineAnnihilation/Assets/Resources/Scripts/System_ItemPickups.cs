@@ -1,6 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
 using System;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class System_ItemPickups : MonoBehaviour
@@ -69,8 +70,10 @@ public class System_ItemPickups : MonoBehaviour
         public Sprite sprite;
         public string description;
         public bool discardable;
-        public float damage;
-        public float knockbackForce;
+        public float damageStart;
+        public float damageMaxCharge;
+        public float knockbackForceStart;
+        public float knockbackForceMaxCharge;
         public float knockbackDuration;
     }
     
@@ -81,8 +84,10 @@ public class System_ItemPickups : MonoBehaviour
         public Sprite sprite;
         public string description;
         public bool discardable;
-        public float damage;
-        public float knockbackForce;
+        public float damageStart;
+        public float damageMaxCharge;
+        public float knockbackForceStart;
+        public float knockbackForceMaxCharge;
         public float knockbackDuration;
     }
     
@@ -187,18 +192,32 @@ public class System_ItemPickups : MonoBehaviour
     public float GetWeaponDamage(string _itemID)
     {
         foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.damage; }
-        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.damage; }
-        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.damage; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.damageStart; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.damageStart; }
         foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.damage; }
+        return 1;
+    }
+
+    public float GetWeaponDamageMaxCharge(string _itemID)
+    {
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.damageMaxCharge; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.damageMaxCharge; }
         return 1;
     }
 
     public float GetWeaponKnockbackForce(string _itemID)
     {
         foreach (var item in items.weapons.bladed) { if (item.ID == _itemID) return item.knockbackForce; }
-        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.knockbackForce; }
-        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.knockbackForce; }
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.knockbackForceStart; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.knockbackForceStart; }
         foreach (var item in items.weapons.ranged) { if (item.ID == _itemID) return item.knockbackForce; }
+        return 1;
+    }
+
+    public float GetWeaponKnockbackForceMaxCharge(string _itemID)
+    {
+        foreach (var item in items.weapons.bludgeoning) { if (item.ID == _itemID) return item.knockbackForceMaxCharge; }
+        foreach (var item in items.weapons.poleArm) { if (item.ID == _itemID) return item.knockbackForceMaxCharge; }
         return 1;
     }
 

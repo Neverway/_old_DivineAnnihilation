@@ -1,5 +1,6 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -19,6 +20,8 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public bool performingAction;
     private bool alternatingAttackDirection;
+    public float currentDamageOutput;
+    public float currentForceOutput;
     private bool invertZDepth; // Adding this to fix the weapon drawing the backface towards the camera when the entity is facing left or right
     
     
@@ -72,8 +75,24 @@ public class Entity_Actions : MonoBehaviour
 	    invertZDepth = false;
 	    return new Quaternion(0, 0, 0, 0);
     }
-    
-    
+
+    public void FixedUpdate()
+    {
+	    if (!performingAction) return;
+	    if (currentDamageOutput < itemPickups.GetWeaponDamageMaxCharge(weaponID)) 
+	    {
+		    currentDamageOutput += 0.5f; // Replace with a charge rate
+		    hurtbox.damageAmount = currentDamageOutput;
+	    }
+
+	    if (currentForceOutput < itemPickups.GetWeaponKnockbackForceMaxCharge(weaponID))
+	    {
+		    currentForceOutput += 0.5f; // Replace with a charge rate
+		    forcebox.force = currentForceOutput;
+	    }
+    }
+
+
     //=-----------------=
     // External Functions
     //=-----------------=
@@ -115,12 +134,14 @@ public class Entity_Actions : MonoBehaviour
 	    {
 		    hurtbox.effectsEntitiesOnTag = effectsEntitiesOnTag;	
 		    hurtbox.damageAmount = itemPickups.GetWeaponDamage(weaponID); // replace with getting system item damage value
+		    currentDamageOutput = itemPickups.GetWeaponDamage(weaponID);
 	    }
 	    if (forcebox)
 	    {
 		    forcebox.effectsEntitiesOnTag = effectsEntitiesOnTag;
 		    forcebox.force = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
 		    forcebox.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
+		    currentForceOutput = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
 	    }
 	    
 	    // Fix rendering issue caused by z depth
@@ -143,7 +164,11 @@ public class Entity_Actions : MonoBehaviour
 	    if (itemPickups.GetItemClass(weaponID) != "Bludgeoning" &&
 	        itemPickups.GetItemClass(weaponID) != "Pole-Arm") return; 
 	    // Hey! Something causes this to occasionally fire after the weapon shouldn't exist. (I just put null checkers to keep it from erroring out)
-	    if (hurtbox) hurtbox.enabled = true;
+	    if (hurtbox)
+	    {
+		    hurtbox.damageAmount = currentDamageOutput;
+		    hurtbox.enabled = true;
+	    }
 	    if (forcebox) forcebox.enabled = true;
 	    if (angularController2D) angularController2D.enabled = true;
 	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
