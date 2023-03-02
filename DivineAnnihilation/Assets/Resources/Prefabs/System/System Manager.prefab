@@ -133,7 +133,7 @@ MonoBehaviour:
         damageStart: 5
         damageMaxCharge: 20
         knockbackForceStart: 2
-        knockbackForceMaxCharge: 35
+        knockbackForceMaxCharge: 45
         knockbackDuration: 0.2
       poleArm:
       - ID: Spear

@@ -87,7 +87,7 @@ public class Entity_Actions : MonoBehaviour
 
 	    if (currentForceOutput < itemPickups.GetWeaponKnockbackForceMaxCharge(weaponID))
 	    {
-		    currentForceOutput += 0.5f; // Replace with a charge rate
+		    currentForceOutput += 0.8f; // Replace with a charge rate
 		    forcebox.force = currentForceOutput;
 	    }
     }
