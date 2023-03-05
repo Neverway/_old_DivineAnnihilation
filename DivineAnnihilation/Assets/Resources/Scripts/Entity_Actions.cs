@@ -125,7 +125,8 @@ public class Entity_Actions : MonoBehaviour
 			    return;
 	    }
 
-	    if (weapon.transform.childCount >= 4) chargeEffect = weapon.transform.GetChild(3).GetComponent<Effect_Sprite_FadeOut>().gameObject;
+	    if (weapon.transform.childCount >= 4) if (weapon.transform.GetChild(3).GetComponent<Effect_Sprite_FadeOut>()) 
+		    chargeEffect = weapon.transform.GetChild(3).GetComponent<Effect_Sprite_FadeOut>().gameObject;
 	    if (weapon.transform.childCount >= 3) forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
 	    if (weapon.transform.childCount >= 2) hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
 	    if (weapon.transform.childCount >= 1) graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
