@@ -130,16 +130,20 @@ MonoBehaviour:
         description: Freshly splintered. Swings like a charm! | Atk. 20 | Knb. 25
           |
         discardable: 1
-        damage: 20
-        knockbackForce: 25
+        damageStart: 5
+        damageMaxCharge: 20
+        knockbackForceStart: 2
+        knockbackForceMaxCharge: 45
         knockbackDuration: 0.2
       poleArm:
       - ID: Spear
         sprite: {fileID: 21300000, guid: 91da7eb833f7e32ce9d39bbc8c2d0775, type: 3}
         description: Better than a Halberd? Maybe. | Atk. 20 | Knb. -10 |
         discardable: 1
-        damage: 20
-        knockbackForce: -10
+        damageStart: 5
+        damageMaxCharge: 20
+        knockbackForceStart: 2
+        knockbackForceMaxCharge: 35
         knockbackDuration: 0.15
       ranged:
       - ID: Boomerang
@@ -150,7 +154,7 @@ MonoBehaviour:
         knockbackForce: 0
         knockbackDuration: 0
       - ID: Crossbow
-        sprite: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+        sprite: {fileID: 21300000, guid: f0b7e0e8f34624a639a2ec906d5344bb, type: 3}
         description: 
         discardable: 1
         damage: 0

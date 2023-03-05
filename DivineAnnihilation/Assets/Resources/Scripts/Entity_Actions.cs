@@ -1,5 +1,6 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -19,6 +20,8 @@ public class Entity_Actions : MonoBehaviour
     //=-----------------=
     public bool performingAction;
     private bool alternatingAttackDirection;
+    public float currentDamageOutput;
+    public float currentForceOutput;
     private bool invertZDepth; // Adding this to fix the weapon drawing the backface towards the camera when the entity is facing left or right
     
     
@@ -31,6 +34,7 @@ public class Entity_Actions : MonoBehaviour
     private SpriteRenderer graphic;
     private Angular_Controller_2D angularController2D;
     private Trigger_Force forcebox;
+    private GameObject chargeEffect;
     private Entity_Animator entityAnimator;
     [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
@@ -72,8 +76,24 @@ public class Entity_Actions : MonoBehaviour
 	    invertZDepth = false;
 	    return new Quaternion(0, 0, 0, 0);
     }
-    
-    
+
+    public void FixedUpdate()
+    {
+	    if (!performingAction) return;
+	    if (currentDamageOutput < itemPickups.GetWeaponDamageMaxCharge(weaponID)) 
+	    {
+		    currentDamageOutput += 0.5f; // Replace with a charge rate
+		    hurtbox.damageAmount = currentDamageOutput;
+	    }
+
+	    if (currentForceOutput < itemPickups.GetWeaponKnockbackForceMaxCharge(weaponID))
+	    {
+		    currentForceOutput += 0.8f; // Replace with a charge rate
+		    forcebox.force = currentForceOutput;
+	    }
+    }
+
+
     //=-----------------=
     // External Functions
     //=-----------------=
@@ -104,9 +124,11 @@ public class Entity_Actions : MonoBehaviour
 		    default:
 			    return;
 	    }
-	    forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
-	    hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
-	    graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
+
+	    if (weapon.transform.childCount >= 4) chargeEffect = weapon.transform.GetChild(3).GetComponent<Effect_Sprite_FadeOut>().gameObject;
+	    if (weapon.transform.childCount >= 3) forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
+	    if (weapon.transform.childCount >= 2) hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
+	    if (weapon.transform.childCount >= 1) graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
 	    angularController2D = weapon.GetComponent<Angular_Controller_2D>();
 	    
 	    // Assign weapon data
@@ -115,12 +137,14 @@ public class Entity_Actions : MonoBehaviour
 	    {
 		    hurtbox.effectsEntitiesOnTag = effectsEntitiesOnTag;	
 		    hurtbox.damageAmount = itemPickups.GetWeaponDamage(weaponID); // replace with getting system item damage value
+		    currentDamageOutput = itemPickups.GetWeaponDamage(weaponID);
 	    }
 	    if (forcebox)
 	    {
 		    forcebox.effectsEntitiesOnTag = effectsEntitiesOnTag;
 		    forcebox.force = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
 		    forcebox.effectDuration = itemPickups.GetWeaponEffectDuration(weaponID); // replace with getting system item damage value
+		    currentForceOutput = itemPickups.GetWeaponKnockbackForce(weaponID); // replace with getting system item damage value
 	    }
 	    
 	    // Fix rendering issue caused by z depth
@@ -133,7 +157,7 @@ public class Entity_Actions : MonoBehaviour
 
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
-	    angularController2D.invertDirection = alternatingAttackDirection;
+	    if (angularController2D) angularController2D.invertDirection = alternatingAttackDirection;
     }
 
     public void ReleaseWeapon()
@@ -143,9 +167,14 @@ public class Entity_Actions : MonoBehaviour
 	    if (itemPickups.GetItemClass(weaponID) != "Bludgeoning" &&
 	        itemPickups.GetItemClass(weaponID) != "Pole-Arm") return; 
 	    // Hey! Something causes this to occasionally fire after the weapon shouldn't exist. (I just put null checkers to keep it from erroring out)
-	    if (hurtbox) hurtbox.enabled = true;
+	    if (hurtbox)
+	    {
+		    hurtbox.damageAmount = currentDamageOutput;
+		    hurtbox.enabled = true;
+	    }
 	    if (forcebox) forcebox.enabled = true;
 	    if (angularController2D) angularController2D.enabled = true;
+	    if (chargeEffect) Destroy(chargeEffect);
 	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
     }
 
