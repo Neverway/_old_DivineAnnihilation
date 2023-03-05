@@ -34,6 +34,7 @@ public class Entity_Actions : MonoBehaviour
     private SpriteRenderer graphic;
     private Angular_Controller_2D angularController2D;
     private Trigger_Force forcebox;
+    private GameObject chargeEffect;
     private Entity_Animator entityAnimator;
     [SerializeField] private UI_Inventory_Manager inventoryManager;
     [SerializeField] private GameObject bladedPrefab;
@@ -123,9 +124,11 @@ public class Entity_Actions : MonoBehaviour
 		    default:
 			    return;
 	    }
-	    forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
-	    hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
-	    graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
+
+	    if (weapon.transform.childCount >= 4) chargeEffect = weapon.transform.GetChild(3).GetComponent<Effect_Sprite_FadeOut>().gameObject;
+	    if (weapon.transform.childCount >= 3) forcebox = weapon.transform.GetChild(2).GetComponent<Trigger_Force>();
+	    if (weapon.transform.childCount >= 2) hurtbox = weapon.transform.GetChild(1).GetComponent<Trigger_Hurtbox>();
+	    if (weapon.transform.childCount >= 1) graphic = weapon.transform.GetChild(0).GetComponent<SpriteRenderer>();
 	    angularController2D = weapon.GetComponent<Angular_Controller_2D>();
 	    
 	    // Assign weapon data
@@ -154,7 +157,7 @@ public class Entity_Actions : MonoBehaviour
 
 	    // Assign alternating slash direction
 	    alternatingAttackDirection = !alternatingAttackDirection;
-	    angularController2D.invertDirection = alternatingAttackDirection;
+	    if (angularController2D) angularController2D.invertDirection = alternatingAttackDirection;
     }
 
     public void ReleaseWeapon()
@@ -171,6 +174,7 @@ public class Entity_Actions : MonoBehaviour
 	    }
 	    if (forcebox) forcebox.enabled = true;
 	    if (angularController2D) angularController2D.enabled = true;
+	    if (chargeEffect) Destroy(chargeEffect);
 	    StartCoroutine(ActionDuration(TEMPweaponLifetime));
     }
 

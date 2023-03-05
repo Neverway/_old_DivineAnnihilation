@@ -23649,7 +23649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2732481550406230090, guid: d038b591e59ac8e28afd15fecb5a8eb4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2732481550406230132, guid: d038b591e59ac8e28afd15fecb5a8eb4, type: 3}
       propertyPath: m_RootOrder
@@ -26771,6 +26771,10 @@ PrefabInstance:
     - target: {fileID: 7154012796198287395, guid: ebd7df964dbad8546ac6b5217c9225f3, type: 3}
       propertyPath: m_Name
       value: IntPickupCrossbow
+      objectReference: {fileID: 0}
+    - target: {fileID: 7154012796198287395, guid: ebd7df964dbad8546ac6b5217c9225f3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ebd7df964dbad8546ac6b5217c9225f3, type: 3}
