@@ -2,6 +2,7 @@
 
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Trigger_Warp_Area : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     // Reference Variables
     //=-----------------=
     [SerializeField] private Transform exitTarget;
+    public UnityEvent OnPlayerTriggered;
 
 
     //=-----------------=
@@ -40,6 +42,7 @@ public class Trigger_Warp_Area : MonoBehaviour
 	    if (other.gameObject.GetComponent<Entity_Player_Input>())
 	    {
 		    // Play transition here
+		    OnPlayerTriggered.Invoke();
 	    }
 
 	    StartCoroutine(TeleportObject(other.gameObject));
@@ -51,7 +54,7 @@ public class Trigger_Warp_Area : MonoBehaviour
     private IEnumerator TeleportObject(GameObject _object)
     {
 	    yield return new WaitForSeconds(teleportDelay);
-	    if (_object != null) _object.transform.position = exitTarget.position + exitOffset;
+	    if (_object && exitTarget) _object.transform.position = exitTarget.position + exitOffset;
     }
 
 

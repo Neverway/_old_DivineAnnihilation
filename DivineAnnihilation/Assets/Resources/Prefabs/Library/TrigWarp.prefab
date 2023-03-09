@@ -29,7 +29,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7472941776111140598, guid: 6b56e3e31d1afcaba8db1ae3ab7ef273, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.7700005
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472941776111140598, guid: 6b56e3e31d1afcaba8db1ae3ab7ef273, type: 3}
       propertyPath: m_LocalPosition.z
@@ -88,3 +88,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   exitOffset: {x: 0, y: 0, z: 0}
   exitTarget: {fileID: 0}
+  OnPlayerTriggered:
+    m_PersistentCalls:
+      m_Calls: []
