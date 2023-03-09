@@ -13,7 +13,8 @@ public class Interactable_Switch : MonoBehaviour
     [Tooltip("What item is required to activate the switch, If left blank, Key Options are ignored and interactable acts like a toggleable switch")] 
     public string requiredKeyItemID;
     public bool active;
-    [Header("Key Options")]
+    public bool debugFlipSwitch;
+        [Header("Key Options")]
     [Tooltip("If true, if the item is found, the item is removed from the players inventory on interaction")] 
     public bool consumesItem;
     [Tooltip("If true, the player can take the key back out")] 
@@ -23,6 +24,7 @@ public class Interactable_Switch : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private bool initialized;
     
     
     //=-----------------=
@@ -38,6 +40,11 @@ public class Interactable_Switch : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
+    private void Start()
+    {
+        objectRenderer = GetComponent<SpriteRenderer>();
+    }
+    
     private void OnDrawGizmos()
     {
         foreach (var _event in events)
@@ -45,7 +52,25 @@ public class Interactable_Switch : MonoBehaviour
                 Gizmos.DrawLine(transform.position, _event.targetObject.transform.position);    
         }
     }
-    
+
+    private void Update()
+    {
+        if (debugFlipSwitch)
+        {
+            debugFlipSwitch = false;
+            active = !active;
+            switch (active)
+            {
+                case true:
+                    Activate();
+                    break;
+                case false:
+                    Deactivate();
+                    break;
+            }
+        }
+    }
+
     //=-----------------=
     // Internal Functions
     //=-----------------=
@@ -60,12 +85,49 @@ public class Interactable_Switch : MonoBehaviour
 
     private void Activate()
     {
-        
+        if (objectRenderer) objectRenderer.sprite = SwitchActiveSprite;
+        foreach (var _event in events)
+        {
+            if (!_event.targetObject) return;
+            var doorTarget = _event.targetObject.GetComponent<Interactable_Door>();
+            switch (_event.OnActivated)
+            {
+                case 0:
+                    return;
+                case 1 when doorTarget:
+                    doorTarget.UnlockDoor();
+                    break;
+                case 2 when doorTarget:
+                    doorTarget.LockDoor();
+                    break;
+                case 3:
+                    Destroy(_event.targetObject);
+                    break;
+            }
+        }
     }
 
     private void Deactivate()
     {
-        
+        if (objectRenderer) objectRenderer.sprite = SwitchInactiveSprite;
+        foreach (var _event in events)
+        {
+            var doorTarget = _event.targetObject.GetComponent<Interactable_Door>();
+            switch (_event.OnDeactivated)
+            {
+                case 0:
+                    return;
+                case 1 when doorTarget:
+                    doorTarget.UnlockDoor();
+                    break;
+                case 2 when doorTarget:
+                    doorTarget.LockDoor();
+                    break;
+                case 3:
+                    Destroy(_event.targetObject);
+                    break;
+            }
+        }
     }
 
 
