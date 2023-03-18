@@ -31,6 +31,7 @@ public class Interactable_Switch : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private SpriteRenderer objectRenderer;
+    private Collider2D trigger;
     [Header("Switch Appearance")]
     [SerializeField] private Sprite SwitchActiveSprite;
     [SerializeField] private Sprite SwitchInactiveSprite;
@@ -43,6 +44,7 @@ public class Interactable_Switch : MonoBehaviour
     private void Start()
     {
         objectRenderer = GetComponent<SpriteRenderer>();
+        trigger = transform.GetChild(0).GetComponent<Collider2D>();
     }
     
     private void OnDrawGizmos()
@@ -58,16 +60,7 @@ public class Interactable_Switch : MonoBehaviour
         if (debugFlipSwitch)
         {
             debugFlipSwitch = false;
-            active = !active;
-            switch (active)
-            {
-                case true:
-                    Activate();
-                    break;
-                case false:
-                    Deactivate();
-                    break;
-            }
+            FlipSwitch();
         }
     }
 
@@ -134,4 +127,17 @@ public class Interactable_Switch : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void FlipSwitch()
+    {
+        active = !active;
+        switch (active)
+        {
+            case true:
+                Activate();
+                break;
+            case false:
+                Deactivate();
+                break;
+        }
+    }
 }
