@@ -1,16 +1,13 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Store the data for all the items in the game
+// Applied to: System Manager
 // Editor script: 
 // Notes: 
 //
 //=============================================================================
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
 public class System_ItemData : MonoBehaviour
@@ -34,15 +31,6 @@ public class System_ItemData : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
-    {
-	
-    }
-
-    private void Update()
-    {
-	
-    }
     
     //=-----------------=
     // Internal Functions
