@@ -1,4 +1,11 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+// 
+// Purpose: Add an item to an entities inventory when the activate this trigger
+// Applied to: Pickup trigger
+// Editor script: 
+// Notes: Right now, only the player can pickup items
+//
+//=============================================================================
 
 using UnityEngine;
 
@@ -7,13 +14,13 @@ public class Trigger_Pickup : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    private bool inTrigger; // Is true if the player is in the trigger
     public string itemID;
 
 
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private bool inTrigger;
     
     
     //=-----------------=
@@ -33,11 +40,7 @@ public class Trigger_Pickup : MonoBehaviour
     private void Update()
     {
 	    if (!inTrigger) return;
-	    if (Input.GetButtonDown("Interact") && inventoryManager.CanAddItem(itemID))
-	    {
-		    inventoryManager.AddItem(itemID);
-		    Destroy(gameObject);
-	    }
+	    Pickup();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -55,6 +58,14 @@ public class Trigger_Pickup : MonoBehaviour
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private void Pickup()
+    {
+	    if (Input.GetButtonDown("Interact") && inventoryManager.CanAddItem(itemID))
+	    {
+		    inventoryManager.AddItem(itemID);
+		    Destroy(gameObject);
+	    }
+    }
     
     
     //=-----------------=

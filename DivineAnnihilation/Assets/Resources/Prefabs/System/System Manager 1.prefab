@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4787547528346969125
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4787547528346969130}
+  - component: {fileID: 4787547528346969129}
+  - component: {fileID: 4787547528346969128}
+  - component: {fileID: 4787547528346969135}
+  - component: {fileID: 2590545873516817235}
+  m_Layer: 0
+  m_Name: System Manager 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4787547528346969130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787547528346969125}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4787547528346969129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787547528346969125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7c3c291b7ca79412ac9d93134aada34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4787547528346969128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787547528346969125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10fcf6197a3f927bb8a0ab5fb7f7aa26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuOpen: 0
+  OnPausingMenusOpen:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4787547528346969135}
+        m_TargetAssemblyTypeName: System_Pause_Manager, Assembly-CSharp
+        m_MethodName: PausePlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnPausingMenusClosed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4787547528346969135}
+        m_TargetAssemblyTypeName: System_Pause_Manager, Assembly-CSharp
+        m_MethodName: UnpausePlayer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4787547528346969135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787547528346969125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 000adc2389169fec9a1b9b581d6600e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2590545873516817235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787547528346969125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a78bbec85069bdebacc65be8a950eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemDatabase:
+    Items:
+    - name: Key
+      graphic: {fileID: 21300000, guid: 1e3b030224d62566ba136c698cacb983, type: 3}
+      description: Unlocks doors. Who would have guessed?
+    Utilities:
+    - name: Bomb
+      graphic: {fileID: 21300000, guid: 90813cc96bb030f72996308b5d367bf1, type: 3}
+      description: Explode your enemies or blast open secret areas!
+      spawnPrefab: {fileID: 0}
+    - name: Lantern
+      graphic: {fileID: 21300000, guid: e590aaa969e763bad9f472a3576c3486, type: 3}
+      description: 
+      spawnPrefab: {fileID: 0}
+    - name: Healing Potion
+      graphic: {fileID: 21300000, guid: acae36201e692a39eaefb0316660a00f, type: 3}
+      description: 
+      spawnPrefab: {fileID: 0}
+    Weapons:
+    - name: Fists
+      graphic: {fileID: 21300000, guid: 189d19d9c0f8c586582a2bfc13cf9992, type: 3}
+      description: 10 dmg. 10 knbk. | Sometimes it just take a little hand-to-hand
+        combat! Wait... How are you reading this?!
+      damage: 10
+      knockback: 10
+      weaponType: 1
+      chargeRate: 0
+      chargeTime: 0
+      projectile: {fileID: 0}
+    - name: Sword
+      graphic: {fileID: 21300000, guid: a50740383fbdc55ae804917636f06fac, type: 3}
+      description: 35 dmg. 15 knbk. | Super slashy!
+      damage: 35
+      knockback: 15
+      weaponType: 1
+      chargeRate: 0
+      chargeTime: 0
+      projectile: {fileID: 0}
+    - name: Bat
+      graphic: {fileID: 21300000, guid: f847febe3779591288985b6d084fe4ea, type: 3}
+      description: 25 dmg. 25 knbk. 3 Chrg. | Bat- Bat- Batter up!
+      damage: 25
+      knockback: 25
+      weaponType: 2
+      chargeRate: 3
+      chargeTime: 3
+      projectile: {fileID: 0}
+    - name: Spear
+      graphic: {fileID: 21300000, guid: 91da7eb833f7e32ce9d39bbc8c2d0775, type: 3}
+      description: 50 dmg. 10 knbk. 3 Chrg. | Debatedly better than a halberd.
+      damage: 50
+      knockback: 10
+      weaponType: 3
+      chargeRate: 3
+      chargeTime: 3
+      projectile: {fileID: 0}
+    - name: Crossbow
+      graphic: {fileID: 21300000, guid: f0b7e0e8f34624a639a2ec906d5344bb, type: 3}
+      description: '25 dmg. 12 knbk. | '
+      damage: 25
+      knockback: 12
+      weaponType: 4
+      chargeRate: 0
+      chargeTime: 0
+      projectile: {fileID: 0}
+    Spells:
+    - name: Fireball
+      graphic: {fileID: 21300000, guid: 68a7e2ddb562617f79c8604c1e2146e8, type: 3}
+      description: 
+      projectileType: 1
+    - name: Poison
+      graphic: {fileID: 21300000, guid: 68a7e2ddb562617f79c8604c1e2146e8, type: 3}
+      description: 
+      projectileType: 2
+    - name: Seeking Fireball
+      graphic: {fileID: 21300000, guid: 68a7e2ddb562617f79c8604c1e2146e8, type: 3}
+      description: 
+      projectileType: 3
+    Defenses:
+    - name: No Defense
+      graphic: {fileID: 21300000, guid: ed599e1bc84eb14a6bdea45592bb5057, type: 3}
+      description: 0 Def. | Wear nothing, block nothing. Wait... How are you reading
+        this?
+      damageReduction: 0
+    - name: Shield
+      graphic: {fileID: 21300000, guid: 15dbbbe5bc3df807392b60fa542d38e2, type: 3}
+      description: '10 Def. | '
+      damageReduction: 10
