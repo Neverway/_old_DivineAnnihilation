@@ -9,11 +9,12 @@ TagManager:
   - Ent_Peaceful
   - Ent_Hostile
   - Ent_Hitbox
+  - Sys_LoadingBar
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Post Processing
   - Water
   - UI
   - Trigger

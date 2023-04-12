@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &926439679384849972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 686817144650057554}
+  - component: {fileID: 6013674713891119978}
+  - component: {fileID: 1714173407229465060}
+  - component: {fileID: 6332604518915966513}
+  m_Layer: 0
+  m_Name: System Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &686817144650057554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926439679384849972}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6013674713891119978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926439679384849972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93c91a148cf625f2eaa367aed660d096, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1714173407229465060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926439679384849972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ee0c401fd5bde035bc87e3cb9271d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  delayBeforeSceneChange: 0.25
+  minRequiredLoadTime: 2
+  loadingScreenSceneID: Loading
+--- !u!114 &6332604518915966513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926439679384849972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f70bbcc36f7188398a9aa900b9dbab6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonInputs:
+  - bindingID: <Keyboard>/0
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/1
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/2
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/3
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/4
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/5
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/6
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/7
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/9
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
+  - bindingID: <Keyboard>/a
+    bindingIcon: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
