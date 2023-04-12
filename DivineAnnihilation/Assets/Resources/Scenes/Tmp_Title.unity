@@ -76021,7 +76021,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &6062629106423412952
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -76602,7 +76602,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6062629106642667052
 Transform:
   m_ObjectHideFlags: 0
@@ -556370,7 +556370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6062629107065153557
 Transform:
   m_ObjectHideFlags: 0
@@ -578371,7 +578371,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!50 &6062629107415738474
 Rigidbody2D:
   serializedVersion: 4
