@@ -7,7 +7,7 @@
 
 using UnityEngine;
 
-[CreateAssetMenu (menuName = "GameCore/PluggableAI/Decisions/Look")]
+[CreateAssetMenu (menuName = "Neverway/PluggableAI/Decisions/Look")]
 public class Entity_Decision_Look : Entity_Decision
 {
     //=-----------------=
@@ -33,6 +33,7 @@ public class Entity_Decision_Look : Entity_Decision
         bool targetVisible = Look(controller);
         return targetVisible;
     }
+    
     public bool Look(Entity_StateController controller)
     {
         // Awareness function here

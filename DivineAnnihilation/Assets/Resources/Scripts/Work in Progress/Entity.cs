@@ -1,0 +1,110 @@
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+// 
+// Purpose: Manages an entity's health, movement, and speed in a game
+// Applied to: The root of an entity
+//
+//=============================================================================
+
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class Entity : MonoBehaviour
+{
+    //=-----------------=
+    // Public Variables
+    //=-----------------=
+    [SerializeField] private Entity_Brain brain;
+    [SerializeField] private Entity_Stats stats;
+
+    
+    //=-----------------=
+    // Private Variables
+    //=-----------------=
+    public float speed;
+    public Vector2 moveDirection;
+    public Vector2 faceDirection;
+    public float currentHealth;
+    
+    
+    //=-----------------=
+    // Reference Variables
+    //=-----------------=
+    private Rigidbody2D entityRigidbody;
+    private Animator animator;
+
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
+    private void Awake()
+    {
+        entityRigidbody = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        
+        // Set initial values (I'm not sure this should stay here)
+        speed = stats.walkSpeed;
+        currentHealth = stats.maxHealth;
+    }
+    
+    private void FixedUpdate()
+    {
+        UpdateMovement();
+    }
+    
+    
+    //=-----------------=
+    // Internal Functions
+    //=-----------------=
+    private void UpdateMovement()
+    {
+        // Update object position
+        entityRigidbody.MovePosition(transform.position + new Vector3(moveDirection.x, moveDirection.y, transform.position.z) * (speed * Time.fixedDeltaTime));
+        
+        // Set current movement to animator
+        if (animator)
+        {
+            animator.SetFloat("MoveX", moveDirection.x);
+            animator.SetFloat("MoveY", moveDirection.y);
+            if (moveDirection.x != 0 || moveDirection.y != 0) { faceDirection = moveDirection; }
+            animator.SetFloat("LastX", faceDirection.x);
+            animator.SetFloat("LastY", faceDirection.y);
+        }
+    }
+    
+    
+    //=-----------------=
+    // External Functions
+    //=-----------------=
+    public void SetMovement(Vector2 _movement)
+    {
+        moveDirection = _movement;
+    }
+    
+    public void SetSprinting(bool _isSprinting)
+    {
+        // Error: No stats on entity
+        if (!stats)
+        {
+            Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!");
+            return;
+        }
+        
+        // Set movement speed
+        speed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
+    }
+
+    public void AddHealth(float _value)
+    {
+        // Error: No stats on entity
+        if (!stats)
+        {
+            Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!");
+            return;
+        }
+
+        // Modify the health value, then clamp the result to the health range
+        currentHealth += _value;
+        currentHealth = Mathf.Clamp(currentHealth, 0f, stats.maxHealth);
+    }
+}
+

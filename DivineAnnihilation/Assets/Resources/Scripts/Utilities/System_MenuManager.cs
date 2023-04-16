@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class System_MenuManager : MonoBehaviour
+public class System_MenuManager2 : MonoBehaviour
 {
     public GameObject focusedMenu;
 

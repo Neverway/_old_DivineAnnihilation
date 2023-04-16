@@ -7,7 +7,7 @@
 
 using UnityEngine;
 
-[CreateAssetMenu (menuName = "GameCore/PluggableAI/State")]
+[CreateAssetMenu (menuName = "Neverway/PluggableAI/State")]
 public class Entity_State : ScriptableObject
 {
     //=-----------------=

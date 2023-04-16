@@ -18,4 +18,4 @@ MonoBehaviour:
   - decision: {fileID: 11400000, guid: 2f066e6cb86c9f05bb9698710725fece, type: 2}
     trueState: {fileID: 11400000, guid: ca4e5cc3a1f35c40e82fde8d987823ad, type: 2}
     falseState: {fileID: 11400000, guid: 7a7b3acc94d91c256bbc91aeab7ce31a, type: 2}
-  sceneGizmoColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  sceneGizmoColor: {r: 1, g: 0.25900555, b: 0.25900555, a: 1}

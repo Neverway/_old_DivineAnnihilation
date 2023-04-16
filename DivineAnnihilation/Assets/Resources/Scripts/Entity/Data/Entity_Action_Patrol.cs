@@ -7,7 +7,7 @@
 
 using UnityEngine;
 
-[CreateAssetMenu (menuName = "GameCore/PluggableAI/Actions/Patrol")]
+[CreateAssetMenu (menuName = "Neverway/PluggableAI/Actions/Patrol")]
 public class Entity_Action_Patrol : Entity_Action
 {
     //=-----------------=

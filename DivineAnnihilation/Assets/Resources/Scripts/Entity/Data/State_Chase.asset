@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 496eb5f6a7857c30990e088405fb99ee, type: 3}
   m_Name: State_Chase
   m_EditorClassIdentifier: 
-  actions: []
+  actions:
+  - {fileID: 0}
   transitions: []
   sceneGizmoColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
