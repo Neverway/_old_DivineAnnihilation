@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -13,8 +14,8 @@ public class Entity : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private Entity_Brain brain;
-    [SerializeField] private Entity_Stats stats;
+    public Entity_Brain brain;
+    public Entity_Stats stats;
 
     
     //=-----------------=
@@ -31,6 +32,10 @@ public class Entity : MonoBehaviour
     //=-----------------=
     private Rigidbody2D entityRigidbody;
     private Animator animator;
+    private static readonly int MoveX = Animator.StringToHash("MoveX");
+    private static readonly int MoveY = Animator.StringToHash("MoveY");
+    private static readonly int LastX = Animator.StringToHash("LastX");
+    private static readonly int LastY = Animator.StringToHash("LastY");
 
 
     //=-----------------=
@@ -38,6 +43,9 @@ public class Entity : MonoBehaviour
     //=-----------------=
     private void Awake()
     {
+        brain.EntityAwake(this);
+        
+        // Get references
         entityRigidbody = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         
@@ -45,7 +53,12 @@ public class Entity : MonoBehaviour
         speed = stats.walkSpeed;
         currentHealth = stats.maxHealth;
     }
-    
+
+    private void Update()
+    {
+        brain.Think(this);
+    }
+
     private void FixedUpdate()
     {
         UpdateMovement();
@@ -58,16 +71,17 @@ public class Entity : MonoBehaviour
     private void UpdateMovement()
     {
         // Update object position
-        entityRigidbody.MovePosition(transform.position + new Vector3(moveDirection.x, moveDirection.y, transform.position.z) * (speed * Time.fixedDeltaTime));
+        var position = transform.position;
+        entityRigidbody.MovePosition(position + new Vector3(moveDirection.x, moveDirection.y, position.z) * (speed * Time.fixedDeltaTime));
         
         // Set current movement to animator
         if (animator)
         {
-            animator.SetFloat("MoveX", moveDirection.x);
-            animator.SetFloat("MoveY", moveDirection.y);
+            animator.SetFloat(MoveX, moveDirection.x);
+            animator.SetFloat(MoveY, moveDirection.y);
             if (moveDirection.x != 0 || moveDirection.y != 0) { faceDirection = moveDirection; }
-            animator.SetFloat("LastX", faceDirection.x);
-            animator.SetFloat("LastY", faceDirection.y);
+            animator.SetFloat(LastX, faceDirection.x);
+            animator.SetFloat(LastY, faceDirection.y);
         }
     }
     

@@ -9,7 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae41f164152222a2f963dc7beb5f9536, type: 3}
+  m_Script: {fileID: 11500000, guid: f361c7125893fc069bd2b4c2eb9e76c6, type: 3}
   m_Name: Entity_Brain_Player
   m_EditorClassIdentifier: 
-  entityID: 

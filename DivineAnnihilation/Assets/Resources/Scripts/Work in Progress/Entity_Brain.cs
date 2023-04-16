@@ -7,12 +7,14 @@
 
 using UnityEngine;
 
-[CreateAssetMenu(fileName="Entity_Brain", menuName="Neverway/ScriptableObjects/Entity_Brain")]
-public class Entity_Brain : ScriptableObject
+//[CreateAssetMenu(fileName="Entity_Brain", menuName="Neverway/ScriptableObjects/Entity_Brain")]
+public abstract class Entity_Brain : ScriptableObject
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public abstract void EntityAwake(Entity entity);
+    public abstract void Think(Entity entity);
 
 
     //=-----------------=
