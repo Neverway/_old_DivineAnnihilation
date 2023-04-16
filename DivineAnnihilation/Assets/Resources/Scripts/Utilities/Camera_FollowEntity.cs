@@ -2,20 +2,17 @@
 // 
 // Purpose: 
 // Applied to: 
-// Editor script: 
-// Notes: 
 //
 //=============================================================================
 
-using System;
 using UnityEngine;
 
-public class Camera_FollowEntityByBrain : MonoBehaviour
+[RequireComponent(typeof(Entity_GetByBrainType))]
+public class Camera_FollowEntity : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private Entity_Brain targetBrain;
     [SerializeField] private Vector2 offset;
 
 
@@ -27,16 +24,22 @@ public class Camera_FollowEntityByBrain : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Transform entityTarget;
+    private Entity_GetByBrainType entityFinder;
 
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
+    private void Awake()
+    {
+	    entityFinder = GetComponent<Entity_GetByBrainType>();
+    }
+
     private void Update()
     {
+        Transform entityTarget = null;
+	    if (entityFinder.entityTarget) entityTarget = entityFinder.entityTarget.transform;
 	    if (entityTarget) transform.position = new Vector3(entityTarget.position.x+offset.x, entityTarget.position.y+offset.y, transform.position.z);
-	    foreach (var entity in FindObjectsOfType<Entity>()) { if (entity.brain != targetBrain) continue; entityTarget = entity.transform; return; }
     }
     
     //=-----------------=

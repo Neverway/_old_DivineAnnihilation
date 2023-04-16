@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a10669fcc27d5a18ba301577578e57e3, type: 3}
   m_Name: Entity_Stats_Fox
   m_EditorClassIdentifier: 
+  entityName: Fox
   walkSpeed: 3
   runSpeed: 7
   maxHealth: 100

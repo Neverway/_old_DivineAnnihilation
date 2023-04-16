@@ -14,8 +14,13 @@ public class Entity : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [Tooltip("The possessing controller of this entity")]
     public Entity_Brain brain;
+    [Tooltip("The stats of this entity")]
     public Entity_Stats stats;
+    [Tooltip("(Optional) A unique identifier to differentiate this entity from others with the same brain type")]
+    public string uniqueID;
+    public string entityName;
 
     
     //=-----------------=
@@ -56,6 +61,7 @@ public class Entity : MonoBehaviour
 
     private void Update()
     {
+        if (!brain) { Debug.LogWarning("The brain.Think function is trying to be called, but there's no brain component applied to this entity!", this); return; }
         brain.Think(this);
     }
 
@@ -97,11 +103,7 @@ public class Entity : MonoBehaviour
     public void SetSprinting(bool _isSprinting)
     {
         // Error: No stats on entity
-        if (!stats)
-        {
-            Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!");
-            return;
-        }
+        if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
         
         // Set movement speed
         speed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
@@ -110,11 +112,7 @@ public class Entity : MonoBehaviour
     public void AddHealth(float _value)
     {
         // Error: No stats on entity
-        if (!stats)
-        {
-            Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!");
-            return;
-        }
+        if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
 
         // Modify the health value, then clamp the result to the health range
         currentHealth += _value;
