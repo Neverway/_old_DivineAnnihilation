@@ -7,13 +7,13 @@
 
 using UnityEngine;
 
-[RequireComponent(typeof(Entity_GetByBrainType))]
 public class Camera_FollowEntity : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
     [SerializeField] private Vector2 offset;
+    public Entity_Brain targetBrainType;
 
 
     //=-----------------=
@@ -24,23 +24,22 @@ public class Camera_FollowEntity : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_GetByBrainType entityFinder;
-
+    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private Entity targetEntity;
+    
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Awake()
-    {
-	    entityFinder = GetComponent<Entity_GetByBrainType>();
-    }
-
     private void Update()
     {
-        Transform entityTarget = null;
-	    if (entityFinder.entityTarget) entityTarget = entityFinder.entityTarget.transform;
-	    if (entityTarget) transform.position = new Vector3(entityTarget.position.x+offset.x, entityTarget.position.y+offset.y, transform.position.z);
+	   
+	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    if (!targetEntity) return;
+	    var position = targetEntity.transform.position;
+	    transform.position = new Vector3(position.x+offset.x, position.y+offset.y, transform.position.z);
     }
+    
     
     //=-----------------=
     // Internal Functions

@@ -7,6 +7,7 @@
 //
 //=============================================================================
 
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName="Entity_Brain_AI", menuName="Neverway/ScriptableObjects/Entity_Brains/Entity_Brain_AI")]
@@ -15,6 +16,9 @@ public class Entity_Brain_AI : Entity_Brain
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public List<string> targetedEntityGroups;
+    [SerializeField] private float stoppingDistance = 1.5f;
+    [SerializeField] private float awarnessDistance = 8f;
 
 
     //=-----------------=
@@ -26,10 +30,16 @@ public class Entity_Brain_AI : Entity_Brain
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    public Transform target;
     
     
     //=-----------------=
     // Internal Functions
+    //=-----------------=
+    
+    
+    //=-----------------=
+    // External Functions
     //=-----------------=
     public override void EntityAwake(Entity entity)
     {
@@ -38,19 +48,17 @@ public class Entity_Brain_AI : Entity_Brain
     
     public override void Think(Entity entity)
     {
-        // Horizontal Movement
+        // Find target
         
-        // Vertical Movement
-        
-        // Sprinting
-        
+        // Move towards the target
+        /*
+        if (Vector2.Distance(entity.transform.position, target.position) > stoppingDistance)
+        {
+            movement = Vector2.MoveTowards(entity.transform.position, target.position, entity.currentspeed);
+        }*/
+
         // Set entity movement
         entity.SetMovement(movement);
     }
-    
-    
-    //=-----------------=
-    // External Functions
-    //=-----------------=
 }
 

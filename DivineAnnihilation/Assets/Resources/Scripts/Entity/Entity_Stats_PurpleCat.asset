@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a10669fcc27d5a18ba301577578e57e3, type: 3}
   m_Name: Entity_Stats_PurpleCat
   m_EditorClassIdentifier: 
-  entityName: Purple Cat
   walkSpeed: 2
   runSpeed: 6
   maxHealth: 50
+  entityGroups:
+  - Hostile

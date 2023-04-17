@@ -134,7 +134,6 @@ GameObject:
   - component: {fileID: 30881475}
   - component: {fileID: 30881477}
   - component: {fileID: 30881476}
-  - component: {fileID: 30881479}
   - component: {fileID: 30881478}
   m_Layer: 0
   m_Name: Text (EntityName)
@@ -272,21 +271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d328025b1372491c86b6ec5eb147cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &30881479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 30881474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70dfd475bea2f3fac8c8bbaf8f88fa8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   targetBrainType: {fileID: 11400000, guid: e0a2c84ec3f790d708f07795917072fc, type: 2}
-  targetedUniqueIDs: []
-  entityTarget: {fileID: 0}
 --- !u!1001 &61137508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -510,7 +495,6 @@ GameObject:
   - component: {fileID: 200419150}
   - component: {fileID: 200419153}
   - component: {fileID: 200419152}
-  - component: {fileID: 200419155}
   - component: {fileID: 200419154}
   m_Layer: 0
   m_Name: Health
@@ -590,21 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8227a5e42049e50bcafe1e420a87d549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &200419155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 200419149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70dfd475bea2f3fac8c8bbaf8f88fa8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   targetBrainType: {fileID: 11400000, guid: e0a2c84ec3f790d708f07795917072fc, type: 2}
-  targetedUniqueIDs: []
-  entityTarget: {fileID: 0}
 --- !u!1 &248375050
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,9 +1035,9 @@ GameObject:
   - component: {fileID: 420564953}
   - component: {fileID: 420564957}
   - component: {fileID: 420564956}
-  - component: {fileID: 420564955}
   - component: {fileID: 420564954}
-  m_Layer: 0
+  - component: {fileID: 420564955}
+  m_Layer: 10
   m_Name: Entity (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1132,13 +1102,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   brain: {fileID: 11400000, guid: ed7b3e86cde46cdc996f2358746e4a25, type: 2}
-  stats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
+  stats: {fileID: 11400000, guid: bad5da3bdd9cbb17992f24b2fd150faa, type: 2}
   uniqueID: 
-  entityName: Fox 2
-  speed: 0
+  entityName: Purple Cat
+  currentSpeed: 0
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
-  currentHealth: 100
+  currentHealth: 0
 --- !u!95 &420564956
 Animator:
   serializedVersion: 5
@@ -1147,7 +1117,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 420564952}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
   m_CullingMode: 0
@@ -1180,7 +1150,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 69a67f2ebe952e641a03c2c6dc630dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1201,7 +1171,7 @@ SpriteRenderer:
   m_SortingLayerID: 1882530071
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 03f11a62bc345e905a346e898f0cab09, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd8da2d95e2a0eea3ba02c7a0b071160, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2194,9 +2164,9 @@ GameObject:
   - component: {fileID: 898616522}
   - component: {fileID: 898616526}
   - component: {fileID: 898616525}
-  - component: {fileID: 898616524}
   - component: {fileID: 898616523}
-  m_Layer: 0
+  - component: {fileID: 898616527}
+  m_Layer: 10
   m_Name: Entity (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2248,26 +2218,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &898616524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 898616521}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea91d995d594889ada21852d6b832ef7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  brain: {fileID: 11400000, guid: ed7b3e86cde46cdc996f2358746e4a25, type: 2}
-  stats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
-  uniqueID: 
-  entityName: Fox 3
-  speed: 0
-  moveDirection: {x: 0, y: 0}
-  faceDirection: {x: 0, y: 0}
-  currentHealth: 100
 --- !u!95 &898616525
 Animator:
   serializedVersion: 5
@@ -2276,7 +2226,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 898616521}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
   m_CullingMode: 0
@@ -2309,7 +2259,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 69a67f2ebe952e641a03c2c6dc630dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2330,7 +2280,7 @@ SpriteRenderer:
   m_SortingLayerID: 1882530071
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 03f11a62bc345e905a346e898f0cab09, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bd8da2d95e2a0eea3ba02c7a0b071160, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2341,6 +2291,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &898616527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898616521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea91d995d594889ada21852d6b832ef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  brain: {fileID: 11400000, guid: ed7b3e86cde46cdc996f2358746e4a25, type: 2}
+  stats: {fileID: 11400000, guid: bad5da3bdd9cbb17992f24b2fd150faa, type: 2}
+  uniqueID: 
+  entityName: Purple Cat 2
+  currentSpeed: 0
+  moveDirection: {x: 0, y: 0}
+  faceDirection: {x: 0, y: 0}
+  currentHealth: 0
 --- !u!1 &945156869
 GameObject:
   m_ObjectHideFlags: 0
@@ -2502,7 +2472,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -2530,7 +2500,6 @@ GameObject:
   - component: {fileID: 1050823107}
   - component: {fileID: 1050823106}
   - component: {fileID: 1050823105}
-  - component: {fileID: 1050823109}
   - component: {fileID: 1050823108}
   m_Layer: 0
   m_Name: Main Camera
@@ -2686,21 +2655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   offset: {x: 0, y: 1}
---- !u!114 &1050823109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1050823103}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70dfd475bea2f3fac8c8bbaf8f88fa8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   targetBrainType: {fileID: 11400000, guid: e0a2c84ec3f790d708f07795917072fc, type: 2}
-  targetedUniqueIDs: []
-  entityTarget: {fileID: 0}
 --- !u!1 &1146616788
 GameObject:
   m_ObjectHideFlags: 0
@@ -3814,7 +3769,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -3874,9 +3829,9 @@ GameObject:
   - component: {fileID: 1305652343}
   - component: {fileID: 1305652345}
   - component: {fileID: 1305652344}
-  - component: {fileID: 1305652346}
   - component: {fileID: 1305652347}
-  m_Layer: 0
+  - component: {fileID: 1305652346}
+  m_Layer: 10
   m_Name: Entity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3942,7 +3897,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 69a67f2ebe952e641a03c2c6dc630dc5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3990,10 +3945,10 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
   uniqueID: 
   entityName: Fox 1
-  speed: 0
+  currentSpeed: 0
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
-  currentHealth: 100
+  currentHealth: 0
 --- !u!50 &1305652347
 Rigidbody2D:
   serializedVersion: 4
@@ -4782,7 +4737,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}

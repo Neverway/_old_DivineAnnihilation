@@ -12,3 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdb60c40fcedf462a970b9a1c9cca2ff, type: 3}
   m_Name: Entity_Brain_AI
   m_EditorClassIdentifier: 
+  targetedEntityGroups:
+  - Friendly
+  stoppingDistance: 1.5
+  awarnessDistance: 8
+  target: {fileID: 0}

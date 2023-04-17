@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName="Entity_Stats", menuName="Neverway/ScriptableObjects/Entity_Stats")]
@@ -16,6 +17,7 @@ public class Entity_Stats : ScriptableObject
     public float walkSpeed;
     public float runSpeed;
     public float maxHealth;
+    public List<string> entityGroups;
 
 
     //=-----------------=

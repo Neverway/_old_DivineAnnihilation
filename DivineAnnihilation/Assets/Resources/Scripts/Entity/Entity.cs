@@ -26,7 +26,8 @@ public class Entity : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    public float speed;
+    [Header("Read-Only")]
+    public float currentSpeed;
     public Vector2 moveDirection;
     public Vector2 faceDirection;
     public float currentHealth;
@@ -55,7 +56,7 @@ public class Entity : MonoBehaviour
         animator = GetComponent<Animator>();
         
         // Set initial values (I'm not sure this should stay here)
-        speed = stats.walkSpeed;
+        currentSpeed = stats.walkSpeed;
         currentHealth = stats.maxHealth;
     }
 
@@ -78,7 +79,7 @@ public class Entity : MonoBehaviour
     {
         // Update object position
         var position = transform.position;
-        entityRigidbody.MovePosition(position + new Vector3(moveDirection.x, moveDirection.y, position.z) * (speed * Time.fixedDeltaTime));
+        entityRigidbody.MovePosition(position + new Vector3(moveDirection.x, moveDirection.y, position.z) * (currentSpeed * Time.fixedDeltaTime));
         
         // Set current movement to animator
         if (animator)
@@ -106,7 +107,7 @@ public class Entity : MonoBehaviour
         if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
         
         // Set movement speed
-        speed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
+        currentSpeed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
     }
 
     public void AddHealth(float _value)

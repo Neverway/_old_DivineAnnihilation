@@ -8,12 +8,12 @@
 using TMPro;
 using UnityEngine;
 
-[RequireComponent(typeof(Entity_GetByBrainType))]
 public class UI_Text_EntityName : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public Entity_Brain targetBrainType;
 
 
     //=-----------------=
@@ -24,20 +24,18 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_GetByBrainType entityFinder;
+    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private Entity targetEntity;
 
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Awake()
-    {
-	    entityFinder = GetComponent<Entity_GetByBrainType>();
-    }
-
     private void Update()
     {
-	    if (entityFinder.entityTarget) GetComponent<TMP_Text>().text = entityFinder.entityTarget.entityName;
+	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    if (targetEntity) GetComponent<TMP_Text>().text = targetEntity.entityName;
+	    else GetComponent<TMP_Text>().text = "---";
     }
     
     //=-----------------=

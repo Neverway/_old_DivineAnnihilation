@@ -10,12 +10,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Entity_GetByBrainType))]
 public class UI_Image_Healthbar : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public Entity_Brain targetBrainType;
 
 
     //=-----------------=
@@ -26,20 +26,18 @@ public class UI_Image_Healthbar : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_GetByBrainType entityFinder;
+    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private Entity targetEntity;
 
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Awake()
-    {
-	    entityFinder = GetComponent<Entity_GetByBrainType>();
-    }
-
     private void Update()
     {
-	    if (entityFinder.entityTarget) GetComponent<Image>().fillAmount = entityFinder.entityTarget.currentHealth / entityFinder.entityTarget.stats.maxHealth;
+	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    if (targetEntity) GetComponent<Image>().fillAmount = targetEntity.currentHealth / targetEntity.stats.maxHealth;
+	    else GetComponent<Image>().fillAmount = 0;
     }
     
     //=-----------------=

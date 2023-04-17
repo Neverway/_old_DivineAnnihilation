@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Entity_GetByBrainType : MonoBehaviour
@@ -13,8 +14,8 @@ public class Entity_GetByBrainType : MonoBehaviour
     // Public Variables
     //=-----------------=
     public Entity_Brain targetBrainType;
-    [Tooltip("(Optional) Only return entities with these UniqueIDs (UniqueID must be set on Entity component for this to work)")]
-    public string[] targetedUniqueIDs;
+    [Tooltip("(Optional) Only return entities that are in these groups")]
+    public List<string> entityGroups;
 
 
     //=-----------------=
@@ -28,6 +29,8 @@ public class Entity_GetByBrainType : MonoBehaviour
     [Header("Reference Variables")]
     public Entity entityTarget;
 
+    private Entity_Referencer entityReferencer;
+
 
     //=-----------------=
     // Mono Functions
@@ -38,11 +41,11 @@ public class Entity_GetByBrainType : MonoBehaviour
 	    {
 		    if (entity.brain == targetBrainType)
 		    {
-			    if (targetedUniqueIDs.Length > 0)
+			    if (entityGroups.Count > 0)
 			    {
-				    foreach (var uniqueID in targetedUniqueIDs)
+				    foreach (var group in entity.stats.entityGroups)
 				    {
-					    if (entity.uniqueID == uniqueID) continue; 
+					    if (entityGroups.Contains(group)) continue; 
 					    entityTarget = entity; 
 					    return;
 				    }

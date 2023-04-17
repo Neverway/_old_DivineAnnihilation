@@ -15,7 +15,6 @@ public class Entity_State : ScriptableObject
     //=-----------------=
     public Entity_Action[] actions;
     public Entity_Transition[] transitions;
-    public Color sceneGizmoColor = Color.grey;
 
 
     //=-----------------=

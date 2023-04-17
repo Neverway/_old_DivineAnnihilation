@@ -20,7 +20,6 @@ public class Entity_StateController : MonoBehaviour
     // Private Variables
     //=-----------------=
     public bool aiActive;
-    public int nextWaypoint;
     
     
     //=-----------------=
@@ -35,15 +34,6 @@ public class Entity_StateController : MonoBehaviour
     {
 		if (!aiActive) return;
 		currentState.UpdateState(this);
-    }
-
-    private void OnDrawGizmos()
-    {
-	    if (currentState != null)
-	    {
-		    Gizmos.color = currentState.sceneGizmoColor;
-		    Gizmos.DrawSphere(transform.position, 1);
-	    }
     }
 
     //=-----------------=

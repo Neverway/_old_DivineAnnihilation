@@ -13,6 +13,7 @@ public class Entity_Action_Patrol : Entity_Action
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public int updateTime;
 
 
     //=-----------------=
@@ -35,7 +36,7 @@ public class Entity_Action_Patrol : Entity_Action
     
     public void Patrol(Entity_StateController controller)
     {
-	    // blah blah bs
+        
     }
     
     
