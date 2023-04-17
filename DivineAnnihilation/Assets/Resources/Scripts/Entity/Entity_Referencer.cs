@@ -55,7 +55,7 @@ public class Entity_Referencer
         return entities;
     }
     
-    public List<Entity> GetEntitiesInGroup(List<string> _groups, bool _includeInactiveEntities, Vector3 _origin, float _maximumDistance)
+    public List<Entity> GetEntitiesInGroupWithinRange(List<string> _groups, bool _includeInactiveEntities, Vector3 _origin, float _maximumDistance)
     {
         List<Entity> entities = new List<Entity>();
         foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
@@ -63,37 +63,6 @@ public class Entity_Referencer
             foreach (var group in _groups)
             {
                 if (entity.stats.entityGroups.Contains(group) && !entities.Contains(entity) && Vector3.Distance(_origin, entity.transform.position) <= _maximumDistance)
-                {
-                    entities.Add(entity);
-                }
-            }
-        }
-
-        return entities;
-    }
-    
-    public List<Entity> GetEntitiesInGroup(List<string> _groups, bool _includeInactiveEntities, Entity_Brain _targetBrainType)
-    {
-        List<Entity> entities = new List<Entity>();
-        foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
-        {
-            foreach (var group in _groups)
-            {
-                if (entity.stats.entityGroups.Contains(group) && entity.brain == _targetBrainType && !entities.Contains(entity)) entities.Add(entity);
-            }
-        }
-
-        return entities;
-    }
-    
-    public List<Entity> GetEntitiesInGroup(List<string> _groups, bool _includeInactiveEntities, Entity_Brain _targetBrainType, Vector3 _origin, float _maximumDistance)
-    {
-        List<Entity> entities = new List<Entity>();
-        foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
-        {
-            foreach (var group in _groups)
-            {
-                if (entity.stats.entityGroups.Contains(group) && !entities.Contains(entity) && entity.brain == _targetBrainType && Vector3.Distance(_origin, entity.transform.position) <= _maximumDistance)
                 {
                     entities.Add(entity);
                 }

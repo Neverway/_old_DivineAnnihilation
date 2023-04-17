@@ -31,6 +31,7 @@ public class Entity : MonoBehaviour
     public Vector2 moveDirection;
     public Vector2 faceDirection;
     public float currentHealth;
+    public Entity target;
     
     
     //=-----------------=

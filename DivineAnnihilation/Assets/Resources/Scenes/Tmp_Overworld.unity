@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.0020675685, g: 0.00147724, b: 0.0035781942, a: 1}
+  m_IndirectSpecularColor: {r: 0.0020675685, g: 0.001476285, b: 0.0035762838, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1109,6 +1109,7 @@ MonoBehaviour:
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
   currentHealth: 0
+  target: {fileID: 0}
 --- !u!95 &420564956
 Animator:
   serializedVersion: 5
@@ -2311,6 +2312,7 @@ MonoBehaviour:
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
   currentHealth: 0
+  target: {fileID: 0}
 --- !u!1 &945156869
 GameObject:
   m_ObjectHideFlags: 0
@@ -3949,6 +3951,7 @@ MonoBehaviour:
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
   currentHealth: 0
+  target: {fileID: 0}
 --- !u!50 &1305652347
 Rigidbody2D:
   serializedVersion: 4
