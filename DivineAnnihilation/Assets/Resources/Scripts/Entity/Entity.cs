@@ -30,6 +30,7 @@ public class Entity : MonoBehaviour
     public float currentSpeed;
     public Vector2 moveDirection;
     public Vector2 faceDirection;
+    public bool paused;
     public float currentHealth;
     public Entity target;
     
@@ -64,7 +65,7 @@ public class Entity : MonoBehaviour
     private void Update()
     {
         if (!brain) { Debug.LogWarning("The brain.Think function is trying to be called, but there's no brain component applied to this entity!", this); return; }
-        brain.Think(this);
+        if (!paused) brain.Think(this);
     }
 
     private void FixedUpdate()

@@ -30,7 +30,7 @@ public class Title_Actions : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
+    private void Awake()
     {
         sceneLoader = FindObjectOfType<System_SceneLoader>();
     }
@@ -46,6 +46,7 @@ public class Title_Actions : MonoBehaviour
     //=-----------------=
     public void StartGame(string _targetScene)
     {
+        if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
         if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
     public void QuitToDesktop()

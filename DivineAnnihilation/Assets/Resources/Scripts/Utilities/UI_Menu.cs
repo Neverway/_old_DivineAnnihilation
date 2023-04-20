@@ -12,13 +12,13 @@ using UnityEngine.EventSystems;
 public class UI_Menu : MonoBehaviour
 {
     private Input_Actions.MenuActions action;
-    private System_MenuManager2 menuManager;
+    private System_MenuManager menuManager;
     public UnityEvent OnMenuClosed;
     public UnityEvent OnMenuApply;
     
     void Start()
     {
-        menuManager = FindObjectOfType<System_MenuManager2>();
+        menuManager = FindObjectOfType<System_MenuManager>();
         action = new Input_Actions().Menu;
         action.Enable();
     }
@@ -38,7 +38,7 @@ public class UI_Menu : MonoBehaviour
     
     public void SetFocus(bool _isFocused)
     {
-        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager2>();
+        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         if (_isFocused) menuManager.SetFocusedMenu(gameObject);
         else if (menuManager.focusedMenu == gameObject)
         {
@@ -48,7 +48,7 @@ public class UI_Menu : MonoBehaviour
 
     public void OpenMenu()
     {
-        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager2>();
+        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         if (gameObject.GetComponent<UI_MenuScroll>()) gameObject.GetComponent<UI_MenuScroll>().Activate();
         else EventSystem.current.SetSelectedGameObject(null);
         gameObject.SetActive(true);
@@ -57,7 +57,7 @@ public class UI_Menu : MonoBehaviour
 
     public void CloseMenu()
     {
-        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager2>();
+        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         if (menuManager.focusedMenu != gameObject) return;
         OnMenuClosed.Invoke();
         gameObject.SetActive(false);
