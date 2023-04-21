@@ -55,7 +55,7 @@ public class System_Pause : MonoBehaviour
     {
 	    foreach (var entity in entities)
 	    {
-		    entity.paused = true;
+		    entity.Pause();
 	    }
     }
     
@@ -63,7 +63,7 @@ public class System_Pause : MonoBehaviour
     {
 	    foreach (var entity in entities)
 	    {
-		    entity.paused = false;
+		    entity.Unpause();
 	    }
     }
 }

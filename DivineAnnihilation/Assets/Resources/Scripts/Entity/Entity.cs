@@ -33,6 +33,8 @@ public class Entity : MonoBehaviour
     public bool paused;
     public float currentHealth;
     public Entity target;
+    private Vector2 storedMoveDirection; // used to restore momentum when un-pausing the entity
+    private float storedAnimationSpeed; // used to restore animation when un-pausing the entity
     
     
     //=-----------------=
@@ -120,6 +122,25 @@ public class Entity : MonoBehaviour
         // Modify the health value, then clamp the result to the health range
         currentHealth += _value;
         currentHealth = Mathf.Clamp(currentHealth, 0f, stats.maxHealth);
+    }
+
+    public void Pause()
+    {
+        if (animator)
+        {
+            storedAnimationSpeed = animator.speed;
+            animator.enabled = false;
+        }
+        storedMoveDirection = moveDirection;
+        SetMovement(new Vector2(0, 0));
+        paused = true;
+    }
+
+    public void Unpause()
+    {
+        if (animator) animator.enabled = true;
+        SetMovement(storedMoveDirection);
+        paused = false;
     }
 }
 
