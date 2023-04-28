@@ -844,11 +844,11 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 
+  cloudProjectId: 60597bc2-cdb4-41ba-a453-103bf26d5d73
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: U2D-NUP
-  organizationId: 
+  projectName: Divine Annihilation
+  organizationId: unity_z4im3zbweejyqa
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
