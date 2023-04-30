@@ -290,6 +290,7 @@ MonoBehaviour:
   paused: 0
   currentHealth: 0
   target: {fileID: 0}
+  netObject: {fileID: 0}
 --- !u!1 &8778334135355113570
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,7 +302,7 @@ GameObject:
   - component: {fileID: 5588203103179054752}
   - component: {fileID: 8313377108275138792}
   - component: {fileID: 5069058280670862123}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
