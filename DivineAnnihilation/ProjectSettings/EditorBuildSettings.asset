@@ -6,16 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Resources/Scenes/Tmp_Title.unity
+    path: Assets/Resources/Scenes/Title.unity
     guid: d62180d845ee7bff0aa91fb7c794b9e7
   - enabled: 1
     path: Assets/Resources/Scenes/Loading.unity
     guid: b4834179f3041a1529b466a1fe7ed903
   - enabled: 1
-    path: Assets/Resources/Scenes/DNT_Lobby.unity
-    guid: 444acf23c903fc7139c1ee4092bf4ea0
+    path: Assets/Resources/Scenes/mp_lobby.unity
+    guid: 827aeb076f5c32896af61541ad113442
   - enabled: 1
-    path: Assets/Resources/Scenes/Tmp_Overworld 1.unity
-    guid: 64c34296cc51bb5299c0243708efbff0
+    path: Assets/Resources/Scenes/ow_c1s1.unity
+    guid: 3d77f28fe94e6272988f0af1fd68049f
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}

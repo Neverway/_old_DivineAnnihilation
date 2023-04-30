@@ -1,7 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Show the health of the local player controlled entity
+// Applied to: A entity name UI element
 //
 //=============================================================================
 
@@ -33,9 +33,11 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     private void Update()
     {
+	    // Find the local player controlled entity
 	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
-	    if (targetEntity) GetComponent<TMP_Text>().text = targetEntity.entityName;
-	    else GetComponent<TMP_Text>().text = "---";
+		
+	    // Update entity name
+	    GetComponent<TMP_Text>().text = targetEntity ? targetEntity.entityName : "---";
     }
     
     //=-----------------=

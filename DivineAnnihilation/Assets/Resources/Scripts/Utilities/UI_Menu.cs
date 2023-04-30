@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: 
 // Applied to: 
@@ -26,24 +26,15 @@ public class UI_Menu : MonoBehaviour
     void Update()
     {
         // Close this menu if it's in focus
-        if (action.Close.IsPressed())
-        {
-            CloseMenu();
-        }
-        if (action.Apply.IsPressed())
-        {
-            OnMenuApply.Invoke();
-        }
+        if (action.Close.IsPressed()) { CloseMenu(); }
+        if (action.Apply.IsPressed()) { OnMenuApply.Invoke(); }
     }
     
     public void SetFocus(bool _isFocused)
     {
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         if (_isFocused) menuManager.SetFocusedMenu(gameObject);
-        else if (menuManager.focusedMenu == gameObject)
-        {
-            menuManager.focusedMenu = null;
-        }
+        else if (menuManager.focusedMenu == gameObject) { menuManager.focusedMenu = null; }
     }
 
     public void OpenMenu()

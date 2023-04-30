@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Handel data to return button sprite for input actions
 // Applied to: Persistent System Manager
@@ -72,9 +72,24 @@ public class System_ButtonHintManager : MonoBehaviour
     
     private InputAction GetRequestedAction(string _targetActionMap, string _targetAction)
     {
-	    if (_targetActionMap == "menu") foreach (var _action in menuActions.Get().actions) if (_targetAction == _action.name) return _action;
-	    if (_targetActionMap == "player2D") foreach (var _action in player2DActions.Get().actions) if (_targetAction == _action.name) return _action;
-	    if (_targetActionMap == "player3D") foreach (var _action in player3DActions.Get().actions) if (_targetAction == _action.name) return _action;
+	    switch (_targetActionMap)
+	    {
+		    case "menu":
+		    {
+			    foreach (var _action in menuActions.Get().actions) if (_targetAction == _action.name) return _action;
+			    break;
+		    }
+		    case "player2D":
+		    {
+			    foreach (var _action in player2DActions.Get().actions) if (_targetAction == _action.name) return _action;
+			    break;
+		    }
+		    case "player3D":
+		    {
+			    foreach (var _action in player3DActions.Get().actions) if (_targetAction == _action.name) return _action;
+			    break;
+		    }
+	    }
 
 	    return null;
     }
@@ -99,10 +114,7 @@ public class System_ButtonHintManager : MonoBehaviour
 	    var requestedAction = GetRequestedAction(_targetActionMap, _targetAction);
 	    var formattedAction = "";
 	    if (requestedAction != null) formattedAction = requestedAction.bindings[GetRequestedDevice(_targetInputDevice)].ToString().Replace(_targetAction+":", ""); 
-	    foreach (var binding in buttonInputs)
-	    {
-		    if (formattedAction == binding.bindingID) return binding.bindingIcon;
-	    }
+	    foreach (var binding in buttonInputs) { if (formattedAction == binding.bindingID) return binding.bindingIcon; }
 
 	    return null;
     }

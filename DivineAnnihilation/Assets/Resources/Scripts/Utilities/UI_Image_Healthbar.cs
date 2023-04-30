@@ -1,9 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
+// Purpose: Show the health of the local player controlled entity
+// Applied to: A health-bar UI element
 //
 //=============================================================================
 
@@ -35,7 +33,10 @@ public class UI_Image_Healthbar : MonoBehaviour
     //=-----------------=
     private void Update()
     {
-	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    // Find the local player controlled entity
+	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false, true);
+	    
+	    // Update health-bar
 	    if (targetEntity) GetComponent<Image>().fillAmount = targetEntity.currentHealth / targetEntity.stats.maxHealth;
 	    else GetComponent<Image>().fillAmount = 0;
     }

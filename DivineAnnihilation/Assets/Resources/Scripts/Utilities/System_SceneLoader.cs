@@ -78,6 +78,7 @@ public class System_SceneLoader : MonoBehaviour
 	    StartCoroutine(Load());
     }
     
+    [Tooltip("Load a scene using the network manager (Skips over the loading scene as well to avoid desync)")]
     public void NetworkLoadScene(string _targetSceneID)
     {
 	    if (!networkManager) networkManager = FindObjectOfType<NetworkManager>();

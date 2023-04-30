@@ -1,6 +1,7 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Output the frames per second to a TMP_Text component
+// Applied to: The FPS counter UI element
 //
 //=============================================================================
 
@@ -18,7 +19,7 @@ public class UI_Debug_FPS : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private float updateRate = 1f;
+    private const float updateRate = 1f;
     private float time;
     private float frameCount;
     private bool active;
@@ -38,14 +39,11 @@ public class UI_Debug_FPS : MonoBehaviour
 	    if (!active) return;
 	    time += Time.deltaTime;
 	    frameCount++;
-	    if (time >= updateRate)
-	    {
-		    int frameRate = Mathf.RoundToInt(frameCount / time);
-		    fpsCounterText.text = frameRate + " FPS";
-
-		    time -= updateRate;
-		    frameCount = 0;
-	    }
+	    if (!(time >= updateRate)) return;
+	    var frameRate = Mathf.RoundToInt(frameCount / time);
+	    fpsCounterText.text = frameRate + " FPS";
+	    time -= updateRate;
+	    frameCount = 0;
     }
     
     

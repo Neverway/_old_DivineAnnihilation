@@ -89,9 +89,6 @@ PrefabInstance:
       addedObject: {fileID: 651}
     - targetCorrespondingSourceObject: {fileID: 8459504347889987643, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 655}
-    - targetCorrespondingSourceObject: {fileID: 8459504347889987643, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 652}
     - targetCorrespondingSourceObject: {fileID: 8459504347889987643, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
       insertIndex: -1
@@ -118,19 +115,6 @@ MonoBehaviour:
   AlwaysReplicateAsRoot: 0
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
---- !u!114 &655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1510579760127793837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9ac19c476cd88df9b8a800618d3edf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  networkObject: {fileID: 0}
 --- !u!114 &652
 MonoBehaviour:
   m_ObjectHideFlags: 0

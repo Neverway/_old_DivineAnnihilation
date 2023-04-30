@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: 
 // Applied to: 
@@ -87,11 +87,9 @@ public class UI_Menu_Focus_ScrollView : MonoBehaviour
         // Focus the selected element's focus point
         foreach (var _element in focusableElements)
         {
-            if (selectedElement == _element.selectableElement)
-            {
-                SnapTo(_element.focusTarget , _element.offset);
-                previouslySelectedElement = EventSystem.current.currentSelectedGameObject;
-            }
+            if (selectedElement != _element.selectableElement) continue;
+            SnapTo(_element.focusTarget , _element.offset);
+            previouslySelectedElement = EventSystem.current.currentSelectedGameObject;
         }
     }
     

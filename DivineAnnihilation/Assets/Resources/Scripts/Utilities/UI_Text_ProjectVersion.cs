@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Output the value of the project version to a TMP_Text component
 //

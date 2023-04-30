@@ -1,7 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Allow the camera to track the player controlled entity
+// Applied to: A camera object
 //
 //=============================================================================
 
@@ -33,10 +33,16 @@ public class Camera_FollowEntity : MonoBehaviour
     //=-----------------=
     private void Update()
     {
+	    // Find the local player controlled entity
 	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false, true);
 	    if (!targetEntity) return;
-	    var position = targetEntity.transform.position;
-	    transform.position = new Vector3(position.x+offset.x, position.y+offset.y, transform.position.z);
+	    
+	    // Update camera position
+	    var targetPosition = targetEntity.transform.position;
+	    transform.position = new Vector3(
+		    targetPosition.x + offset.x, 
+		    targetPosition.y + offset.y, 
+		    transform.position.z);
     }
     
     

@@ -19,7 +19,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class Net_TestUI : MonoBehaviour
+public class Menu_NetServer : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -52,14 +52,14 @@ public class Net_TestUI : MonoBehaviour
 		    Debug.Log("Network: Host");
 		    NetworkManager.Singleton.StartHost();
 		    gameObject.GetComponent<UI_Menu>().CloseMenu();
-		    NetworkManager.Singleton.SceneManager.LoadScene("DNT_Lobby", LoadSceneMode.Single);
+		    NetworkManager.Singleton.SceneManager.LoadScene("mp_lobby", LoadSceneMode.Single);
 	    });
 	    startClientButton.onClick.AddListener(() =>
 	    {
 		    Debug.Log("Network: Client");
 		    NetworkManager.Singleton.StartClient();
 		    gameObject.GetComponent<UI_Menu>().CloseMenu();
-		    NetworkManager.Singleton.SceneManager.LoadScene("DNT_Lobby", LoadSceneMode.Single);
+		    NetworkManager.Singleton.SceneManager.LoadScene("mp_lobby", LoadSceneMode.Single);
 	    });
 
 	    transport = FindObjectOfType<UnityTransport>();

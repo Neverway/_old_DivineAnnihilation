@@ -9,7 +9,7 @@
 
 using UnityEngine;
 
-public class Title_Actions : MonoBehaviour
+public class Menu_Title : MonoBehaviour
 {
     //=-----------------=
     // Public Variables

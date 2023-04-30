@@ -1,6 +1,7 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Set a UI image to the current keybind for an Input action for a specified input device
+// Applied to: A button hint UI element
 //
 //=============================================================================
 
