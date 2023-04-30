@@ -49,6 +49,11 @@ public class Title_Actions : MonoBehaviour
         if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
         if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
+    public void StartNetworkGame(string _targetScene)
+    {
+        if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
+        if (sceneLoader) sceneLoader.NetworkLoadScene(_targetScene);
+    }
     public void QuitToDesktop()
     {
         Application.Quit();

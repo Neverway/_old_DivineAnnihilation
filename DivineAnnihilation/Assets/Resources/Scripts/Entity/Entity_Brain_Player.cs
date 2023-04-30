@@ -7,6 +7,7 @@
 //
 //=============================================================================
 
+using Unity.Netcode;
 using UnityEngine;
 
 [CreateAssetMenu(fileName="Entity_Brain_Player", menuName="Neverway/ScriptableObjects/Entity_Brains/Entity_Brain_Player")]
@@ -40,6 +41,10 @@ public class Entity_Brain_Player : Entity_Brain
     
     public override void Think(Entity entity)
     {
+        // Check if entity is a network entity
+        if (!entity.netObject) entity.netObject = entity.GetComponent<NetworkObject>();
+        if (entity.netObject) if (!entity.netObject.IsOwner) return;
+
         // Horizontal Movement
         if (action.MoveLeft.IsPressed()) movement.x = -1;
         else if (action.MoveRight.IsPressed()) movement.x = 1;

@@ -33,8 +33,7 @@ public class Camera_FollowEntity : MonoBehaviour
     //=-----------------=
     private void Update()
     {
-	   
-	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false, true);
 	    if (!targetEntity) return;
 	    var position = targetEntity.transform.position;
 	    transform.position = new Vector3(position.x+offset.x, position.y+offset.y, transform.position.z);

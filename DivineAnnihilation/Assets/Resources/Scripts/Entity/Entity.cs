@@ -5,7 +5,7 @@
 //
 //=============================================================================
 
-using System;
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -46,6 +46,7 @@ public class Entity : MonoBehaviour
     private static readonly int MoveY = Animator.StringToHash("MoveY");
     private static readonly int LastX = Animator.StringToHash("LastX");
     private static readonly int LastY = Animator.StringToHash("LastY");
+    public NetworkObject netObject;
 
 
     //=-----------------=
@@ -58,6 +59,7 @@ public class Entity : MonoBehaviour
         // Get references
         entityRigidbody = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        netObject = GetComponent<NetworkObject>();
         
         // Set initial values (I'm not sure this should stay here)
         currentSpeed = stats.walkSpeed;
@@ -88,6 +90,7 @@ public class Entity : MonoBehaviour
         // Set current movement to animator
         if (animator)
         {
+            if (netObject && !netObject.IsOwner) return;
             animator.SetFloat(MoveX, moveDirection.x);
             animator.SetFloat(MoveY, moveDirection.y);
             if (moveDirection.x != 0 || moveDirection.y != 0) { faceDirection = moveDirection; }

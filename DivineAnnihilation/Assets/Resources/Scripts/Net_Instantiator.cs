@@ -7,10 +7,12 @@
 //
 //=============================================================================
 
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
-[CreateAssetMenu(fileName="Entity_Brain_NetPlayer", menuName="Neverway/ScriptableObjects/Entity_Brains/Entity_Brain_NetPlayer")]
-public class Entity_Brain_NetPlayer : Entity_Brain
+public class Net_Instantiator : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -20,37 +22,38 @@ public class Entity_Brain_NetPlayer : Entity_Brain
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private Vector2 movement;
     
     
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    
+
+
+    //=-----------------=
+    // Mono Functions
+    //=-----------------=
+    private void Start()
+    {
+	
+    }
+
+    private void Update()
+    {
+	
+    }
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    public override void EntityAwake(Entity entity)
-    {
-        
-    }
-    
-    public override void Think(Entity entity)
-    {
-        // Horizontal Movement
-        
-        // Vertical Movement
-        
-        // Sprinting
-        
-        // Set entity movement
-        entity.SetMovement(movement);
-    }
     
     
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void SpawnObject(GameObject _createdObject, Vector3 _position)
+    {
+	    GameObject go = Instantiate(_createdObject, _position, Quaternion.identity);
+	    go.GetComponent<NetworkObject>().SpawnWithOwnership(NetworkManager.Singleton.LocalClientId);
+    }
 }
 

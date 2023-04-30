@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -74,6 +75,7 @@ public class Menu_Pause : MonoBehaviour
     {
 	    ClosePauseMenu();
 	    if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
+	    NetworkManager.Singleton.Shutdown();
 		if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
 }
