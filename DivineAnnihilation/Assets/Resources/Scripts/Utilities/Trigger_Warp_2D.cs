@@ -41,17 +41,16 @@ public class Trigger_Warp_2D : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-	    Gizmos.color = Color.magenta;
+	    if (!exitPosition) return;
+	    Gizmos.color = new Color(0.4f,0.4f,0.4f, 0.2f);
 	    Gizmos.DrawLine(transform.position, exitPosition.position+exitOffset);
 	    Gizmos.DrawIcon(exitPosition.position+exitOffset, "trigger_warp_exit.png",false);
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-	    if (other.tag == "Entity")
-	    {
-		    other.gameObject.transform.parent.transform.position = exitPosition.position+exitOffset;
-	    }
+	    if (!other.CompareTag("Entity")) return;
+	    other.gameObject.transform.parent.transform.position = exitPosition.position+exitOffset;
     }
 
     private void OnTriggerExit(Collider other)

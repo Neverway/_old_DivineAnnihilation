@@ -10,6 +10,7 @@ TagManager:
   - Ent_Hostile
   - Ent_Hitbox
   - Sys_LoadingBar
+  - Entity
   layers:
   - Default
   - TransparentFX
