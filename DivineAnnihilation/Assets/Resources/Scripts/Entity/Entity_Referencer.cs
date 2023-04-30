@@ -9,6 +9,7 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class Entity_Referencer
@@ -75,6 +76,24 @@ public class Entity_Referencer
     public Entity GetEntityWithBrainType(Entity_Brain _targetBrainType, bool _includeInactiveEntities)
     {
         Entity targetEntity = null;
+        foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
+        {
+            if (entity.brain == _targetBrainType) return entity;
+        }
+
+        return targetEntity;
+    }
+    
+    public Entity GetEntityWithBrainType(Entity_Brain _targetBrainType, bool _includeInactiveEntities, bool onlyGetLocal)
+    {
+        Entity targetEntity = null;
+        foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
+        {
+            var netEnt = entity.GetComponent<NetworkObject>();
+            if (entity.brain == _targetBrainType && netEnt) {
+                if (netEnt.IsLocalPlayer) return entity;
+            }
+        }
         foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactiveEntities))
         {
             if (entity.brain == _targetBrainType) return entity;

@@ -13,7 +13,7 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   companyName: Neverway
-  productName: Divine Annihilation
+  productName: DivineAnnihilation
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
@@ -134,8 +134,7 @@ PlayerSettings:
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
   bundleVersion: PAV1.0.0
-  preloadedAssets:
-  - {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}
+  preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -844,11 +843,11 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 
+  cloudProjectId: 60597bc2-cdb4-41ba-a453-103bf26d5d73
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: U2D-NUP
-  organizationId: 
+  projectName: Divine Annihilation
+  organizationId: unity_z4im3zbweejyqa
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

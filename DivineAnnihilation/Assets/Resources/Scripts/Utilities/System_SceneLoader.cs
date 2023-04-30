@@ -6,6 +6,7 @@
 //=============================================================================
 
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -30,6 +31,7 @@ public class System_SceneLoader : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Image loadingBar;
+    private NetworkManager networkManager;
 
 
     //=-----------------=
@@ -74,6 +76,12 @@ public class System_SceneLoader : MonoBehaviour
     {
 	    targetSceneID = _targetSceneID;
 	    StartCoroutine(Load());
+    }
+    
+    public void NetworkLoadScene(string _targetSceneID)
+    {
+	    if (!networkManager) networkManager = FindObjectOfType<NetworkManager>();
+	    networkManager.SceneManager.LoadScene("Tmp_Title", LoadSceneMode.Single);
     }
 }
 
