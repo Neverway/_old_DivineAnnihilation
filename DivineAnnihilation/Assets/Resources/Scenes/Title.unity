@@ -3300,7 +3300,7 @@ PrefabInstance:
     - target: {fileID: 3366590089016725180, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: bca33287fe5ac24b8ac49bc17b5aa9cf, type: 3}
+      objectReference: {fileID: 21300000, guid: 2af8adb3444c9a9988628fa3e685704b, type: 3}
     - target: {fileID: 4532481958131902007, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
       propertyPath: m_Enabled
       value: 0
