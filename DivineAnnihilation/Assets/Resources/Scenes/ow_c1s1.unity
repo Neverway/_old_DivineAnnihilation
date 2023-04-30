@@ -283,6 +283,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4532481958131902007, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 89ad8ef3336ee59f1983f6a47cf341e1, type: 2}
     - target: {fileID: 4875722320488874124, guid: b3f771fdc7d9188ff976a4491868fffe, type: 3}
       propertyPath: m_RootOrder
       value: 0
