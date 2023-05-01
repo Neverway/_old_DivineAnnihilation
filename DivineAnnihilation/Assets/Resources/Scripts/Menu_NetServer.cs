@@ -38,8 +38,10 @@ public class Menu_NetServer : MonoBehaviour
     [SerializeField] private Button startClientButton;
     [SerializeField] private TMP_InputField targetAddressField;
     [SerializeField] private TMP_InputField targetPortField;
+    [SerializeField] private TMP_InputField playerNameField;
     private System_SceneLoader sceneLoader;
     private UnityTransport transport;
+    private Net_ClientData clientData;
 
 
     //=-----------------=
@@ -63,12 +65,14 @@ public class Menu_NetServer : MonoBehaviour
 	    });
 
 	    transport = FindObjectOfType<UnityTransport>();
+	    clientData = FindObjectOfType<Net_ClientData>();
     }
 
     private void Update()
     {
 	    if (targetAddressField.text == "") transport.ConnectionData.Address = "127.0.0.1";
 	    if (targetPortField.text == "") transport.ConnectionData.Port =  ushort.Parse("25566");
+	    if (playerNameField.text == "") clientData.netUsername = "NetPlayer";
     }
 
     //=-----------------=
@@ -88,6 +92,10 @@ public class Menu_NetServer : MonoBehaviour
     {
 	    if (!transport) return;
 	    transport.ConnectionData.Port = ushort.Parse(targetPortField.text);
+    }
+    public void UpdatedNameField()
+    {
+	    clientData.netUsername = playerNameField.text;
     }
 }
 

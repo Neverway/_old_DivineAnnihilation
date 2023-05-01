@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 1206565139840824837}
   - component: {fileID: 4577983926121321919}
   - component: {fileID: 4140285918894988889}
+  - component: {fileID: 2266412469851611688}
   m_Layer: 3
   m_Name: System Manager
   m_TagString: Untagged
@@ -513,3 +514,16 @@ MonoBehaviour:
     PacketDelayMS: 0
     PacketJitterMS: 0
     PacketDropRate: 0
+--- !u!114 &2266412469851611688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8496858018866982840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f89eab447aa8eaa692bc803836f5c3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  netUsername: 
