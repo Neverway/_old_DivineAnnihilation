@@ -14,6 +14,7 @@ public class Net_ClientData : MonoBehaviour
     // Public Variables
     //=-----------------=
     public string netUsername;
+    public int netCharacter;
 
 
     //=-----------------=
@@ -24,18 +25,19 @@ public class Net_ClientData : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    public RuntimeAnimatorController[] characters;
 
 
     //=-----------------=
     // Mono Functions
     //=-----------------=
 
-    
+
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    
-    
+
+
     //=-----------------=
     // External Functions
     //=-----------------=

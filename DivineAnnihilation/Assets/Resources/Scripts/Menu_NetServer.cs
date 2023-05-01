@@ -66,6 +66,7 @@ public class Menu_NetServer : MonoBehaviour
 
 	    transport = FindObjectOfType<UnityTransport>();
 	    clientData = FindObjectOfType<Net_ClientData>();
+	    clientData.netCharacter = 0; // reset this value when re-loading the scene (since the dropdown resets as well)
     }
 
     private void Update()
@@ -96,6 +97,10 @@ public class Menu_NetServer : MonoBehaviour
     public void UpdatedNameField()
     {
 	    clientData.netUsername = playerNameField.text;
+    }
+    public void UpdatedCharacterField(int _value)
+    {
+	    clientData.netCharacter = _value;
     }
 }
 

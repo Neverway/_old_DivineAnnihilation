@@ -29,7 +29,7 @@ public class Net_Entity_Data : NetworkBehaviour
     //=-----------------=
     private Net_ClientData clientData;
     private Animator entityAnimator;
-    [SerializeField] private RuntimeAnimatorController[] randomCharacters;
+    private NetworkObject networkObject;
     [SerializeField] private TMP_Text nameTag;
 
 
@@ -40,41 +40,46 @@ public class Net_Entity_Data : NetworkBehaviour
     {
 	    clientData = FindObjectOfType<Net_ClientData>();
 	    entityAnimator = GetComponent<Animator>();
+	    networkObject = GetComponent<NetworkObject>();
     }
 
     private void Update()
     {
-	    randomInt = Random.Range(0, 2);
-	    print(randomInt);
 	    UpdateNameServerRPC(NetworkManager.Singleton.LocalClientId, clientData.netUsername);
-	    if (characterInitialized) return;
-		entityAnimator.runtimeAnimatorController = randomCharacters[Mathf.RoundToInt(randomInt)];
-		characterInitialized = true;
+	    UpdateCharacterServerRPC(NetworkManager.Singleton.LocalClientId, clientData.netCharacter);
     }
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    [ServerRpc(RequireOwnership = false)]
+    private void UpdateNameServerRPC(ulong _localID, string _username)
+    {
+	    UpdateNameClientRPC(_localID, _username);
+    }
+    [ClientRpc]
+    private void UpdateNameClientRPC(ulong _localID, string _username)
+    {
+	    if (_localID != networkObject.OwnerClientId) return;
+	    if (_username.Length > 16) return;
+	    nameTag.text = _username;
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void UpdateCharacterServerRPC(ulong _localID, int _character)
+    {
+	    UpdateCharacterClientRPC(_localID, _character);
+    }
+    [ClientRpc]
+    private void UpdateCharacterClientRPC(ulong _localID, int _character)
+    {
+	    if (_localID != networkObject.OwnerClientId) return;
+	    entityAnimator.runtimeAnimatorController = clientData.characters[_character];
+    }
     
     
     //=-----------------=
     // External Functions
     //=-----------------=
-    [ServerRpc (RequireOwnership = false)]
-    private void UpdateNameServerRPC(ulong _localID, string _username)
-    {
-	    if (_username.Length > 16) return;
-	    UpdateNameClientRPC(_localID, _username);
-    }
-    
-    [ClientRpc]
-    private void UpdateNameClientRPC(ulong _localID, string _username)
-    {
-	    if (_localID == GetComponent<NetworkObject>().OwnerClientId)
-	    {
-		    Debug.Log("I am the targeted Entity!");
-		    nameTag.text = _username;
-	    }
-    }
 }
 
