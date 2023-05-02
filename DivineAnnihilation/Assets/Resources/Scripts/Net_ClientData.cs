@@ -6,6 +6,7 @@
 //
 //=============================================================================
 
+using System;
 using UnityEngine;
 
 public class Net_ClientData : MonoBehaviour
@@ -15,6 +16,7 @@ public class Net_ClientData : MonoBehaviour
     //=-----------------=
     public string netUsername;
     public int netCharacter;
+    public Character[] characters;
 
 
     //=-----------------=
@@ -25,7 +27,6 @@ public class Net_ClientData : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    public RuntimeAnimatorController[] characters;
 
 
     //=-----------------=
@@ -41,5 +42,11 @@ public class Net_ClientData : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    [Serializable]
+    public class Character
+    {
+        public Entity_Stats characterStats;
+        public RuntimeAnimatorController characterAnimator;
+    }
 }
 

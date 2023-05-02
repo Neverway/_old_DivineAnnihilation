@@ -14,6 +14,8 @@ public class Entity_Stats : ScriptableObject
     //=-----------------=
     // Public Variables
     //=-----------------=
+    public string characterName;
+    public RuntimeAnimatorController animationController;
     public float walkSpeed;
     public float runSpeed;
     public float maxHealth;

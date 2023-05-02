@@ -29,6 +29,7 @@ public class Net_Entity_Data : NetworkBehaviour
     //=-----------------=
     private Net_ClientData clientData;
     private Animator entityAnimator;
+    private Entity entity;
     private NetworkObject networkObject;
     [SerializeField] private TMP_Text nameTag;
 
@@ -40,6 +41,7 @@ public class Net_Entity_Data : NetworkBehaviour
     {
 	    clientData = FindObjectOfType<Net_ClientData>();
 	    entityAnimator = GetComponent<Animator>();
+	    entity = GetComponent<Entity>();
 	    networkObject = GetComponent<NetworkObject>();
     }
 
@@ -74,7 +76,8 @@ public class Net_Entity_Data : NetworkBehaviour
     private void UpdateCharacterClientRPC(ulong _localID, int _character)
     {
 	    if (_localID != networkObject.OwnerClientId) return;
-	    entityAnimator.runtimeAnimatorController = clientData.characters[_character];
+	    entityAnimator.runtimeAnimatorController = clientData.characters[_character].characterAnimator;
+	    entity.stats = clientData.characters[_character].characterStats;
     }
     
     

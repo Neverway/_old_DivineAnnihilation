@@ -37,7 +37,7 @@ public class UI_Text_EntityName : MonoBehaviour
 	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
 		
 	    // Update entity name
-	    GetComponent<TMP_Text>().text = targetEntity ? targetEntity.entityName : "---";
+	    GetComponent<TMP_Text>().text = targetEntity ? targetEntity.stats.characterName : "---";
     }
     
     //=-----------------=

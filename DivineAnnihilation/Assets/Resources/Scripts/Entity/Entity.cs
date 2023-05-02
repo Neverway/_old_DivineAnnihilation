@@ -18,9 +18,6 @@ public class Entity : MonoBehaviour
     public Entity_Brain brain;
     [Tooltip("The stats of this entity")]
     public Entity_Stats stats;
-    [Tooltip("(Optional) A unique identifier to differentiate this entity from others with the same brain type")]
-    public string uniqueID;
-    public string entityName;
 
     
     //=-----------------=
@@ -68,6 +65,7 @@ public class Entity : MonoBehaviour
 
     private void Update()
     {
+        if (stats.animationController) animator.runtimeAnimatorController = stats.animationController;
         if (!brain) { Debug.LogWarning("The brain.Think function is trying to be called, but there's no brain component applied to this entity!", this); return; }
         if (!paused) brain.Think(this);
     }
