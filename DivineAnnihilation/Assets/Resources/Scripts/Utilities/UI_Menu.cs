@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -25,8 +26,11 @@ public class UI_Menu : MonoBehaviour
 
     void Update()
     {
+        // Don't allow the menu to close if we're typing in an input field
+        var inputField = menuManager.focusedMenu.GetComponent<TMP_InputField>();
+        
         // Close this menu if it's in focus
-        if (action.Close.IsPressed()) { CloseMenu(); }
+        if (action.Close.IsPressed() && !inputField) { CloseMenu(); }
         if (action.Apply.IsPressed()) { OnMenuApply.Invoke(); }
     }
     
