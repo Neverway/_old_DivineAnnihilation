@@ -529,5 +529,7 @@ MonoBehaviour:
   netUsername: 
   netCharacter: 0
   characters:
-  - {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
-  - {fileID: 9100000, guid: 89ad8ef3336ee59f1983f6a47cf341e1, type: 2}
+  - characterStats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
+    characterAnimator: {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
+  - characterStats: {fileID: 11400000, guid: b3628328e57b292728ab71765252837b, type: 2}
+    characterAnimator: {fileID: 9100000, guid: 89ad8ef3336ee59f1983f6a47cf341e1, type: 2}
