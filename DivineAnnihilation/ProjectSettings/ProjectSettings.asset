@@ -134,8 +134,7 @@ PlayerSettings:
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
   bundleVersion: PAV1.0.2
-  preloadedAssets:
-  - {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}
+  preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -275,7 +274,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 38493cb357f1c3e98944c03aaf0f100e, type: 3}
+      m_Icon: {fileID: 2800000, guid: 42bce3aac8b0ecb1b87bddc24ae0f90a, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

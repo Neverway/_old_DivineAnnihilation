@@ -76,8 +76,8 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -359726843
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3826613812150684826
@@ -345,9 +345,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6833fe861476c6de0b9817fe0794ce06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  randomCharacters:
-  - {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
-  - {fileID: 9100000, guid: 89ad8ef3336ee59f1983f6a47cf341e1, type: 2}
   nameTag: {fileID: 3826613812150684826}
 --- !u!4 &2466443955478981146 stripped
 Transform:
