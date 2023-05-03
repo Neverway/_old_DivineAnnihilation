@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -32,8 +33,9 @@ public class Entity : MonoBehaviour
     public Entity target;
     private Vector2 storedMoveDirection; // used to restore momentum when un-pausing the entity
     private float storedAnimationSpeed; // used to restore animation when un-pausing the entity
-    
-    
+    private bool invulnerable;
+
+
     //=-----------------=
     // Reference Variables
     //=-----------------=
@@ -97,6 +99,12 @@ public class Entity : MonoBehaviour
         }
     }
     
+    private IEnumerator DamageCooldown()
+    {
+        yield return new WaitForSeconds(stats.invulnerabilityDuration);
+        invulnerable = false;
+    }
+    
     
     //=-----------------=
     // External Functions
@@ -120,9 +128,23 @@ public class Entity : MonoBehaviour
         // Error: No stats on entity
         if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
 
+        if (invulnerable) return;
+        switch (_value)
+        {
+            case < 0 when animator:
+                animator.Play("Hurt");
+                invulnerable = true;
+                break;
+            case > 0 when animator:
+                //animator.Play("Heal");
+                invulnerable = true;
+                break;
+        }
+
         // Modify the health value, then clamp the result to the health range
         currentHealth += _value;
         currentHealth = Mathf.Clamp(currentHealth, 0f, stats.maxHealth);
+        StartCoroutine("DamageCooldown");
     }
 
     public void Pause()

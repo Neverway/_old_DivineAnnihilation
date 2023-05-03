@@ -17,5 +17,6 @@ MonoBehaviour:
   walkSpeed: 3
   runSpeed: 7
   maxHealth: 100
+  invulnerabilityDuration: 1
   entityGroups:
   - Friendly

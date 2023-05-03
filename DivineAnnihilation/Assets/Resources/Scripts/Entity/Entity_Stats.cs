@@ -19,6 +19,7 @@ public class Entity_Stats : ScriptableObject
     public float walkSpeed;
     public float runSpeed;
     public float maxHealth;
+    public float invulnerabilityDuration;
     public List<string> entityGroups;
 
 
