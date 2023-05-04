@@ -46,6 +46,8 @@ public class Entity : MonoBehaviour
     private static readonly int LastX = Animator.StringToHash("LastX");
     private static readonly int LastY = Animator.StringToHash("LastY");
     public NetworkObject netObject;
+    private Net_Entity_Data netEntity;
+    public GameObject interactPrefab;
 
 
     //=-----------------=
@@ -59,6 +61,7 @@ public class Entity : MonoBehaviour
         entityRigidbody = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         netObject = GetComponent<NetworkObject>();
+        netEntity = GetComponent<Net_Entity_Data>();
         
         // Set initial values (I'm not sure this should stay here)
         currentSpeed = stats.walkSpeed;
@@ -136,7 +139,7 @@ public class Entity : MonoBehaviour
                 invulnerable = true;
                 break;
             case > 0 when animator:
-                //animator.Play("Heal");
+                animator.Play("Heal");
                 invulnerable = true;
                 break;
         }
@@ -164,6 +167,12 @@ public class Entity : MonoBehaviour
         if (animator) animator.enabled = true;
         SetMovement(storedMoveDirection);
         paused = false;
+    }
+
+    public void Interact()
+    {
+        if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId);
+        else Instantiate(interactPrefab, transform.position, transform.rotation);
     }
 }
 

@@ -282,8 +282,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   brain: {fileID: 0}
   stats: {fileID: 0}
-  uniqueID: 
-  entityName: 
   currentSpeed: 0
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}
@@ -291,6 +289,7 @@ MonoBehaviour:
   currentHealth: 0
   target: {fileID: 0}
   netObject: {fileID: 0}
+  interactPrefab: {fileID: 3238513325049928104, guid: dd8fcd6621d040c0cb6d82f5b9443fcd, type: 3}
 --- !u!1 &8778334135355113570
 GameObject:
   m_ObjectHideFlags: 0

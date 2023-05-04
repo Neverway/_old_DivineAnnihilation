@@ -62,6 +62,7 @@ public class Net_Entity_Data : NetworkBehaviour
     [ClientRpc]
     private void UpdateNameClientRPC(ulong _localID, string _username)
     {
+	    // If this is not the local player, exit
 	    if (_localID != networkObject.OwnerClientId) return;
 	    if (_username.Length > 16) return;
 	    nameTag.text = _username;
@@ -75,6 +76,7 @@ public class Net_Entity_Data : NetworkBehaviour
     [ClientRpc]
     private void UpdateCharacterClientRPC(ulong _localID, int _character)
     {
+	    // If this is not the local player, exit
 	    if (_localID != networkObject.OwnerClientId) return;
 	    entityAnimator.runtimeAnimatorController = clientData.characters[_character].characterAnimator;
 	    entity.stats = clientData.characters[_character].characterStats;
@@ -84,5 +86,17 @@ public class Net_Entity_Data : NetworkBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    [ServerRpc(RequireOwnership = false)]
+    public void InteractServerRPC(ulong _localID)
+    {
+	    InteractClientRPC(_localID);
+    }
+    [ClientRpc]
+    private void InteractClientRPC(ulong _localID)
+    {
+	    // If this is not the local player, exit
+	    if (_localID != networkObject.OwnerClientId) return;
+	    Instantiate(entity.interactPrefab, transform.position, transform.rotation);
+    }
 }
 

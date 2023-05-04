@@ -41,7 +41,7 @@ public class Entity_Brain_Player : Entity_Brain
     
     public override void Think(Entity entity)
     {
-        // Check if entity is a network entity
+        // Check if entity is a network entity, and if so, make sure we only control the local one
         if (!entity.netObject) entity.netObject = entity.GetComponent<NetworkObject>();
         if (entity.netObject) if (!entity.netObject.IsOwner) return;
 
@@ -58,6 +58,9 @@ public class Entity_Brain_Player : Entity_Brain
         // Sprinting
         if (action.Action.WasPressedThisFrame()) entity.SetSprinting(true);
         if (action.Action.WasReleasedThisFrame()) entity.SetSprinting(false);
+        
+        // Interact
+        if (action.Interact.WasPressedThisFrame()) entity.Interact();
         
         // Set entity movement
         entity.SetMovement(movement);
