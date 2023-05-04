@@ -6,6 +6,7 @@
 //=============================================================================
 
 using System.Collections;
+using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -171,8 +172,35 @@ public class Entity : MonoBehaviour
 
     public void Interact()
     {
-        if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId);
-        else Instantiate(interactPrefab, transform.position, transform.rotation);
+        // Get Interaction direction
+        int directionalRotation = 0;
+        
+        if (faceDirection.y == 1)
+        {
+            directionalRotation = 0; 
+            print("Up");
+        }
+
+        if (faceDirection.y == -1)
+        {
+            directionalRotation = 180; 
+            print("Down");
+        }
+
+        if (faceDirection.x == 1)
+        {
+            directionalRotation = -90; 
+            print("Right");
+        }
+
+        if (faceDirection.x == -1)
+        {
+            directionalRotation = 90; 
+            print("Left");
+        }
+        print(directionalRotation);
+        if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId, directionalRotation);
+        else Instantiate(interactPrefab, transform.position, Quaternion.Euler(0, 0, directionalRotation));
     }
 }
 

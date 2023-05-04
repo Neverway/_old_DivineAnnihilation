@@ -87,16 +87,16 @@ public class Net_Entity_Data : NetworkBehaviour
     // External Functions
     //=-----------------=
     [ServerRpc(RequireOwnership = false)]
-    public void InteractServerRPC(ulong _localID)
+    public void InteractServerRPC(ulong _localID, float _rotation)
     {
-	    InteractClientRPC(_localID);
+	    InteractClientRPC(_localID, _rotation);
     }
     [ClientRpc]
-    private void InteractClientRPC(ulong _localID)
+    private void InteractClientRPC(ulong _localID, float _rotation)
     {
 	    // If this is not the local player, exit
 	    if (_localID != networkObject.OwnerClientId) return;
-	    Instantiate(entity.interactPrefab, transform.position, transform.rotation);
+	    Instantiate(entity.interactPrefab, transform.position, new Quaternion(0, 0, _rotation, 0));
     }
 }
 
