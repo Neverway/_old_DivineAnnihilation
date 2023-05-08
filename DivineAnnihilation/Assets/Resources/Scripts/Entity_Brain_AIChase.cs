@@ -18,7 +18,7 @@ public class Entity_Brain_AI : Entity_Brain
     //=-----------------=
     public List<string> targetedEntityGroups;
     [SerializeField] private float stoppingDistance = 1.5f;
-    [SerializeField] private float awarnessDistance = 8f;
+    [SerializeField] private float awarenessDistance = 8f;
 
 
     //=-----------------=
@@ -30,13 +30,13 @@ public class Entity_Brain_AI : Entity_Brain
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
     
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    public Entity FindClosestEntity(Transform _entity, List<Entity> _inRangeEntities)
+    private Entity FindClosestEntity(Transform _entity, List<Entity> _inRangeEntities)
     {
         Entity closestEntity = null;
         float closestDistance = float.MaxValue;
@@ -64,7 +64,7 @@ public class Entity_Brain_AI : Entity_Brain
     public override void Think(Entity entity)
     {
         // Find target
-        var inRangeEntities = entityReferencer.GetEntitiesInGroupWithinRange(targetedEntityGroups, false, entity.transform.position, awarnessDistance);
+        var inRangeEntities = entityReferencer.GetEntities(targetedEntityGroups, awarenessDistance, entity.transform.position);
         entity.target = FindClosestEntity(entity.transform, inRangeEntities);
 
         // Move towards the target

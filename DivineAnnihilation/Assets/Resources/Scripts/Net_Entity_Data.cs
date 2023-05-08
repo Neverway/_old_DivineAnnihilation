@@ -96,7 +96,7 @@ public class Net_Entity_Data : NetworkBehaviour
     {
 	    // If this is not the local player, exit
 	    if (_localID != networkObject.OwnerClientId) return;
-	    Instantiate(entity.interactPrefab, transform.position, new Quaternion(0, 0, _rotation, 0));
+	    Instantiate(entity.interactPrefab, transform.position, Quaternion.Euler(0, 0, _rotation));
     }
 }
 

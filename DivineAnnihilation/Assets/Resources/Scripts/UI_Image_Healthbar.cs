@@ -1,19 +1,18 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Allow the camera to track the player controlled entity
-// Applied to: A camera object
+// Purpose: Show the health of the local player controlled entity
+// Applied to: A health-bar UI element
 //
 //=============================================================================
 
 using UnityEngine;
+using UnityEngine.UI;
 
-public class Camera_FollowEntity : MonoBehaviour
+public class UI_Image_Healthbar : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private Vector2 offset;
-    public Entity_Brain targetBrainType;
 
 
     //=-----------------=
@@ -24,9 +23,9 @@ public class Camera_FollowEntity : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
     private Entity targetEntity;
-    
+
 
     //=-----------------=
     // Mono Functions
@@ -34,17 +33,12 @@ public class Camera_FollowEntity : MonoBehaviour
     private void Update()
     {
 	    // Find the local player controlled entity
-	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false, true);
-	    if (!targetEntity) return;
+	    targetEntity = entityReferencer.GetPlayerEntity();
 	    
-	    // Update camera position
-	    var targetPosition = targetEntity.transform.position;
-	    transform.position = new Vector3(
-		    targetPosition.x + offset.x, 
-		    targetPosition.y + offset.y, 
-		    transform.position.z);
+	    // Update health-bar
+	    if (targetEntity) GetComponent<Image>().fillAmount = targetEntity.currentHealth / targetEntity.stats.maxHealth;
+	    else GetComponent<Image>().fillAmount = 0;
     }
-    
     
     //=-----------------=
     // Internal Functions

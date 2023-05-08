@@ -13,7 +13,6 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public Entity_Brain targetBrainType;
 
 
     //=-----------------=
@@ -24,7 +23,7 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private Entity_Referencer entityReferencer = new Entity_Referencer();
+    private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
     private Entity targetEntity;
 
 
@@ -34,7 +33,7 @@ public class UI_Text_EntityName : MonoBehaviour
     private void Update()
     {
 	    // Find the local player controlled entity
-	    targetEntity = entityReferencer.GetEntityWithBrainType(targetBrainType, false);
+	    targetEntity = entityReferencer.GetPlayerEntity();
 		
 	    // Update entity name
 	    GetComponent<TMP_Text>().text = targetEntity ? targetEntity.stats.characterName : "---";
