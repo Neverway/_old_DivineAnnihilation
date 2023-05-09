@@ -8,7 +8,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class UI_MenuScroll : MonoBehaviour
+public class UI_Menu_SetFocus : MonoBehaviour
 {
     //=-----------------=
     // Public Variables

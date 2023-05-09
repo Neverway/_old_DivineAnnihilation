@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a10669fcc27d5a18ba301577578e57e3, type: 3}
-  m_Name: Entity_Stats_PurpleCat
+  m_Name: Entity_Stats_Dummy
   m_EditorClassIdentifier: 
-  walkSpeed: 2
-  runSpeed: 6
-  maxHealth: 50
-  entityGroups:
-  - Hostile
+  characterName: Dummy
+  animationController: {fileID: 0}
+  walkSpeed: 0
+  runSpeed: 0
+  maxHealth: 0
+  invulnerabilityDuration: 1
+  entityGroups: []

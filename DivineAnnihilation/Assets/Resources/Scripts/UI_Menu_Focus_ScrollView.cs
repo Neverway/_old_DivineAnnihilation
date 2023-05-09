@@ -1,7 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Set a scrollview container to show the selected menu object
+// Applied to: The root of a scrollview
 //
 //=============================================================================
 
@@ -16,6 +16,7 @@ public class UI_Menu_Focus_ScrollView : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
+    // Auto populates on runtime
     [Tooltip("The selectable ui elements and their corresponding target that should be autofocused to")]
     public List<FocusableElement> focusableElements;
     

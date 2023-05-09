@@ -14,12 +14,12 @@ public class Entity_Stats : ScriptableObject
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public string characterName;
+    public string characterName="???";
     public RuntimeAnimatorController animationController;
-    public float walkSpeed;
-    public float runSpeed;
-    public float maxHealth;
-    public float invulnerabilityDuration;
+    public float walkSpeed=3;
+    public float runSpeed=7;
+    public float maxHealth=100;
+    public float invulnerabilityDuration=1;
     public List<string> entityGroups;
 
 

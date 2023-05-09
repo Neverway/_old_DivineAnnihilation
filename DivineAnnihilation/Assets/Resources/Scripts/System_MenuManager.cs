@@ -24,7 +24,7 @@ public class System_MenuManager : MonoBehaviour
 	public UnityEvent OnPausingMenusOpen; // Fires once, when a pausing menu is opened
 	[Header("Execute your project's pause script's 'unpause game' function here")]
 	public UnityEvent OnPausingMenusClosed; // Fires once, when a pausing menu is closed
-	public GameObject focusedMenu;
+	public GameObject focusedMenuElement;
 
 
 	//=-----------------=
@@ -64,7 +64,7 @@ public class System_MenuManager : MonoBehaviour
 	//=-----------------=
 	public void SetFocusedMenu(GameObject _menuObject)
 	{
-		focusedMenu = _menuObject;
+		focusedMenuElement = _menuObject;
 	}
 }
 
