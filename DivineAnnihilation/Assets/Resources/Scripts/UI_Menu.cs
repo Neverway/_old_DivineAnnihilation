@@ -51,11 +51,13 @@ public class UI_Menu : MonoBehaviour
     
     void Update()
     {
+        /* This doesn't work because menuManager.focusedMenu only contains menu root objects
         // Don't allow the menu to close or apply if we're typing in an input field
         var inputField = menuManager.focusedMenuElement.GetComponent<TMP_InputField>();
-        if (inputField) return;
+        if (inputField) return;*/
         
-        // Close this menu if it's
+        // Close/Apply this menu if it's in focus
+        if (menuManager.focusedMenu != gameObject) return;
         if (action.Close.IsPressed()) { CloseMenu(); }
         if (action.Apply.IsPressed()) { OnMenuApply.Invoke(); }
     }
@@ -89,15 +91,16 @@ public class UI_Menu : MonoBehaviour
         //if (gameObject.GetComponent<UI_Menu_SetFocus>()) gameObject.GetComponent<UI_Menu_SetFocus>().Activate();
         Activate();
         //gameObject.SetActive(true);
-        menuManager.focusedMenuElement = gameObject;
+        menuManager.focusedMenu = gameObject;
     }
 
     public void CloseMenu()
     {
-        //if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
-        if (menuManager.focusedMenuElement != gameObject) return;
+        // Fixes occasional Null reference caused by script being on a persistent singleton
+        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
+        //if (menuManager.focusedMenuElement != gameObject) return;
         OnMenuClosed.Invoke();
         //gameObject.SetActive(false);
-        //menuManager.focusedMenuElement = null;
+        menuManager.focusedMenu = null;
     }
 }
