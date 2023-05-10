@@ -17,6 +17,7 @@ public class UI_Menu : MonoBehaviour
     //=-----------------=
     [Tooltip("Is this menu already open when scene loads? (This is only really used for things like the game over and title scenes.)")]
     public bool activateOnStart;
+    public bool disableCloseMenuAction;
     public UnityEvent OnMenuClosed;
     public UnityEvent OnMenuApply;
 
@@ -58,7 +59,7 @@ public class UI_Menu : MonoBehaviour
         
         // Close/Apply this menu if it's in focus
         if (menuManager.focusedMenu != gameObject) return;
-        if (action.Close.IsPressed()) { CloseMenu(); }
+        if (action.Close.IsPressed() && !disableCloseMenuAction) { CloseMenu(); }
         if (action.Apply.IsPressed()) { OnMenuApply.Invoke(); }
     }
     
@@ -90,7 +91,7 @@ public class UI_Menu : MonoBehaviour
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         //if (gameObject.GetComponent<UI_Menu_SetFocus>()) gameObject.GetComponent<UI_Menu_SetFocus>().Activate();
         Activate();
-        //gameObject.SetActive(true);
+        gameObject.SetActive(true);
         menuManager.focusedMenu = gameObject;
     }
 
@@ -100,7 +101,7 @@ public class UI_Menu : MonoBehaviour
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         //if (menuManager.focusedMenuElement != gameObject) return;
         OnMenuClosed.Invoke();
-        //gameObject.SetActive(false);
+        gameObject.SetActive(false);
         menuManager.focusedMenu = null;
     }
 }
