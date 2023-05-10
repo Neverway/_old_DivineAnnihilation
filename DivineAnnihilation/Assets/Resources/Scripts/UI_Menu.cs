@@ -8,7 +8,6 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using TMPro;
 
 public class UI_Menu : MonoBehaviour
 {
@@ -91,8 +90,8 @@ public class UI_Menu : MonoBehaviour
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         //if (gameObject.GetComponent<UI_Menu_SetFocus>()) gameObject.GetComponent<UI_Menu_SetFocus>().Activate();
         Activate();
-        gameObject.SetActive(true);
         menuManager.focusedMenu = gameObject;
+        gameObject.SetActive(true);
     }
 
     public void CloseMenu()
@@ -101,7 +100,7 @@ public class UI_Menu : MonoBehaviour
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         //if (menuManager.focusedMenuElement != gameObject) return;
         OnMenuClosed.Invoke();
-        gameObject.SetActive(false);
         menuManager.focusedMenu = null;
+        gameObject.SetActive(false);
     }
 }
