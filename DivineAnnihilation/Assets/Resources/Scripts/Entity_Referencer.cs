@@ -50,7 +50,7 @@ public class Entity_Referencer
             if (entity.brain is not Entity_Brain_Player) continue;
             var netEnt = entity.GetComponent<NetworkObject>();
             if (netEnt && netEnt.IsLocalPlayer) return entity;
-            return entity;
+            if (!netEnt) return entity;
         }
         
         return null;
