@@ -8,13 +8,10 @@
 //=============================================================================
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -39,6 +36,7 @@ public class Menu_NetServer : MonoBehaviour
     [SerializeField] private TMP_InputField targetAddressField;
     [SerializeField] private TMP_InputField targetPortField;
     [SerializeField] private TMP_InputField playerNameField;
+    [SerializeField] private UI_Menu errorMessageMenu;
     private System_SceneLoader sceneLoader;
     private UnityTransport transport;
     private Net_ClientData clientData;
@@ -51,17 +49,15 @@ public class Menu_NetServer : MonoBehaviour
     {
 	    startHostButton.onClick.AddListener(() =>
 	    {
-		    Debug.Log("Network: Host");
 		    NetworkManager.Singleton.StartHost();
 		    gameObject.GetComponent<UI_Menu>().CloseMenu();
 		    NetworkManager.Singleton.SceneManager.LoadScene("mp_lobby", LoadSceneMode.Single);
 	    });
 	    startClientButton.onClick.AddListener(() =>
 	    {
-		    Debug.Log("Network: Client");
 		    NetworkManager.Singleton.StartClient();
+		    //NetworkManager.Singleton.SceneManager.LoadScene("mp_lobby", LoadSceneMode.Single);
 		    gameObject.GetComponent<UI_Menu>().CloseMenu();
-		    NetworkManager.Singleton.SceneManager.LoadScene("mp_lobby", LoadSceneMode.Single);
 	    });
 
 	    transport = FindObjectOfType<UnityTransport>();
