@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &7390529951987801938
+--- !u!1001 &8653197769003298623
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -22,11 +22,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2714570094939109603, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.4000001
+      value: -1.35
       objectReference: {fileID: 0}
     - target: {fileID: 3137582914222740374, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_Name
-      value: Object Hwlfn House (11) Variant
+      value: Object Hwlfn Shop 1
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_RootOrder
@@ -34,11 +34,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 90
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -23
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.z
@@ -75,14 +75,14 @@ PrefabInstance:
     - target: {fileID: 4993537020824951303, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 9075b7ccfa92f72428064e59bbc74633, type: 3}
+      objectReference: {fileID: 21300000, guid: 8f8d9de84cdc4e8afa571ecdd60452c8, type: 3}
     - target: {fileID: 6009469490074349577, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.4
+      value: 3.35
       objectReference: {fileID: 0}
     - target: {fileID: 6175315008710144846, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6473325470134071791, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalScale.x

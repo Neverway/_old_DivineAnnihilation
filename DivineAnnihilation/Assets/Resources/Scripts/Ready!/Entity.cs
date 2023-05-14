@@ -55,7 +55,7 @@ public class Entity : MonoBehaviour
     //=-----------------=
     private void Awake()
     {
-        brain.EntityAwake(this);
+        if (brain) brain.EntityAwake(this);
         
         // Get references
         entityRigidbody = GetComponent<Rigidbody2D>();
