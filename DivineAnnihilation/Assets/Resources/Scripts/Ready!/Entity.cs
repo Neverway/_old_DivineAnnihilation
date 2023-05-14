@@ -6,7 +6,6 @@
 //=============================================================================
 
 using System.Collections;
-using Unity.Mathematics;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -16,9 +15,9 @@ public class Entity : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [Tooltip("The possessing controller of this entity")]
+    [Tooltip("The scriptable object the defines the possessing controller of this entity")]
     public Entity_Brain brain;
-    [Tooltip("The stats of this entity")]
+    [Tooltip("The scriptable object the defines this entity's stats")]
     public Entity_Stats stats;
 
     
@@ -113,25 +112,33 @@ public class Entity : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    /// <summary>
+    /// Sets the movement direction of the entity to the specified Vector2.
+    /// </summary>
+    /// <param name="_movement">The direction to move the entity in.</param>
     public void SetMovement(Vector2 _movement)
     {
         moveDirection = _movement;
     }
     
+    /// <summary>
+    /// Sets the entity's current speed to either their run speed or walk speed, based on whether or not they are sprinting.
+    /// </summary>
+    /// <param name="_isSprinting">Whether or not the entity is currently sprinting.</param>
     public void SetSprinting(bool _isSprinting)
     {
-        // Error: No stats on entity
-        if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
-        
-        // Set movement speed
         currentSpeed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
     }
-
+    
+    /// <summary>
+    /// Adds the specified value to the current health, clamps the result to the health range,
+    /// and starts a damage cooldown coroutine if applicable. If the value is negative, plays a
+    /// "Hurt" animation and sets the character as invulnerable. If the value is positive, plays
+    /// a "Heal" animation and sets the character as invulnerable.
+    /// </summary>
+    /// <param name="_value">The value to add to the current health</param>
     public void AddHealth(float _value)
     {
-        // Error: No stats on entity
-        if (!stats) { Debug.LogWarning("The AddHealth function is trying to be called, but there's no stats component applied to this entity!"); return; }
-
         if (invulnerable) return;
         switch (_value)
         {
@@ -150,54 +157,74 @@ public class Entity : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0f, stats.maxHealth);
         StartCoroutine("DamageCooldown");
     }
-
+    
+    /// <summary>
+    /// Pauses the entity by storing and freezing its current animation and movement.
+    /// </summary>
     public void Pause()
     {
+        // Store an freeze entity animation
         if (animator)
         {
             storedAnimationSpeed = animator.speed;
             animator.enabled = false;
         }
+        // Store and freeze entity movement
         storedMoveDirection = moveDirection;
         SetMovement(new Vector2(0, 0));
         paused = true;
     }
-
+    
+    /// <summary>
+    /// Resumes the entity's movement and animation from the paused state, restoring the previously saved animation speed
+    /// and movement direction.
+    /// </summary>
     public void Unpause()
     {
-        if (animator) animator.enabled = true;
+        // Store an freeze entity animation
+        if (animator)
+        {
+            animator.speed = storedAnimationSpeed;
+            animator.enabled = true;
+        }
+        // Store and freeze entity movement
         SetMovement(storedMoveDirection);
         paused = false;
     }
-
+    
+    /// <summary>
+    /// Determines the direction the entity is facing, and calculates the directional rotation for the interaction.
+    /// The function then instantiates an interaction prefab in that direction or sends an interaction request over the network, if the entity is networked.
+    /// </summary>
     public void Interact()
     {
         // Get Interaction direction
         int directionalRotation = 0;
         
-        if (faceDirection.y == 1)
+        switch (faceDirection.y)
         {
-            directionalRotation = 0; 
-            print("Up");
+            case 1:
+                directionalRotation = 0; 
+                print("Up");
+                break;
+            case -1:
+                directionalRotation = 180; 
+                print("Down");
+                break;
         }
 
-        if (faceDirection.y == -1)
+        switch (faceDirection.x)
         {
-            directionalRotation = 180; 
-            print("Down");
+            case 1:
+                directionalRotation = -90; 
+                print("Right");
+                break;
+            case -1:
+                directionalRotation = 90; 
+                print("Left");
+                break;
         }
 
-        if (faceDirection.x == 1)
-        {
-            directionalRotation = -90; 
-            print("Right");
-        }
-
-        if (faceDirection.x == -1)
-        {
-            directionalRotation = 90; 
-            print("Left");
-        }
         print(directionalRotation);
         if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId, directionalRotation);
         else Instantiate(interactPrefab, transform.position, Quaternion.Euler(0, 0, directionalRotation));
