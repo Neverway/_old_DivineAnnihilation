@@ -200,18 +200,6 @@ public class Entity : MonoBehaviour
     {
         // Get Interaction direction
         int directionalRotation = 0;
-        
-        switch (faceDirection.y)
-        {
-            case 1:
-                directionalRotation = 0; 
-                print("Up");
-                break;
-            case -1:
-                directionalRotation = 180; 
-                print("Down");
-                break;
-        }
 
         switch (faceDirection.x)
         {
@@ -222,6 +210,18 @@ public class Entity : MonoBehaviour
             case -1:
                 directionalRotation = 90; 
                 print("Left");
+                break;
+        }
+        
+        switch (faceDirection.y)
+        {
+            case 1:
+                directionalRotation = 0; 
+                print("Up");
+                break;
+            case -1:
+                directionalRotation = 180; 
+                print("Down");
                 break;
         }
 
