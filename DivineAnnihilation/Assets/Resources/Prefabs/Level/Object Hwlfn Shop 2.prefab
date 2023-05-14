@@ -24,13 +24,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 1.4000001
       objectReference: {fileID: 0}
+    - target: {fileID: 2781665382262959776, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
+      propertyPath: m_Color.a
+      value: 0.2509804
+      objectReference: {fileID: 0}
     - target: {fileID: 3137582914222740374, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_Name
       value: Object Hwlfn Shop 2
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_RootOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
@@ -91,6 +95,10 @@ PrefabInstance:
     - target: {fileID: 6473325470134071791, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9221993022006818137, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
+      propertyPath: m_Color.a
+      value: 0.2509804
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

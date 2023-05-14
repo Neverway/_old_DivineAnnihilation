@@ -36,13 +36,14 @@ public class Entity_Brain_AI : Entity_Brain
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    private Entity FindClosestEntity(Transform _entity, List<Entity> _inRangeEntities)
+    private Entity FindClosestEntity(Entity _entity, List<Entity> _inRangeEntities)
     {
         Entity closestEntity = null;
         float closestDistance = float.MaxValue;
         foreach (var targetEntity in _inRangeEntities)
         {
-            float distanceToEntity = Vector3.Distance(_entity.position, targetEntity.transform.position);
+            if (targetEntity == _entity) continue;
+            float distanceToEntity = Vector3.Distance(_entity.transform.position, targetEntity.transform.position);
             if (distanceToEntity < closestDistance)
             {
                 closestEntity = targetEntity;
@@ -65,7 +66,7 @@ public class Entity_Brain_AI : Entity_Brain
     {
         // Find target
         var inRangeEntities = entityReferencer.GetEntities(targetedEntityGroups, awarenessDistance, entity.transform.position);
-        entity.target = FindClosestEntity(entity.transform, inRangeEntities);
+        entity.target = FindClosestEntity(entity, inRangeEntities);
 
         // Move towards the target
         if (entity.target && Vector2.Distance(entity.transform.position, entity.target.transform.position) > stoppingDistance)
