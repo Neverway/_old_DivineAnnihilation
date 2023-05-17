@@ -17,8 +17,10 @@ public class Trigger_Interactable : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public int interactPriority;
+    public bool toggled;
     public UnityEvent OnInteract;
+    public UnityEvent OnUntoggled;
+    public UnityEvent OnToggled;
 
 
     //=-----------------=
@@ -34,23 +36,36 @@ public class Trigger_Interactable : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
-    {
-	
-    }
-
-    private void Update()
-    {
-	
-    }
+    
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+	    Debug.Log("Nate is a bastard");
+	    if (!other.GetComponent<Trigger_Interaction>()) return;
+
+	    Interact();
+    }
     
     
     //=-----------------=
     // External Functions
     //=-----------------=
+    private void Interact()
+    {
+	    OnInteract.Invoke();
+	    toggled = !toggled;
+	    switch (toggled)
+	    {
+		    case true:
+			    OnToggled.Invoke();
+			    break;
+		    case false:
+			    OnUntoggled.Invoke();
+			    break;
+	    }
+    }
 }
 

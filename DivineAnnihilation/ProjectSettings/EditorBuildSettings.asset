@@ -15,10 +15,10 @@ EditorBuildSettings:
     path: Assets/Resources/Scenes/mp_lobby.unity
     guid: 827aeb076f5c32896af61541ad113442
   - enabled: 1
-    path: Assets/Resources/Scenes/ow_c1s1_howelfen.unity
-    guid: 3d77f28fe94e6272988f0af1fd68049f
-  - enabled: 1
     path: Assets/Resources/Scenes/mp_howelfen_nightmare.unity
     guid: f590b97772fba54f2b1cc13acc5b10f5
+  - enabled: 1
+    path: Assets/Resources/Scenes/ow_c1s1_howelfen.unity
+    guid: 3d77f28fe94e6272988f0af1fd68049f
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}
