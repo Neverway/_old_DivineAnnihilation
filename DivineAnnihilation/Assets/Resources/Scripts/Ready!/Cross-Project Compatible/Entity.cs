@@ -41,6 +41,7 @@ public class Entity : MonoBehaviour
     //=-----------------=
     private Rigidbody2D entityRigidbody;
     private Animator animator;
+    private bool animatorWasEnabled;
     private static readonly int MoveX = Animator.StringToHash("MoveX");
     private static readonly int MoveY = Animator.StringToHash("MoveY");
     private static readonly int LastX = Animator.StringToHash("LastX");
@@ -171,6 +172,7 @@ public class Entity : MonoBehaviour
         if (animator)
         {
             storedAnimationSpeed = animator.speed;
+            animatorWasEnabled = animator.enabled;
             animator.enabled = false;
         }
         // Store and freeze entity movement
@@ -189,7 +191,7 @@ public class Entity : MonoBehaviour
         if (animator)
         {
             animator.speed = storedAnimationSpeed;
-            animator.enabled = true;
+            animator.enabled = animatorWasEnabled;
         }
         // Store and freeze entity movement
         SetMovement(storedMoveDirection);
