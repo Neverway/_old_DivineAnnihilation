@@ -3090,6 +3090,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8227a5e42049e50bcafe1e420a87d549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  targetEntity: {fileID: 0}
 --- !u!1 &8210789015847359220
 GameObject:
   m_ObjectHideFlags: 0
@@ -3383,6 +3384,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1924674691167661912}
   - component: {fileID: 3262082363048295608}
+  - component: {fileID: 612968051208645627}
   m_Layer: 0
   m_Name: '[Textbox]'
   m_TagString: Untagged
@@ -3419,6 +3421,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8745978326687409597}
   m_CullTransparentMesh: 1
+--- !u!114 &612968051208645627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8745978326687409597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3abefd7c828614794a37a697179537d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textboxOpen: 0
+  textPrintSpeed: 0.03
+  portraitImage: {fileID: 4251748397128890861}
+  nameText: {fileID: 3303074952042885724}
+  dialogueText: {fileID: 2244293052639085316}
+  monologueText: {fileID: 5152613522100277324}
 --- !u!1 &8834192015538850557
 GameObject:
   m_ObjectHideFlags: 0
@@ -3567,6 +3587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d328025b1372491c86b6ec5eb147cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  targetEntity: {fileID: 0}
 --- !u!1 &9164916816841197306
 GameObject:
   m_ObjectHideFlags: 0
