@@ -1,7 +1,9 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Destroy a GameObject after a duration has passed
+// Purpose: I have no idea... Is this even in use?
 // Applied to: 
+// Editor script: 
+// Notes: 
 //
 //=============================================================================
 
@@ -9,13 +11,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Object_Lifeclock : MonoBehaviour
+[CreateAssetMenu(fileName="Interactable", menuName="Neverway/ScriptableObjects/Interactable")]
+public class Interactable : ScriptableObject
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public float lifetime = 1f;
-    [SerializeField] private bool startClockOnAwake;
 
 
     //=-----------------=
@@ -26,24 +27,11 @@ public class Object_Lifeclock : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-
-
-    //=-----------------=
-    // Mono Functions
-    //=-----------------=
-    private void Awake()
-    {
-	    if (startClockOnAwake) StartClock();
-    }
     
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    private void StartClock()
-    {
-        Destroy(gameObject, lifetime);
-    }
     
     
     //=-----------------=

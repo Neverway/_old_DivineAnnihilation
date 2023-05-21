@@ -1,14 +1,12 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Remove health from an entity (or add health if the value on
+//	the trigger is negative)
+// Applied to: A 2D damage trigger
 //
 //=============================================================================
 
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using Pathfinding.Util;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider2D))]

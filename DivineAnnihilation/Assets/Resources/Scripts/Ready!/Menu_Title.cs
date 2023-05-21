@@ -1,9 +1,8 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
+// Purpose: Provide functions for the buttons on the title screen for this
+//  project
+// Applied to: The root of the title menu UI
 //
 //=============================================================================
 
@@ -49,11 +48,13 @@ public class Menu_Title : MonoBehaviour
         if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
         if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
+    
     public void StartNetworkGame(string _targetScene)
     {
         if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
         if (sceneLoader) sceneLoader.NetworkLoadScene(_targetScene);
     }
+    
     public void QuitToDesktop()
     {
         Application.Quit();

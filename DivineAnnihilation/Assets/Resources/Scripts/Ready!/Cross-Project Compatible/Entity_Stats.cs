@@ -1,7 +1,9 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: The stats are the data that are individual to an entity, for example
+//  a characters name, walk speed, and special abilities would be stored here
+// Applied to: This is inherited from, so it's not applied to anything, only
+//  referenced
 //
 //=============================================================================
 

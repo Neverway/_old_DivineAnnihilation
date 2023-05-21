@@ -1,7 +1,8 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Provide functions for the buttons on the pause screen for this
+//  project
+// Applied to: The root of the pause menu UI
 //
 //=============================================================================
 

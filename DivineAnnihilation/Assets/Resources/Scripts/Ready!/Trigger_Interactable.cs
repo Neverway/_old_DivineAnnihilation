@@ -1,14 +1,10 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
+// Purpose: Fire events when activated by a trigger event
+// Applied to: An interactable trigger
 //
 //=============================================================================
 
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -43,7 +39,6 @@ public class Trigger_Interactable : MonoBehaviour
     //=-----------------=
     private void OnTriggerEnter2D(Collider2D other)
     {
-	    Debug.Log("Nate is a bastard");
 	    if (!other.GetComponent<Trigger_Interaction>()) return;
 
 	    Interact();

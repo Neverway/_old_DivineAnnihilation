@@ -1,7 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Handel data to return button sprite for input actions
-// Applied to: Persistent System Manager
+// Applied to: The persistent system manager
 //
 //=============================================================================
 

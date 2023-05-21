@@ -1,9 +1,8 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
+// Purpose: Chase after the closest entity that's in a specified group
+// Applied to: This is inherited from, so it's not applied to anything, only
+//  referenced
 //
 //=============================================================================
 

@@ -1,20 +1,19 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
-// Editor script: 
-// Notes: 
+// Purpose: Destroy a GameObject after a duration has passed
+// Applied to: Any GameObject that you want to have a limited life span
 //
 //=============================================================================
 
 using UnityEngine;
 
-public class Trigger_Interaction : MonoBehaviour
+public class Object_Lifeclock : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    //public Entity transmittingEntity;
+    public float lifetime = 1f;
+    [SerializeField] private bool startClockOnAwake;
 
 
     //=-----------------=
@@ -30,12 +29,21 @@ public class Trigger_Interaction : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
+    private void Awake()
+    {
+	    if (startClockOnAwake) StartClock();
+    }
+    
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
-
-
+    private void StartClock()
+    {
+        Destroy(gameObject, lifetime);
+    }
+    
+    
     //=-----------------=
     // External Functions
     //=-----------------=

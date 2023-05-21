@@ -1,7 +1,7 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Handle functions for changing application settings
-// Applied to: Persistent System Manager
+// Applied to: The persistent system manager
 //
 //=============================================================================
 

@@ -1,7 +1,9 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: The brain is how an entity is controlled, this script acts as the
+//  base class that all other brain types inherit/override from
+// Applied to: This is inherited from, so it's not applied to anything, only
+//  referenced
 //
 //=============================================================================
 

@@ -1,14 +1,10 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: 
-// Applied to: 
+// Purpose: Teleport an entity to a specified exit position
+// Applied to: A 2D warp trigger
 //
 //=============================================================================
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Pathfinding.Util;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider2D))]
@@ -34,11 +30,6 @@ public class Trigger_Warp_2D : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
-    {
-	
-    }
-
     private void OnDrawGizmos()
     {
 	    if (!exitPosition) return;
@@ -52,11 +43,7 @@ public class Trigger_Warp_2D : MonoBehaviour
 	    if (!other.CompareTag("Entity")) return;
 	    other.gameObject.transform.parent.transform.position = exitPosition.position+exitOffset;
     }
-
-    private void OnTriggerExit(Collider other)
-    {
-	    
-    }
+    
 
     //=-----------------=
     // Internal Functions

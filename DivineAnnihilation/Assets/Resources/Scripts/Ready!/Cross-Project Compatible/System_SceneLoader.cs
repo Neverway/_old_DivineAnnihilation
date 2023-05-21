@@ -2,6 +2,7 @@
 // 
 // Purpose: Asynchronously unload the current scene, and load a targetScene.
 //	Show a loading screen while the process is active.
+// Applied to: The persistent system manager
 //
 //=============================================================================
 

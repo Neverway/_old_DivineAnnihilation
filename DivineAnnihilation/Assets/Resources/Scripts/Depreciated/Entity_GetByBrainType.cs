@@ -10,6 +10,7 @@ using UnityEngine;
 
 public class Entity_GetByBrainType : MonoBehaviour
 {
+	/*
     //=-----------------=
     // Public Variables
     //=-----------------=
@@ -70,5 +71,6 @@ public class Entity_GetByBrainType : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    */
 }
 

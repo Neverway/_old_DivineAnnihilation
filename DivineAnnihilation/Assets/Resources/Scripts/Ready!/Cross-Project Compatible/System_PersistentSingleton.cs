@@ -2,6 +2,7 @@
 // 
 // Purpose: Keep this object when changing scenes. Destroy the new instance
 //  if the object exists in the next scene.
+// Applied to: The persistent system manager
 //
 //=============================================================================
 

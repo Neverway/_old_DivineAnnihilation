@@ -1,14 +1,14 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Show the health of the local player controlled entity
-// Applied to: A entity name UI element
+// Purpose: Handle the project specific functions for pausing the game
+// Applied to: The persistent system manager
 //
 //=============================================================================
 
-using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class UI_Text_EntityName : MonoBehaviour
+public class System_Pause : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -23,8 +23,7 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
-    private Entity targetEntity;
+    public List<Entity> entities;
 
 
     //=-----------------=
@@ -32,11 +31,13 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     private void Update()
     {
-	    // Find the local player controlled entity
-	    targetEntity = entityReferencer.GetPlayerEntity();
+		entities.Clear();
+		foreach (var entity in FindObjectsOfType<Entity>())
+		{
+			entities.Add(entity);
+		}
+
 		
-	    // Update entity name
-	    GetComponent<TMP_Text>().text = targetEntity ? targetEntity.stats.characterName : "---";
     }
     
     //=-----------------=
@@ -47,5 +48,20 @@ public class UI_Text_EntityName : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void PauseGame()
+    {
+	    foreach (var entity in entities)
+	    {
+		    entity.Pause();
+	    }
+    }
+    
+    public void UnpauseGame()
+    {
+	    foreach (var entity in entities)
+	    {
+		    entity.Unpause();
+	    }
+    }
 }
 
