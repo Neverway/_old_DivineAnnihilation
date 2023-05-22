@@ -211,11 +211,9 @@ public class Entity : MonoBehaviour
         {
             case 1:
                 directionalRotation = -90; 
-                print("Right");
                 break;
             case -1:
                 directionalRotation = 90; 
-                print("Left");
                 break;
         }
         
@@ -223,15 +221,12 @@ public class Entity : MonoBehaviour
         {
             case 1:
                 directionalRotation = 0; 
-                print("Up");
                 break;
             case -1:
                 directionalRotation = 180; 
-                print("Down");
                 break;
         }
 
-        print(directionalRotation);
         if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId, directionalRotation);
         else Instantiate(interactPrefab, transform.position, Quaternion.Euler(0, 0, directionalRotation));
     }

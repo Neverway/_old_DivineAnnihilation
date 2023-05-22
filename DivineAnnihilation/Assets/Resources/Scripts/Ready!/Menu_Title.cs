@@ -6,6 +6,9 @@
 //
 //=============================================================================
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Menu_Title : MonoBehaviour
@@ -24,6 +27,10 @@ public class Menu_Title : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private System_SceneLoader sceneLoader;
+    private System_MusicManager musicManager;
+    [SerializeField] private AudioClip titleMusic;
+    [SerializeField] private GameObject[] targetObjects;
+    public Animator animator;
 
 
     //=-----------------=
@@ -32,6 +39,25 @@ public class Menu_Title : MonoBehaviour
     private void Awake()
     {
         sceneLoader = FindObjectOfType<System_SceneLoader>();
+        musicManager = FindObjectOfType<System_MusicManager>();
+        musicManager.SetPrimaryChannel(titleMusic);
+        animator.speed = 0;
+    }
+
+    private void Start()
+    {
+        musicManager.FadeInPrimary();
+        StartCoroutine(OpeningSplash());
+    }
+
+    private IEnumerator OpeningSplash()
+    {
+        yield return new WaitForSeconds(10.2f);
+        foreach (GameObject _object in targetObjects)
+        {
+            _object.SetActive(true);
+        }
+        animator.speed = 1;
     }
 
 
