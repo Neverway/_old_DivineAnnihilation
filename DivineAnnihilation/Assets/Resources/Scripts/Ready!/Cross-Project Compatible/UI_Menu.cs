@@ -99,8 +99,8 @@ public class UI_Menu : MonoBehaviour
         // Fixes occasional Null reference caused by script being on a persistent singleton
         if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
         //if (menuManager.focusedMenuElement != gameObject) return;
-        OnMenuClosed.Invoke();
         menuManager.focusedMenu = null;
+        OnMenuClosed.Invoke();
         gameObject.SetActive(false);
     }
 }

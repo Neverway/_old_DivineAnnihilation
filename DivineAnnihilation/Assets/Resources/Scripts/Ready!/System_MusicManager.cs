@@ -76,6 +76,12 @@ public class System_MusicManager : MonoBehaviour
 	    StartCoroutine(Fade(0));
     }
 
+    public void ResetChannels()
+    {
+	    primaryChannel.Play();
+	    secondaryChannel.Play();
+    }
+
     private IEnumerator Fade(float _targetVolume)
     {
 	    isFading = true;
@@ -90,7 +96,7 @@ public class System_MusicManager : MonoBehaviour
 		    yield return null;
 	    }
 
-	    primaryChannel.volume = 1;
+	    primaryChannel.volume = _targetVolume;
 	    isFading = false;
     }
 }
