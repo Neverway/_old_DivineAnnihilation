@@ -40,6 +40,16 @@ public class System_MusicManager : MonoBehaviour
     {
 	    primaryChannel.Play();
 	    secondaryChannel.Play();
+	    primaryChannel.volume=1;
+	    secondaryChannel.volume=0;
+    }
+    
+    private void Awake()
+    {
+	    primaryChannel.Play();
+	    secondaryChannel.Play();
+	    primaryChannel.volume=1;
+	    secondaryChannel.volume=0;
     }
     
     //=-----------------=

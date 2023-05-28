@@ -48,6 +48,7 @@ public class Menu_Title : MonoBehaviour
 
     private void Start()
     {
+        musicManager.ResetChannels();
         StartCoroutine(OpeningSplash());
     }
 

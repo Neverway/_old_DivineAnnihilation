@@ -44,7 +44,7 @@ public class Trigger_Music : MonoBehaviour
 
     private void Update()
     {
-	    if (inTrigger && !activated)
+	    if (inTrigger && !activated && musicManager)
 	    {
 		    musicManager.SetSecondaryChannel(targetTrack);
 		    musicManager.CrossFadeTracks();
