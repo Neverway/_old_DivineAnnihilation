@@ -25,7 +25,7 @@ public class Trigger_Textbox : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private UI_TextboxManager textboxManager;
+    private Menu_Textbox textboxManager;
 
 
     //=-----------------=
@@ -33,7 +33,7 @@ public class Trigger_Textbox : MonoBehaviour
     //=-----------------=
     public void Awake()
     {
-        textboxManager = FindObjectOfType<UI_TextboxManager>();
+        textboxManager = FindObjectOfType<Menu_Textbox>();
     }
 
 

@@ -1,6 +1,6 @@
 //======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Show the health of a specified entity, or the player controlled
+// Purpose: Show the health of a specified entity, or the local player controlled
 //	entity if none is specified
 // Applied to: A UI image element that you want an entities health to appear on
 //

@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-public class UI_Menu : MonoBehaviour
+public class UI_Menu_Old : MonoBehaviour
 {
     //=-----------------=
     // Public Variables

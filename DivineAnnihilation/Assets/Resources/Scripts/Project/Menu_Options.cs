@@ -10,7 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Options_ApplicaitonSettings : MonoBehaviour
+public class Menu_Options : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -28,7 +28,7 @@ public class Options_ApplicaitonSettings : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private System_ApplicationSettings applicationSettings;
-    private UI_Debug_FPS fpsCounterElement;
+    private UI_Text_FPS fpsCounterElement;
     [Header("Graphics")]
     [SerializeField] private TMP_Dropdown displayResolution;
     [SerializeField] private TMP_Dropdown windowMode;

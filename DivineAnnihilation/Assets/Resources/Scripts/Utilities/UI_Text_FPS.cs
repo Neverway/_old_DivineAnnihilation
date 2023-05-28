@@ -10,7 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_Debug_FPS : MonoBehaviour
+public class UI_Text_FPS : MonoBehaviour
 {
     //=-----------------=
     // Public Variables

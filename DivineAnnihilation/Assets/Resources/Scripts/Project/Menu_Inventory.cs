@@ -8,29 +8,27 @@
 
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.Events;
 
-public class Menu_Pause : MonoBehaviour
+[RequireComponent(typeof(UI_Menu))]
+public class Menu_Inventory : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private UnityEvent OnMenuOpen;
-    [SerializeField] private UnityEvent OnMenuClose;
 
 
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private bool active;
+    private bool menuIsOpen;
     
     
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private System_SceneLoader sceneLoader;
-    private System_MenuManager menuManager;
+    private UI_Menu menu;
     private Input_Actions.Player2DActions action;
+    private System_SceneLoader sceneLoader;
 
 
     //=-----------------=
@@ -38,25 +36,17 @@ public class Menu_Pause : MonoBehaviour
     //=-----------------=
     public void Awake()
     {
-	    sceneLoader = FindObjectOfType<System_SceneLoader>();
-	    menuManager = FindObjectOfType<System_MenuManager>();
-	    action = new Input_Actions().Player2D;
-	    action.Enable();
+        menu = GetComponent<UI_Menu>();
+        action = new Input_Actions().Player2D;
+        action.Enable();
     }
 
     private void Update()
     {
-	    if (!action.Start.WasPressedThisFrame()) return;
-	    switch (menuManager.menuOpen)
-	    {
-		    case false:
-			    OnMenuOpen.Invoke();
-			    menuManager.menuOpen = true;
-			    break;
-		    case true when active:
-			    ClosePauseMenu();
-			    break;
-	    }
+        if (!action.Action2.WasPressedThisFrame()) return;
+        if (menuIsOpen) menu.CloseMenu();
+        if (!menuIsOpen) menu.OpenMenu();
+        menuIsOpen = !menuIsOpen;
     }
     
     //=-----------------=
@@ -67,17 +57,15 @@ public class Menu_Pause : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
-    public void ClosePauseMenu()
+    public void CloseMenu()
     {
-	    OnMenuClose.Invoke();
-	    menuManager.menuOpen = false;
+        menu.CloseMenu();
+        menuIsOpen = false;
     }
     public void QuitToTitle(string _targetScene)
     {
-	    ClosePauseMenu();
-	    if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
-	    NetworkManager.Singleton.Shutdown();
-		if (sceneLoader) sceneLoader.LoadScene(_targetScene);
+        if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
+        NetworkManager.Singleton.Shutdown();
+        if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
 }
-

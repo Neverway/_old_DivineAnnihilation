@@ -13,7 +13,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_TextboxManager : MonoBehaviour
+public class Menu_Textbox : MonoBehaviour
 {
     //=-----------------=
     // Public Variables

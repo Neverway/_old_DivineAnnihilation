@@ -180,7 +180,7 @@ public class System_ApplicationSettings : MonoBehaviour
 	    
 	    if (_settingID is "fpsCounter" or "all")
 	    {
-		    if (FindObjectOfType<UI_Debug_FPS>()) FindObjectOfType<UI_Debug_FPS>().ShowFPSCounter(currentSettings.fpsCounter);
+		    if (FindObjectOfType<UI_Text_FPS>()) FindObjectOfType<UI_Text_FPS>().ShowFPSCounter(currentSettings.fpsCounter);
 	    }
 	    
 	    if (_settingID is "fpsLimit" or "all")
