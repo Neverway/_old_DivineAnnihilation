@@ -5,6 +5,7 @@
 //
 //=============================================================================
 
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,6 +24,7 @@ public class UI_Image_ButtonHint : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private Sprite targetBindingIcon;
     
     
     //=-----------------=
@@ -46,7 +48,15 @@ public class UI_Image_ButtonHint : MonoBehaviour
         if (!buttonHintManager) return;
         if (targetActionMap == "" || targetAction == "") return;
         if (!bindingIcon) bindingIcon = gameObject.GetComponent<Image>();
-        var targetBindingIcon = buttonHintManager.GetBindingIcon(targetInputDevice, targetActionMap, targetAction);
+        try
+        {
+            targetBindingIcon = buttonHintManager.GetBindingIcon(targetInputDevice, targetActionMap, targetAction);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
         if (bindingIcon && targetBindingIcon) bindingIcon.sprite = targetBindingIcon;
     }
     

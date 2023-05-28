@@ -35,7 +35,7 @@ public class System_ButtonHintManager : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
+    private void Awake()
     {
 	    menuActions = new Input_Actions().Menu;
 	    player2DActions = new Input_Actions().Player2D;
@@ -81,7 +81,13 @@ public class System_ButtonHintManager : MonoBehaviour
 		    }
 		    case "player2D":
 		    {
-			    foreach (var _action in player2DActions.Get().actions) if (_targetAction == _action.name) return _action;
+			    foreach (var _action in player2DActions.Get().actions)
+			    {
+				    if (_targetAction == _action.name)
+				    {
+					    return _action;
+				    }
+			    }
 			    break;
 		    }
 		    case "player3D":

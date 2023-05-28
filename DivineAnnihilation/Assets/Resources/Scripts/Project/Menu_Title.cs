@@ -40,7 +40,7 @@ public class Menu_Title : MonoBehaviour
     {
         sceneLoader = FindObjectOfType<System_SceneLoader>();
         musicManager = FindObjectOfType<System_MusicManager>();
-        musicManager.FadeInPrimary();
+        musicManager.FadeIn(0);
         musicManager.ResetChannels();
         musicManager.SetPrimaryChannel(titleMusic);
         animator.speed = 0;
@@ -72,7 +72,7 @@ public class Menu_Title : MonoBehaviour
     //=-----------------=
     public void StartGame(string _targetScene)
     {
-        musicManager.FadeoutPrimary();
+        musicManager.Fadeout(0);
         if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
         if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
