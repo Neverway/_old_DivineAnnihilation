@@ -35,7 +35,7 @@ public class System_ApplicationSettings : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Start()
+    private void Awake()
     {
 	    supportedResolutions = Screen.resolutions;
 	    defaultSettings.displayResolution = supportedResolutions.Length-1;
