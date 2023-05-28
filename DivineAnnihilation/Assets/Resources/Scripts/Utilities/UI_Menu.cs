@@ -16,6 +16,8 @@ public class UI_Menu : MonoBehaviour
     //=-----------------=
     [Tooltip("If enabled, the menu will remain open when the 'close' menu input action is pressed")]
     [SerializeField] private bool disableCloseMenuAction;
+    [Tooltip("If enabled, the menu will activate on Awake")]
+    [SerializeField] private bool activateOnStart;
     //[Tooltip("The input action that opens the menu (Only works if 'targetMenuContainer' is not null and different from this GameObject)")]
     //[SerializeField] private InputAction openMenuButton;
 
@@ -43,6 +45,7 @@ public class UI_Menu : MonoBehaviour
     {
 	    action = new Input_Actions().Menu;
 	    action.Enable();
+	    if (activateOnStart) OpenMenu();
     }
 
     private void Update()

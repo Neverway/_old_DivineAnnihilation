@@ -20728,7 +20728,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9120738174141208471}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UI_Menu, Assembly-CSharp
         m_MethodName: CloseMenu
         m_Mode: 1
@@ -39770,9 +39770,8 @@ GameObject:
   - component: {fileID: 5880434345814091703}
   - component: {fileID: 2786751588262960726}
   - component: {fileID: 2051632531954533691}
+  - component: {fileID: 8437400833519877369}
   - component: {fileID: 2437033603923063438}
-  - component: {fileID: 9120738174141208471}
-  - component: {fileID: 6848762851680980304}
   m_Layer: 0
   m_Name: '[Options]'
   m_TagString: Untagged
@@ -39839,6 +39838,43 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8437400833519877369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6532008838138941522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd19672df066a663ca5465182827b126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  disableCloseMenuAction: 0
+  activateOnStart: 0
+  OnMenuApply:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2437033603923063438}
+        m_TargetAssemblyTypeName: Menu_Options, Assembly-CSharp
+        m_MethodName: ApplyApplicationSettings
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnMenuOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  OnMenuClose:
+    m_PersistentCalls:
+      m_Calls: []
+  targetMenuContainer: {fileID: 6532008838138941522}
+  selectedButtonWhenOpened: {fileID: 284993410323408777}
 --- !u!114 &2437033603923063438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39877,62 +39913,6 @@ MonoBehaviour:
   fieldOfView: {fileID: 5961095791678694442}
   buttonHints: {fileID: 3800107767862343755}
   gameChat: {fileID: 9218973220810383600}
---- !u!114 &9120738174141208471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6532008838138941522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95eb9fe2f309c2d60a9b395eced773f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnMenuClosed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UI_MenuScroll, Assembly-CSharp
-        m_MethodName: Activate
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnMenuApply:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2437033603923063438}
-        m_TargetAssemblyTypeName: Options_ApplicaitonSettings, Assembly-CSharp
-        m_MethodName: ApplyApplicationSettings
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &6848762851680980304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6532008838138941522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fe01f7bb5dff09cf97b143b9c768fef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  activateOnStart: 1
-  firstButton: {fileID: 284993410323408777}
 --- !u!1 &6533712413799964772
 GameObject:
   m_ObjectHideFlags: 0

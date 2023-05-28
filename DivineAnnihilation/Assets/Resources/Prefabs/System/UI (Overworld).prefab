@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3075478460799126677}
   - component: {fileID: 4307466854146079486}
   m_Layer: 0
-  m_Name: Icon (2)
+  m_Name: Image (Equip Slot)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37,7 +37,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -72.5, y: -85}
+  m_AnchoredPosition: {x: -84.999954, y: -35.000015}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3075478460799126677
@@ -444,7 +444,7 @@ GameObject:
   - component: {fileID: 3760473398758072547}
   - component: {fileID: 4495066242318710348}
   m_Layer: 0
-  m_Name: Icon (2)
+  m_Name: Image (Equipped Icon)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -491,7 +491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.2509804}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -673,9 +673,9 @@ RectTransform:
   m_LocalScale: {x: 2.5, y: 2.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5912403051161167420}
   - {fileID: 2199643360432006848}
   - {fileID: 4274582464134723043}
+  - {fileID: 5912403051161167420}
   m_Father: {fileID: 6681888315685835150}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1008,7 +1008,7 @@ GameObject:
   - component: {fileID: 7255859384975680155}
   - component: {fileID: 7423769445065984096}
   m_Layer: 0
-  m_Name: Icon
+  m_Name: Image (Equip Slot)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1023,7 +1023,7 @@ RectTransform:
   m_GameObject: {fileID: 1612416479880020868}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4855359287746119940}
@@ -2043,6 +2043,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableCloseMenuAction: 1
+  activateOnStart: 0
   OnMenuApply:
     m_PersistentCalls:
       m_Calls: []
@@ -2065,13 +2066,14 @@ GameObject:
   - component: {fileID: 1516596934484246443}
   - component: {fileID: 2188817283083543366}
   - component: {fileID: 3013043542226273749}
+  - component: {fileID: 7601592456134074842}
   m_Layer: 0
-  m_Name: Icon (1)
+  m_Name: Button Hint (R)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1516596934484246443
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2087,11 +2089,11 @@ RectTransform:
   m_Father: {fileID: 5912403051161167420}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 8, y: -8}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 20.50005, y: -8.000015}
   m_SizeDelta: {x: 25, y: 25}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &2188817283083543366
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2120,7 +2122,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c951ebe0ae93b7abaaca50bedac4b884, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2130,6 +2132,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7601592456134074842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3686437657074194803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8489d91af823b5e42ab01452c1596607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetActionMap: player2D
+  targetAction: R1
+  exemptFromHidingHints: 0
+  targetInputDevice: 0
+  bindingIcon: {fileID: 3013043542226273749}
 --- !u!1 &3779401383472875942
 GameObject:
   m_ObjectHideFlags: 0
@@ -2411,8 +2430,9 @@ GameObject:
   - component: {fileID: 5410141957410595207}
   - component: {fileID: 6901039791803304600}
   - component: {fileID: 8450100618461652875}
+  - component: {fileID: 6793536992678238405}
   m_Layer: 0
-  m_Name: Icon (1)
+  m_Name: Button Hint (Interact)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2433,11 +2453,11 @@ RectTransform:
   m_Father: {fileID: 4274582464134723043}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 8, y: -8}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 20.500023, y: -8}
   m_SizeDelta: {x: 25, y: 25}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &6901039791803304600
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2476,6 +2496,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6793536992678238405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4218422437617065710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8489d91af823b5e42ab01452c1596607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetActionMap: player2D
+  targetAction: Interact
+  exemptFromHidingHints: 0
+  targetInputDevice: 0
+  bindingIcon: {fileID: 8450100618461652875}
 --- !u!1 &4337081820684212082
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,13 +2524,14 @@ GameObject:
   - component: {fileID: 5803454607430728892}
   - component: {fileID: 1570434672146653071}
   - component: {fileID: 599302057241091425}
+  - component: {fileID: 100977772868219852}
   m_Layer: 0
-  m_Name: Icon (1)
+  m_Name: Button Hint (L)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5803454607430728892
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2509,11 +2547,11 @@ RectTransform:
   m_Father: {fileID: 2199643360432006848}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 8, y: -8}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 20.500046, y: -8.000015}
   m_SizeDelta: {x: 25, y: 25}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &1570434672146653071
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2542,7 +2580,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c951ebe0ae93b7abaaca50bedac4b884, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b19536b532148cd7f8ccc51af2c3911a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2552,6 +2590,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &100977772868219852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4337081820684212082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8489d91af823b5e42ab01452c1596607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetActionMap: player2D
+  targetAction: L1
+  exemptFromHidingHints: 0
+  targetInputDevice: 0
+  bindingIcon: {fileID: 599302057241091425}
 --- !u!1 &4369933798885707323
 GameObject:
   m_ObjectHideFlags: 0
@@ -2942,7 +2997,7 @@ GameObject:
   - component: {fileID: 6332972251184441674}
   - component: {fileID: 3671006116992200622}
   m_Layer: 0
-  m_Name: Icon (2)
+  m_Name: Image (Equipped Icon)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2989,7 +3044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.2509804}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3247,7 +3302,7 @@ GameObject:
   - component: {fileID: 8694694524879902461}
   - component: {fileID: 7191654620358575016}
   m_Layer: 0
-  m_Name: Icon
+  m_Name: Sprite (Icon)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4207,6 +4262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableCloseMenuAction: 1
+  activateOnStart: 0
   OnMenuApply:
     m_PersistentCalls:
       m_Calls: []
@@ -4231,7 +4287,7 @@ GameObject:
   - component: {fileID: 4155964039004736482}
   - component: {fileID: 2544624744990361952}
   m_Layer: 0
-  m_Name: Health
+  m_Name: Image (EntityHealth)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4456,7 +4512,7 @@ GameObject:
   - component: {fileID: 5416801218047528408}
   - component: {fileID: 1122025075949875784}
   m_Layer: 0
-  m_Name: Icon (1)
+  m_Name: Image (Equip Slot)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4471,7 +4527,7 @@ RectTransform:
   m_GameObject: {fileID: 8226484177262735312}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3489676937571972632}
@@ -4481,7 +4537,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -110, y: -35}
+  m_AnchoredPosition: {x: -135, y: -35}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5416801218047528408
@@ -4534,7 +4590,7 @@ GameObject:
   - component: {fileID: 4109155545990608956}
   - component: {fileID: 203361849070704137}
   m_Layer: 0
-  m_Name: Icon (2)
+  m_Name: Image (Equipped Icon)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
