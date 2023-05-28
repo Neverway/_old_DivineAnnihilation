@@ -43,6 +43,7 @@ public class UI_Image_ButtonHint : MonoBehaviour
     private void Update()
     {
         if (!buttonHintManager) buttonHintManager = FindObjectOfType<System_ButtonHintManager>();
+        if (!buttonHintManager) return;
         if (targetActionMap == "" || targetAction == "") return;
         if (!bindingIcon) bindingIcon = gameObject.GetComponent<Image>();
         var targetBindingIcon = buttonHintManager.GetBindingIcon(targetInputDevice, targetActionMap, targetAction);

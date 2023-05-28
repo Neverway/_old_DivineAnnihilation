@@ -33089,6 +33089,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3686437657074194803, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4094343348626142814, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -33201,6 +33205,10 @@ PrefabInstance:
       propertyPath: OnMenuClose.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 4218422437617065710, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4221212597813959825, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -33216,6 +33224,10 @@ PrefabInstance:
     - target: {fileID: 4221212597813959825, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337081820684212082, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4372789172440751049, guid: 3a082f5711358bbef882bf4f422929ec, type: 3}
       propertyPath: m_AnchorMax.y
