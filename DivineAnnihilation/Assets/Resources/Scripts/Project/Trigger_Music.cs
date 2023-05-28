@@ -22,6 +22,8 @@ public class Trigger_Music : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private bool inTrigger;
+    private bool activated;
 
 
     //=-----------------=
@@ -42,7 +44,15 @@ public class Trigger_Music : MonoBehaviour
 
     private void Update()
     {
-	
+	    if (inTrigger && !activated)
+	    {
+		    musicManager.SetSecondaryChannel(targetTrack);
+		    musicManager.CrossFadeTracks();
+		    if (disableAfterUse) Destroy(gameObject, 0.2f);
+		    activated = true;
+	    }
+
+	    if (!inTrigger) activated = false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -51,12 +61,25 @@ public class Trigger_Music : MonoBehaviour
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
 	    if (!targetEnt || !musicManager) return;
-	    if (targetEnt == entityReferencer.GetPlayerEntity())
-	    {
-		    musicManager.SetSecondaryChannel(targetTrack);
-		    musicManager.CrossFadeTracks();
-		    if (disableAfterUse) Destroy(gameObject, 0.2f);
-	    } 
+	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = true;
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+	    if (!other.CompareTag("Entity")) return;
+	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
+	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
+	    if (!targetEnt || !musicManager) return;
+	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+	    if (!other.CompareTag("Entity")) return;
+	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
+	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
+	    if (!targetEnt || !musicManager) return;
+	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = false;
     }
 
     //=-----------------=
