@@ -16,6 +16,8 @@ public class UI_Menu : MonoBehaviour
     //=-----------------=
     [Tooltip("If enabled, the menu will remain open when the 'close' menu input action is pressed")]
     [SerializeField] private bool disableCloseMenuAction;
+    [Tooltip("If enabled, the menu will trigger pause and unpause game events when opened or closed (Also, only one pausing menu can be open at a time)")]
+    [SerializeField] private bool pausingMenu;
     [Tooltip("If enabled, the menu will activate on Awake")]
     [SerializeField] private bool activateOnStart;
     //[Tooltip("The input action that opens the menu (Only works if 'targetMenuContainer' is not null and different from this GameObject)")]
@@ -36,6 +38,7 @@ public class UI_Menu : MonoBehaviour
     [SerializeField] private GameObject targetMenuContainer;
     [SerializeField] private GameObject selectedButtonWhenOpened;
     private Input_Actions.MenuActions action;
+    private System_MenuManager menuManager;
 
 
     //=-----------------=
@@ -66,6 +69,8 @@ public class UI_Menu : MonoBehaviour
     {   
 	    if (targetMenuContainer) targetMenuContainer.SetActive(true);
 	    EventSystem.current.SetSelectedGameObject(selectedButtonWhenOpened);
+	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
+	    if (pausingMenu && menuManager) menuManager.menuOpen = true;
 	    OnMenuOpen.Invoke();    
     }
     
@@ -75,6 +80,8 @@ public class UI_Menu : MonoBehaviour
 	    if (!targetMenuContainer) targetMenuContainer = gameObject;   
 	    targetMenuContainer.SetActive(false);
 	    EventSystem.current.SetSelectedGameObject(null);
+	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
+	    if (pausingMenu && menuManager) menuManager.menuOpen = false;
 	    OnMenuClose.Invoke();
     }
 }

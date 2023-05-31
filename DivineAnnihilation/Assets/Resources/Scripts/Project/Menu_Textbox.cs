@@ -124,6 +124,7 @@ public class Menu_Textbox : MonoBehaviour
 
     private void OpenTextbox()
     {
+	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
 	    menuManager.menuOpen = true;
 	    onCooldown = true;
 	    textboxOpen = true;
@@ -139,6 +140,7 @@ public class Menu_Textbox : MonoBehaviour
     
     private void CloseTextbox()
     {
+	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
 	    menuManager.menuOpen = false;
 	    StartCoroutine(Cooldown());
 	    textboxOpen = false;

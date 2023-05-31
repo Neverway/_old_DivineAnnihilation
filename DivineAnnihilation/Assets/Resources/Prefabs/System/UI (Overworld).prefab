@@ -2044,6 +2044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableCloseMenuAction: 1
+  pausingMenu: 1
   activateOnStart: 0
   OnMenuApply:
     m_PersistentCalls:
@@ -4341,6 +4342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableCloseMenuAction: 1
+  pausingMenu: 1
   activateOnStart: 0
   OnMenuApply:
     m_PersistentCalls:

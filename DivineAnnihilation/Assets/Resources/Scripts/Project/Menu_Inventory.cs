@@ -29,6 +29,7 @@ public class Menu_Inventory : MonoBehaviour
     private UI_Menu menu;
     private Input_Actions.Player2DActions action;
     private System_SceneLoader sceneLoader;
+    private System_MenuManager menuManager;
 
 
     //=-----------------=
@@ -43,10 +44,14 @@ public class Menu_Inventory : MonoBehaviour
 
     private void Update()
     {
-        if (!action.Action2.WasPressedThisFrame()) return;
-        if (menuIsOpen) menu.CloseMenu();
-        if (!menuIsOpen) menu.OpenMenu();
-        menuIsOpen = !menuIsOpen;
+        if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
+        if (!menuManager) return;
+        if (action.Action2.WasPressedThisFrame())
+        {
+            if (!menuIsOpen && !menuManager.menuOpen) menu.OpenMenu();
+            if (menuIsOpen) menu.CloseMenu();
+            menuIsOpen = !menuIsOpen;
+        }
     }
     
     //=-----------------=
