@@ -282,6 +282,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   brain: {fileID: 0}
   stats: {fileID: 0}
+  equippedUtility: {fileID: 0}
+  equippedWeapon: {fileID: 0}
+  equippedMagic: {fileID: 0}
+  equippedDefense: {fileID: 0}
+  inventory:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   currentSpeed: 0
   moveDirection: {x: 0, y: 0}
   faceDirection: {x: 0, y: 0}

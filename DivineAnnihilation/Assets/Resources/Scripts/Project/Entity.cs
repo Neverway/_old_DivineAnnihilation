@@ -6,6 +6,7 @@
 //=============================================================================
 
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -19,6 +20,12 @@ public class Entity : MonoBehaviour
     public Entity_Brain brain;
     [Tooltip("The scriptable object the defines this entity's stats")]
     public Entity_Stats stats;
+    [Header("Inventory")]
+    public Item equippedUtility;
+    public Item_Weapon equippedWeapon;
+    public Item equippedMagic;
+    public Item_Defense equippedDefense;
+    public List<Item> inventory;
 
     
     //=-----------------=
