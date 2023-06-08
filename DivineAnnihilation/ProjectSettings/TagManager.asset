@@ -9,11 +9,13 @@ TagManager:
   - Ent_Peaceful
   - Ent_Hostile
   - Ent_Hitbox
+  - Sys_LoadingBar
+  - Entity
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Post Processing
   - Water
   - UI
   - Trigger
@@ -21,7 +23,7 @@ TagManager:
   - Collider
   - Aerial Collider
   - Entity
-  - 
+  - Interaction
   - 
   - 
   - 

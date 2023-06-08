@@ -28,6 +28,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8582406928469941589}
   m_RootOrder: 0
@@ -237,52 +238,37 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 87b8a37454f5f339b9bba53fc747703a, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
-    m_Data: {fileID: -7218682707633793549, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -7218682707633793549, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -8641930154583671100, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -8641930154583671100, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 5378581414908656700, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 5378581414908656700, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 8594342786678636871, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 8594342786678636871, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 8833437524193543253, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 8833437524193543253, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -8474058596140040713, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -8474058596140040713, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -7166785483291438618, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -7166785483291438618, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 730576017203482889, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -3933735703068179298, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -3933735703068179298, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 3242678803481683851, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 3242678803481683851, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -5908892946677303790, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -5908892946677303790, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 4091047540821108052, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 4091047540821108052, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -2972982355041948721, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -2972982355041948721, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -2392596377054322795, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: -2392596377054322795, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 3746164405390705645, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 3746164405390705645, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 7797054600995916127, guid: ede83872e24deb9f8a5fdc17ccd0495c,
-      type: 3}
+    m_Data: {fileID: 7797054600995916127, guid: ede83872e24deb9f8a5fdc17ccd0495c, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 16
     m_Data:
@@ -340,6 +326,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 0
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -404,6 +391,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4546559468537487225}
   m_Father: {fileID: 0}
@@ -421,7 +409,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &9155240325774900431
+--- !u!114 &3351611627377218435
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
