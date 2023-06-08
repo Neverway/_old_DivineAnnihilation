@@ -12,7 +12,7 @@ public class Trigger_Interaction : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    //public Entity transmittingEntity;
+    public Entity targetEntity;
 
 
     //=-----------------=

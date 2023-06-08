@@ -234,8 +234,27 @@ public class Entity : MonoBehaviour
                 break;
         }
 
-        if (netEntity) netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId, directionalRotation);
-        else Instantiate(interactPrefab, transform.position, Quaternion.Euler(0, 0, directionalRotation));
+        if (netEntity)
+        {
+            netEntity.InteractServerRPC(NetworkManager.Singleton.LocalClientId, directionalRotation);
+        }
+        else
+        {
+            var interactionTrigger = Instantiate(interactPrefab, transform.position, Quaternion.Euler(0, 0, directionalRotation));
+            interactionTrigger.GetComponent<Trigger_Interaction>().targetEntity = this;
+        }
     }
+    /*
+    public bool HasInventorySpace()
+    {
+        bool hasSpace = false;
+        
+        foreach (var item in inventory)
+        {
+            if (item.identifier == "---") hasSpace = true;
+        }
+
+        return hasSpace;
+    }*/
 }
 

@@ -17,6 +17,7 @@ public class Trigger_Interactable : MonoBehaviour
     public UnityEvent OnInteract;
     public UnityEvent OnUntoggled;
     public UnityEvent OnToggled;
+    public Entity targetEntity;
 
 
     //=-----------------=
@@ -39,8 +40,9 @@ public class Trigger_Interactable : MonoBehaviour
     //=-----------------=
     private void OnTriggerEnter2D(Collider2D other)
     {
-	    if (!other.GetComponent<Trigger_Interaction>()) return;
-
+	    var interaction = other.GetComponent<Trigger_Interaction>();
+	    if (!interaction) return;
+	    targetEntity = interaction.targetEntity;
 	    Interact();
     }
     

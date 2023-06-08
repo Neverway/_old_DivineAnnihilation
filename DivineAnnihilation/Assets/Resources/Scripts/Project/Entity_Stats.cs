@@ -10,7 +10,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName="Entity_Stats", menuName="Neverway/ScriptableObjects/Entity_Stats")]
+[CreateAssetMenu(fileName="Entity_Stats", menuName="Neverway/ScriptableObjects/Entity/Stats")]
 public class Entity_Stats : ScriptableObject
 {
     //=-----------------=

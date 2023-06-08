@@ -9,7 +9,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-[CreateAssetMenu(fileName="Entity_Brain_Player", menuName="Neverway/ScriptableObjects/Entity_Brains/Entity_Brain_Player")]
+//[CreateAssetMenu(fileName="Entity_Brain_Player", menuName="Neverway/ScriptableObjects/Entity/Entity_Brain_Player")]
 public class Entity_Brain_Player : Entity_Brain
 {
     //=-----------------=

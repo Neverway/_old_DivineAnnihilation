@@ -8,6 +8,7 @@
 
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(UI_Menu))]
 public class Menu_Inventory : MonoBehaviour
