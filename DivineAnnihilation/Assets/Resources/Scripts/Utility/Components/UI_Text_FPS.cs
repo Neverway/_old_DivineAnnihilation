@@ -1,4 +1,4 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Output the frames per second to a TMP_Text component, this is used
 //	for displaying the FPS counter value when selected in the options menu
@@ -10,6 +10,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(TMP_Text))]
 public class UI_Text_FPS : MonoBehaviour
 {
     //=-----------------=

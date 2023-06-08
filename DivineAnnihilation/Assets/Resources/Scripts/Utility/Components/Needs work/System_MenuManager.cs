@@ -1,8 +1,8 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Fire events for pausing and un-pausing the game when a 'pausing menu'
 //  is open
-// Applied to: The root of a pausing menu
+// Applied to: The root of a pausing menu (This is not true, why is this here?)
 // Notes: A pausing menu is any UI menu that should halt the flow of gameplay
 //  only one pausing menu can be active at a time
 //  Unity events apparently don't display tooltip attributes, so I'm
@@ -15,6 +15,7 @@ using UnityEngine.Events;
 
 public class System_MenuManager : MonoBehaviour
 {
+	/*
 	//=-----------------=
 	// Public Variables
 	//=-----------------=
@@ -62,10 +63,6 @@ public class System_MenuManager : MonoBehaviour
 	//=-----------------=
 	// External Functions
 	//=-----------------=
-	/*
-	public void SetFocusedMenu(GameObject _menuObject)
-	{
-		focusedMenu = _menuObject;
-	}*/
+	*/
 }
 

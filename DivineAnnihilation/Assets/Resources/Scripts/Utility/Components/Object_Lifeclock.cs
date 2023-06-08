@@ -1,18 +1,19 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Keep this object when changing scenes. Destroy the new instance
-//  if the object exists in the next scene.
-// Applied to: The persistent system manager
+// Purpose: Destroy a GameObject after a duration has passed
+// Applied to: Any GameObject that you want to have a limited life span
 //
 //=============================================================================
 
 using UnityEngine;
 
-public class System_PersistentSingleton : MonoBehaviour
+public class Object_Lifeclock : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
+    [SerializeField] private float lifetime = 1f;
+    [SerializeField] private bool startClockOnAwake;
 
 
     //=-----------------=
@@ -23,7 +24,6 @@ public class System_PersistentSingleton : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private static GameObject instance;
 
 
     //=-----------------=
@@ -31,19 +31,17 @@ public class System_PersistentSingleton : MonoBehaviour
     //=-----------------=
     private void Awake()
     {
-        if (instance != null)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        instance = gameObject;
-        DontDestroyOnLoad(instance);
+	    if (startClockOnAwake) StartClock();
     }
+    
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private void StartClock()
+    {
+        Destroy(gameObject, lifetime);
+    }
     
     
     //=-----------------=

@@ -1,21 +1,21 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//========== Neverway 2023 Project Script | Written by Unknown Dev ============
 // 
-// Purpose: The brain is how an entity is controlled, this script acts as the
-//  base class that all other brain types inherit/override from
-// Applied to: This is inherited from, so it's not applied to anything, only
-//  referenced
+// Purpose: 
+// Applied to: 
 //
 //=============================================================================
 
 using UnityEngine;
 
-public abstract class Entity_Brain : ScriptableObject
+public class Item : ScriptableObject
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public abstract void EntityAwake(Entity entity);
-    public abstract void Think(Entity entity);
+    public string identifier = "???";
+    public string description = "???";
+    public bool keyItem;
+    public Sprite icon;
 
 
     //=-----------------=

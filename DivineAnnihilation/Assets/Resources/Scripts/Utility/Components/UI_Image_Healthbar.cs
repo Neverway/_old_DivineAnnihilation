@@ -1,19 +1,19 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Output the value of a slider to a TMP_Text component
+// Purpose: Show the health of a specified entity
+// Applied to: A UI image element that you want an entity's health to appear on
 //
 //=============================================================================
 
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_Text_SliderValue : MonoBehaviour
+[RequireComponent(typeof(Image))]
+public class UI_Image_Healthbar : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private float offset;
 
 
     //=-----------------=
@@ -24,8 +24,8 @@ public class UI_Text_SliderValue : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private TMP_Text tmpText;
-    [SerializeField] private Slider slider;
+    private Image imageTarget;
+    [SerializeField] private Entity targetEntity;
 
 
     //=-----------------=
@@ -33,15 +33,15 @@ public class UI_Text_SliderValue : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	    tmpText = GetComponent<TMP_Text>();
+        imageTarget = GetComponent<Image>();
     }
 
     private void Update()
     {
-	    if (!tmpText || !slider) return;
-	    tmpText.text = (slider.value + offset).ToString();
+        // Update Health Bar
+        if (targetEntity) imageTarget.fillAmount = targetEntity.currentHealth / targetEntity.stats.maxHealth;
+        else imageTarget.fillAmount = 0;
     }
-    
     
     //=-----------------=
     // Internal Functions
