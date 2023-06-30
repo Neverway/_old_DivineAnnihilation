@@ -15,7 +15,6 @@ using UnityEngine.Events;
 
 public class System_MenuManager : MonoBehaviour
 {
-	/*
 	//=-----------------=
 	// Public Variables
 	//=-----------------=
@@ -63,6 +62,5 @@ public class System_MenuManager : MonoBehaviour
 	//=-----------------=
 	// External Functions
 	//=-----------------=
-	*/
 }
 

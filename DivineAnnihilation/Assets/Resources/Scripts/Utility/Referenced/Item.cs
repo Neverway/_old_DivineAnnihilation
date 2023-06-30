@@ -1,4 +1,4 @@
-//========== Neverway 2023 Project Script | Written by Unknown Dev ============
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: 
 // Applied to: 
