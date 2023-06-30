@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 8b43d108f561ee4ee93ca31779b521e8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - SystemButtonHintManager: {fileID: 9197481963319205126, guid: 9252d143224a2b05bac0f5cf98b967f6, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

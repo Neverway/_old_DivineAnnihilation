@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 068274cc01c56032e9c1439a6dc131e9
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - UXML: {fileID: 9197481963319205126, guid: bffc7ccffe07a975680227d905f1088b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
