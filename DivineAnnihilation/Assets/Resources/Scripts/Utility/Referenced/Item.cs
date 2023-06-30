@@ -1,4 +1,4 @@
-//========== Neverway 2022 Project Script | Written by Unknown Dev ============
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: 
 // Applied to: 
@@ -12,8 +12,8 @@ public class Item : ScriptableObject
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public string identifier="???";
-    public string description="???";
+    public string identifier = "???";
+    public string description = "???";
     public bool keyItem;
     public Sprite icon;
 

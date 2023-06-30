@@ -1,4 +1,4 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: The brain is how an entity is controlled, this script acts as the
 //  base class that all other brain types inherit/override from

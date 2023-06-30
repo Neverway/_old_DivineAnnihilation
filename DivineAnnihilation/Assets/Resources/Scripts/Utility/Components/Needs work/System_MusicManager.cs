@@ -1,4 +1,4 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Smoothly transition from one song to another, or fade a song out
 // Applied to: The persistent system manager
@@ -6,7 +6,6 @@
 //=============================================================================
 
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class System_MusicManager : MonoBehaviour

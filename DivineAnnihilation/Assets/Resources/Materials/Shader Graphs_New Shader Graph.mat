@@ -40,9 +40,9 @@ Material:
     m_Floats:
     - _BUILTIN_QueueControl: 0
     - _BUILTIN_QueueOffset: 0
-    - _Power: 1.54
+    - _Power: 1
     - _Scale: 105
-    - _Speed: 0.0025
+    - _Speed: 0.01
     m_Colors:
-    - _Color: {r: 0.5648821, g: 0.5648821, b: 0.5648821, a: 0.99607843}
+    - _Color: {r: 0.61, g: 0.61, b: 0.61, a: 1}
   m_BuildTextureStacks: []

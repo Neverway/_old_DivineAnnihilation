@@ -1,6 +1,7 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Handle functions for changing application settings
+// Purpose: Handle the functions for changing application settings that are
+//    called by Menu_Options
 // Applied to: The persistent system manager
 //
 //=============================================================================

@@ -1,19 +1,19 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Destroy a GameObject after a duration has passed
-// Applied to: Any GameObject that you want to have a limited life span
+// Purpose: Set the UI element to focus the view on when using UI_Menu_Focus_ScrollView
+// Applied to: A focusable UI option
 //
 //=============================================================================
 
 using UnityEngine;
 
-public class Object_Lifeclock : MonoBehaviour
+public class UI_Menu_SelectableFocusElement : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
     //=-----------------=
-    public float lifetime = 1f;
-    [SerializeField] private bool startClockOnAwake;
+    [Header("0 = Self, 1 = Parent")]
+    [Range(0,1)] public int focusTarget;
 
 
     //=-----------------=
@@ -29,23 +29,23 @@ public class Object_Lifeclock : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Awake()
-    {
-	    if (startClockOnAwake) StartClock();
-    }
     
     
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    private void StartClock()
-    {
-        Destroy(gameObject, lifetime);
-    }
-    
-    
+
+
     //=-----------------=
     // External Functions
     //=-----------------=
+    public RectTransform GetFocusTarget()
+    {
+        return focusTarget switch
+        {
+            0 => GetComponent<RectTransform>(),
+            1 => transform.parent.GetComponent<RectTransform>(),
+            _ => null
+        };
+    }
 }
-

@@ -1,4 +1,4 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
 // Purpose: Keep this object when changing scenes. Destroy the new instance
 //  if the object exists in the next scene.

@@ -1,13 +1,15 @@
-//======== Neverway 2022 Project Script | Written by Arthur Aka Liz ===========
+//======== Neverway 2023 Project Script | Written by Arthur Aka Liz ===========
 // 
-// Purpose: Output the value of the project version to a TMP_Text component
+// Purpose: Show the character name of a specified entity
+// Applied to: A UI text element that you want an entity's name to appear on
 //
 //=============================================================================
 
 using TMPro;
 using UnityEngine;
 
-public class UI_Text_ProjectVersion : MonoBehaviour
+[RequireComponent(typeof(TMP_Text))]
+public class UI_Text_EntityName : MonoBehaviour
 {
     //=-----------------=
     // Public Variables
@@ -22,7 +24,8 @@ public class UI_Text_ProjectVersion : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private TMP_Text tmpText;
+    private TMP_Text textTarget;
+    [SerializeField] private Entity targetEntity;
 
 
     //=-----------------=
@@ -30,15 +33,14 @@ public class UI_Text_ProjectVersion : MonoBehaviour
     //=-----------------=
     private void Start()
     {
-	    tmpText = GetComponent<TMP_Text>();
-    }
-
-    private void Update()
-    {
-	    if (!tmpText) return;
-	    tmpText.text = Application.version;
+        textTarget = GetComponent<TMP_Text>();
     }
     
+    private void Update()
+    {
+        // Update Character Name
+        textTarget.text = targetEntity ? targetEntity.stats.characterName : "---";
+    }
     
     //=-----------------=
     // Internal Functions

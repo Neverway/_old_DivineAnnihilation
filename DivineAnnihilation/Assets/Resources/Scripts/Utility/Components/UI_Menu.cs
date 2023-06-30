@@ -70,7 +70,7 @@ public class UI_Menu : MonoBehaviour
 	    if (targetMenuContainer) targetMenuContainer.SetActive(true);
 	    EventSystem.current.SetSelectedGameObject(selectedButtonWhenOpened);
 	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
-	    if (pausingMenu && menuManager) menuManager.menuOpen = true;
+	    //if (pausingMenu && menuManager) menuManager.menuOpen = true;
 	    OnMenuOpen.Invoke();    
     }
     
@@ -81,7 +81,7 @@ public class UI_Menu : MonoBehaviour
 	    targetMenuContainer.SetActive(false);
 	    EventSystem.current.SetSelectedGameObject(null);
 	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
-	    if (pausingMenu && menuManager) menuManager.menuOpen = false;
+	    //if (pausingMenu && menuManager) menuManager.menuOpen = false;
 	    OnMenuClose.Invoke();
     }
 }
