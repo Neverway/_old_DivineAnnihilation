@@ -71,7 +71,7 @@ public class Menu_Pause : MonoBehaviour
     public void QuitToTitle(string _targetScene)
     {
 	    if (!sceneLoader) sceneLoader = FindObjectOfType<System_SceneLoader>();
-	    NetworkManager.Singleton.Shutdown();
+	    if (NetworkManager.Singleton) NetworkManager.Singleton.Shutdown();
 		if (sceneLoader) sceneLoader.LoadScene(_targetScene);
     }
 }
