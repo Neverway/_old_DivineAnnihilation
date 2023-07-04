@@ -176,11 +176,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -219,6 +220,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -259,6 +261,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -913,39 +927,38 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      tile_autumnForest_indoors_20: -2248544064902864996
-      AutumnForest Castle_5: -2348560546585540080
-      tile_autumnForest_indoors_21: -6596451725121072782
-      tile_autumnForest_indoors_23: -6788780028693978333
-      tile_autumnForest_indoors_4: -4951277298311210752
-      tile_autumnForest_indoors_12: 6435993514357425859
-      tile_autumnForest_indoors_22: -4264406886767991482
-      AutumnForest Castle_4: 706907990585536503
-      tile_autumnForest_indoors_6: -4170598441403224998
       AutumnForest Castle_0: 7234514364496987448
-      AutumnForest Castle_2: -4705669674015419489
       AutumnForest Castle_1: -638987837239531605
-      tile_autumnForest_indoors_1: -3371156776852833146
-      tile_autumnForest_indoors_2: -7291412171309070310
-      tile_autumnForest_indoors_9: 7440703467489125971
-      tile_autumnForest_indoors_15: -1150656022047351719
-      tile_autumnForest_indoors_13: -5034872682610245757
-      tile_autumnForest_indoors_10: -7272120870984435684
-      tile_autumnForest_indoors_19: -7937647856854170438
-      tile_autumnForest_indoors_17: 4632533743540268451
-      tile_autumnForest_indoors_5: 64206410429945140
-      tile_autumnForest_indoors_0: 7614737756121160480
-      tile_autumnForest_indoors_18: -1631289998646953784
-      tile_autumnForest_indoors_8: -197707352717639
-      tile_autumnForest_indoors_3: -488626139353028539
+      AutumnForest Castle_2: -4705669674015419489
       AutumnForest Castle_3: 701967277241205809
+      AutumnForest Castle_4: 706907990585536503
+      AutumnForest Castle_5: -2348560546585540080
+      tile_autumnForest_indoors_0: 7614737756121160480
+      tile_autumnForest_indoors_1: -3371156776852833146
+      tile_autumnForest_indoors_10: -7272120870984435684
       tile_autumnForest_indoors_11: 7252793628273820091
-      tile_autumnForest_indoors_7: 3234053609217689208
+      tile_autumnForest_indoors_12: 6435993514357425859
+      tile_autumnForest_indoors_13: -5034872682610245757
       tile_autumnForest_indoors_14: 78560850135018032
+      tile_autumnForest_indoors_15: -1150656022047351719
       tile_autumnForest_indoors_16: -2203530340729417975
-  spritePackingTag: 
+      tile_autumnForest_indoors_17: 4632533743540268451
+      tile_autumnForest_indoors_18: -1631289998646953784
+      tile_autumnForest_indoors_19: -7937647856854170438
+      tile_autumnForest_indoors_2: -7291412171309070310
+      tile_autumnForest_indoors_20: -2248544064902864996
+      tile_autumnForest_indoors_21: -6596451725121072782
+      tile_autumnForest_indoors_22: -4264406886767991482
+      tile_autumnForest_indoors_23: -6788780028693978333
+      tile_autumnForest_indoors_3: -488626139353028539
+      tile_autumnForest_indoors_4: -4951277298311210752
+      tile_autumnForest_indoors_5: 64206410429945140
+      tile_autumnForest_indoors_6: -4170598441403224998
+      tile_autumnForest_indoors_7: 3234053609217689208
+      tile_autumnForest_indoors_8: -197707352717639
+      tile_autumnForest_indoors_9: 7440703467489125971
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

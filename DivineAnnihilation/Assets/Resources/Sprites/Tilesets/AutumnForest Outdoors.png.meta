@@ -422,11 +422,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -465,6 +466,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -505,6 +507,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -1684,64 +1698,63 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      til_autumnForest_36: -291631968451558456
-      til_autumnForest_13: 3921395665244142025
-      til_autumnForest_45: 7615603567720186551
-      til_autumnForest_50: -5869736172440320455
-      til_autumnForest_46: -989935463739174990
-      til_autumnForest_10: -1661153896920802072
-      til_autumnForest_12: 3713575141949268850
-      til_autumnForest_49: 380514401869432930
-      til_autumnForest_33: 2107601296002381207
-      til_autumnForest_16: -4568390750981308909
-      til_autumnForest_34: 1020596232451308016
-      til_autumnForest_39: 2478372468776955089
-      til_autumnForest_17: -8729860097317387623
-      til_autumnForest_22: 4598265900384736952
-      til_autumnForest_32: 5018492943976157586
-      til_autumnForest_42: 109141286811068385
-      til_autumnForest_27: 6308952764320241604
-      til_autumnForest_40: -3340257748928632962
-      til_autumnForest_43: -7700955580361621670
-      til_autumnForest_26: 6446389431322378734
-      til_autumnForest_4: 4174943698602739310
-      til_autumnForest_5: 3952520149966664171
-      til_autumnForest_53: -4885016663247189559
-      til_autumnForest_30: -8873590285315621384
-      til_autumnForest_48: -2269145940089907402
-      til_autumnForest_51: 1985383154321004327
-      til_autumnForest_1: 4797089763989987089
-      til_autumnForest_47: -1044709228202064701
-      til_autumnForest_44: -2522766519454040466
-      til_autumnForest_54: -4319460474483934118
-      til_autumnForest_19: 2480657841201903636
-      til_autumnForest_20: -4932174263580280395
-      til_autumnForest_14: -4183181888536852080
-      til_autumnForest_31: -5890482815509251083
-      til_autumnForest_38: 9174560902245994756
-      til_autumnForest_23: -8364324825501840797
-      til_autumnForest_7: 501386310050549376
-      til_autumnForest_52: 8456950375371519720
-      til_autumnForest_11: 3342542462377783461
-      til_autumnForest_29: -1622747950957308936
-      til_autumnForest_6: 7922401289738959510
       til_autumnForest_0: -6561795464922836228
-      til_autumnForest_9: 4020603618981003415
-      til_autumnForest_2: -1359940595916453594
-      til_autumnForest_18: -2165969317257292740
-      til_autumnForest_24: -6992754615635672651
-      til_autumnForest_37: 8229968926086583965
-      til_autumnForest_8: -4143912907358358707
-      til_autumnForest_3: -3839710592295814950
-      til_autumnForest_28: 3803768165882138816
-      til_autumnForest_35: 8908816166135164556
-      til_autumnForest_41: -115747864063804545
-      til_autumnForest_25: -7254387401460025003
+      til_autumnForest_1: 4797089763989987089
+      til_autumnForest_10: -1661153896920802072
+      til_autumnForest_11: 3342542462377783461
+      til_autumnForest_12: 3713575141949268850
+      til_autumnForest_13: 3921395665244142025
+      til_autumnForest_14: -4183181888536852080
       til_autumnForest_15: -4888996650327623412
+      til_autumnForest_16: -4568390750981308909
+      til_autumnForest_17: -8729860097317387623
+      til_autumnForest_18: -2165969317257292740
+      til_autumnForest_19: 2480657841201903636
+      til_autumnForest_2: -1359940595916453594
+      til_autumnForest_20: -4932174263580280395
       til_autumnForest_21: -5855467582240686505
-  spritePackingTag: 
+      til_autumnForest_22: 4598265900384736952
+      til_autumnForest_23: -8364324825501840797
+      til_autumnForest_24: -6992754615635672651
+      til_autumnForest_25: -7254387401460025003
+      til_autumnForest_26: 6446389431322378734
+      til_autumnForest_27: 6308952764320241604
+      til_autumnForest_28: 3803768165882138816
+      til_autumnForest_29: -1622747950957308936
+      til_autumnForest_3: -3839710592295814950
+      til_autumnForest_30: -8873590285315621384
+      til_autumnForest_31: -5890482815509251083
+      til_autumnForest_32: 5018492943976157586
+      til_autumnForest_33: 2107601296002381207
+      til_autumnForest_34: 1020596232451308016
+      til_autumnForest_35: 8908816166135164556
+      til_autumnForest_36: -291631968451558456
+      til_autumnForest_37: 8229968926086583965
+      til_autumnForest_38: 9174560902245994756
+      til_autumnForest_39: 2478372468776955089
+      til_autumnForest_4: 4174943698602739310
+      til_autumnForest_40: -3340257748928632962
+      til_autumnForest_41: -115747864063804545
+      til_autumnForest_42: 109141286811068385
+      til_autumnForest_43: -7700955580361621670
+      til_autumnForest_44: -2522766519454040466
+      til_autumnForest_45: 7615603567720186551
+      til_autumnForest_46: -989935463739174990
+      til_autumnForest_47: -1044709228202064701
+      til_autumnForest_48: -2269145940089907402
+      til_autumnForest_49: 380514401869432930
+      til_autumnForest_5: 3952520149966664171
+      til_autumnForest_50: -5869736172440320455
+      til_autumnForest_51: 1985383154321004327
+      til_autumnForest_52: 8456950375371519720
+      til_autumnForest_53: -4885016663247189559
+      til_autumnForest_54: -4319460474483934118
+      til_autumnForest_6: 7922401289738959510
+      til_autumnForest_7: 501386310050549376
+      til_autumnForest_8: -4143912907358358707
+      til_autumnForest_9: 4020603618981003415
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

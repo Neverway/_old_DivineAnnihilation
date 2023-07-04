@@ -83,11 +83,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -126,6 +127,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -166,6 +168,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -631,30 +645,29 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      OtherTrain_12: -1141841627440973897
-      OtherTrain_3: 2879348815451014981
-      OtherTrain_18: 5082316264324809767
-      OtherTrain_2: -8645609105937216948
+      OtherTrain_0: -8085314352553879497
       OtherTrain_1: 6738065435033436360
+      OtherTrain_10: 8003249243833379598
+      OtherTrain_11: -5747086064505042608
+      OtherTrain_12: -1141841627440973897
+      OtherTrain_13: -4111334431860108142
       OtherTrain_14: 2792354823976931417
-      OtherTrain_8: -5436127914676881523
+      OtherTrain_15: 4475323498994415271
+      OtherTrain_16: -6886348465015885340
+      OtherTrain_17: -7418708163640642580
+      OtherTrain_18: 5082316264324809767
+      OtherTrain_19: 190011769090269041
+      OtherTrain_2: -8645609105937216948
+      OtherTrain_20: -1967978366833897578
+      OtherTrain_3: 2879348815451014981
+      OtherTrain_4: 9174514653524493792
+      OtherTrain_5: -8862228378408978547
       OtherTrain_6: 1976680250033998446
       OtherTrain_7: 210037753275309123
-      OtherTrain_17: -7418708163640642580
-      OtherTrain_11: -5747086064505042608
-      OtherTrain_16: -6886348465015885340
-      OtherTrain_10: 8003249243833379598
-      OtherTrain_19: 190011769090269041
+      OtherTrain_8: -5436127914676881523
       OtherTrain_9: 1373965987174992215
-      OtherTrain_0: -8085314352553879497
-      OtherTrain_20: -1967978366833897578
-      OtherTrain_5: -8862228378408978547
-      OtherTrain_4: 9174514653524493792
-      OtherTrain_15: 4475323498994415271
-      OtherTrain_13: -4111334431860108142
-  spritePackingTag: 
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

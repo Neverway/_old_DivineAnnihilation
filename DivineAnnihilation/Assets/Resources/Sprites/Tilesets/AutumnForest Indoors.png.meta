@@ -269,11 +269,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -312,6 +313,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -352,6 +354,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -964,37 +978,36 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      AutumnForest Indoors_20: -4619965577327460511
-      AutumnForest Indoors_7: 4581029257705925802
-      AutumnForest Indoors_23: -6699216049633932746
-      AutumnForest Indoors_8: -2087182515700867197
-      AutumnForest Indoors_5: -3739818560061753957
-      AutumnForest Indoors_19: -8709146422020477328
-      AutumnForest Indoors_27: 524658481876928614
-      AutumnForest Indoors_15: -7895144974145321153
-      AutumnForest Indoors_21: -8305258124039745177
       AutumnForest Indoors_0: 196725310284901874
-      AutumnForest Indoors_3: -2015070571668449195
-      AutumnForest Indoors_2: -3545530211571537194
-      AutumnForest Indoors_14: -2385967023487479727
-      AutumnForest Indoors_26: 7980368709175241461
-      AutumnForest Indoors_9: 30918943855147692
-      AutumnForest Indoors_22: -7112003509777791486
-      AutumnForest Indoors_11: -7355104496499444600
-      AutumnForest Indoors_24: 6331549984909009205
-      AutumnForest Indoors_13: -5051913231310579454
-      AutumnForest Indoors_16: 8156819600685633128
-      AutumnForest Indoors_4: -890801055262649179
-      AutumnForest Indoors_10: 8911870841348152024
-      AutumnForest Indoors_12: 2914168096365759312
-      AutumnForest Indoors_6: 767901005580789563
-      AutumnForest Indoors_18: -4377692277321033662
       AutumnForest Indoors_1: 8047737149662979800
+      AutumnForest Indoors_10: 8911870841348152024
+      AutumnForest Indoors_11: -7355104496499444600
+      AutumnForest Indoors_12: 2914168096365759312
+      AutumnForest Indoors_13: -5051913231310579454
+      AutumnForest Indoors_14: -2385967023487479727
+      AutumnForest Indoors_15: -7895144974145321153
+      AutumnForest Indoors_16: 8156819600685633128
       AutumnForest Indoors_17: 2151886097726051132
+      AutumnForest Indoors_18: -4377692277321033662
+      AutumnForest Indoors_19: -8709146422020477328
+      AutumnForest Indoors_2: -3545530211571537194
+      AutumnForest Indoors_20: -4619965577327460511
+      AutumnForest Indoors_21: -8305258124039745177
+      AutumnForest Indoors_22: -7112003509777791486
+      AutumnForest Indoors_23: -6699216049633932746
+      AutumnForest Indoors_24: 6331549984909009205
       AutumnForest Indoors_25: -5980096120256688848
-  spritePackingTag: 
+      AutumnForest Indoors_26: 7980368709175241461
+      AutumnForest Indoors_27: 524658481876928614
+      AutumnForest Indoors_3: -2015070571668449195
+      AutumnForest Indoors_4: -890801055262649179
+      AutumnForest Indoors_5: -3739818560061753957
+      AutumnForest Indoors_6: 767901005580789563
+      AutumnForest Indoors_7: 4581029257705925802
+      AutumnForest Indoors_8: -2087182515700867197
+      AutumnForest Indoors_9: 30918943855147692
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

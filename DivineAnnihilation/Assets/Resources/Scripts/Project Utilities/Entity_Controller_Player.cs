@@ -15,7 +15,6 @@ public class Entity_Controller_Player : Entity_Controller
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private float playerHeight3D = 2f;
 
 
     //=-----------------=
