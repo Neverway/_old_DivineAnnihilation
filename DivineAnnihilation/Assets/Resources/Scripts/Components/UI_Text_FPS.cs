@@ -70,6 +70,7 @@ public class UI_Text_FPS : MonoBehaviour
 	    {
 		    if (backgroundImage) backgroundImage.enabled = false;
 		    active = false;
+		    if (!fpsCounterText) fpsCounterText = GetComponent<TMP_Text>();
 		    fpsCounterText.text = "";
 	    }
 	    else
