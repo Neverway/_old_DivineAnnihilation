@@ -27906,7 +27906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableCloseMenuAction: 0
-  pausingMenu: 0
+  pausingMenu: 1
   activateOnStart: 0
   OnMenuApply:
     m_PersistentCalls:
