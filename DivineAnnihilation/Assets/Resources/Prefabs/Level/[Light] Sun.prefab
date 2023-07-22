@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8472163225097272000}
   - component: {fileID: 4739293168289647108}
   m_Layer: 6
-  m_Name: Light Sun
+  m_Name: '[Light] Sun'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

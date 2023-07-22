@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1287837657959666764}
   - component: {fileID: 6454550789124891721}
   m_Layer: 10
-  m_Name: Entity2D
+  m_Name: .[Entity]
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

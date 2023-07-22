@@ -31,8 +31,8 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 10.166667
-        value: 0
+        time: 10.833333
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103
@@ -66,8 +66,10 @@ AnimationClip:
       value: {fileID: 21300000, guid: 91fd6014fc9500048a2fc2579642b69b, type: 3}
     - time: 9.166667
       value: {fileID: 21300000, guid: a4ad2eec87c2e6c8fa231ce92b5096e7, type: 3}
-    - time: 10.166667
-      value: {fileID: 21300000, guid: a4ad2eec87c2e6c8fa231ce92b5096e7, type: 3}
+    - time: 10.833333
+      value: {fileID: 21300000, guid: 70b05821327450ed9b390a065166b4ec, type: 3}
+    - time: 14.983334
+      value: {fileID: 1364172977507820824, guid: 9eb9f4b6163a5bfa3a53cacb4134d4d5, type: 3}
     attribute: m_Sprite
     path: Image
     classID: 114
@@ -107,13 +109,14 @@ AnimationClip:
     - {fileID: 21300000, guid: 509f22d2f717c826d925b8f67bbe6db7, type: 3}
     - {fileID: 21300000, guid: 91fd6014fc9500048a2fc2579642b69b, type: 3}
     - {fileID: 21300000, guid: a4ad2eec87c2e6c8fa231ce92b5096e7, type: 3}
-    - {fileID: 21300000, guid: a4ad2eec87c2e6c8fa231ce92b5096e7, type: 3}
+    - {fileID: 21300000, guid: 70b05821327450ed9b390a065166b4ec, type: 3}
+    - {fileID: 1364172977507820824, guid: 9eb9f4b6163a5bfa3a53cacb4134d4d5, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 10.183333
+    m_StopTime: 15
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -143,8 +146,8 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 10.166667
-        value: 0
+        time: 10.833333
+        value: 1
         inSlope: Infinity
         outSlope: Infinity
         tangentMode: 103

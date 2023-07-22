@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 3868990419151571133}
   - component: {fileID: 8992608783075186251}
   - component: {fileID: 886603968182363830}
-  - component: {fileID: -8100301437450185324}
+  - component: {fileID: 5766893969987740390}
   m_Layer: 6
-  m_Name: Trigger Music2D
+  m_Name: '[Trigger] Damage2D'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 1566509075
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 9a557327048c2e4b7b9dd39b0860cdb0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e2ec29f32f051814f94be4a4cbea5ea2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -122,16 +122,16 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 2}
   m_EdgeRadius: 0
---- !u!114 &-8100301437450185324
+--- !u!114 &5766893969987740390
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,8 +140,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7987794875285296272}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73fa6fdc827bbf4d3af116464ad5894a, type: 3}
+  m_Script: {fileID: 11500000, guid: fec196b85a86827029ab4ba9d2b667a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  disableAfterUse: 0
-  targetTrack: {fileID: 0}
+  damageAmount: 5

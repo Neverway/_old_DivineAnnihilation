@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 7524560506307319339}
   - component: {fileID: 5542948223951287016}
   m_Layer: 0
-  m_Name: Text (FPS)
+  m_Name: FPS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
