@@ -10,6 +10,6 @@
     <uie:PropertyField binding-path="OnMenuClose" label="On Menu Close" name="PropertyField" />
     <ui:VisualElement style="height: 5px; border-top-width: 2px; border-top-color: rgba(0, 0, 0, 0.3); margin-top: 5px;" />
     <ui:Label tabindex="-1" text="References" display-tooltip-when-elided="true" name="Label" style="-unity-font-style: bold; font-size: 20px;" />
-    <uie:ObjectField label="Menu Container" name="ObjectField" focusable="true" binding-path="targetMenuContainer" />
-    <uie:ObjectField label="Selected Button When Opened" binding-path="selectedButtonWhenOpen" />
+    <uie:ObjectField label="Menu Container" name="ObjectField" focusable="true" binding-path="targetMenuContainer" style="height: 17px;" />
+    <uie:ObjectField label="Object Field" binding-path="selectedButtonWhenOpened" style="height: 17px;" />
 </ui:UXML>
