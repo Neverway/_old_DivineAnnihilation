@@ -21,7 +21,6 @@ public class Menu_Textbox : MonoBehaviour
     public bool textboxOpen;
     public float textPrintSpeed;
     public bool autoProgress;
-    public bool autoProgressDelay;
 
 
     //=-----------------=

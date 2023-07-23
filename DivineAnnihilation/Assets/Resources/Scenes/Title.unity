@@ -504,7 +504,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 732.00006, y: -0}
+  m_AnchoredPosition: {x: 732.00006, y: 0}
   m_SizeDelta: {x: 1464, y: 120}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &92183906
@@ -7401,7 +7401,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 732.00006, y: 63.999996}
+  m_AnchoredPosition: {x: 732.00006, y: 64}
   m_SizeDelta: {x: 1464, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &509919182
@@ -7554,7 +7554,6 @@ MonoBehaviour:
   textboxOpen: 0
   textPrintSpeed: 0.025
   autoProgress: 1
-  autoProgressDelay: 0
   portraitImage: {fileID: 1092650934}
   nameText: {fileID: 2135714572}
   dialogueText: {fileID: 2117586136}
@@ -8750,7 +8749,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 727.00006, y: 32.000027}
+  m_AnchoredPosition: {x: 727.00006, y: 32}
   m_SizeDelta: {x: 1390, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &634417586
@@ -14925,7 +14924,7 @@ GameObject:
   - component: {fileID: 1671512905}
   - component: {fileID: 1671512904}
   m_Layer: 5
-  m_Name: UI
+  m_Name: '[UI]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
