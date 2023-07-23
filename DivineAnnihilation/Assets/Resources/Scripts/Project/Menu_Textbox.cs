@@ -20,6 +20,7 @@ public class Menu_Textbox : MonoBehaviour
     //=-----------------=
     public bool textboxOpen;
     public float textPrintSpeed;
+    public bool autoProgress;
 
 
     //=-----------------=
@@ -80,6 +81,7 @@ public class Menu_Textbox : MonoBehaviour
 	    }
 
 	    printing = false;
+	    if (autoProgress) NextLine();
     }
 
     //=-----------------=
@@ -125,7 +127,7 @@ public class Menu_Textbox : MonoBehaviour
     private void OpenTextbox()
     {
 	    if (!menuManager) menuManager = FindObjectOfType<System_MenuManager>();
-	    menuManager.menuOpen = true;
+	    if (menuManager) menuManager.menuOpen = true;
 	    onCooldown = true;
 	    textboxOpen = true;
 	    // Enable the textbox container
@@ -179,5 +181,10 @@ public class Menu_Textbox : MonoBehaviour
 	    SetDisplayMode();
 	    // Assign mono/dia data for current line
 	    AssignCurrentLineData();
+    }
+
+    public void ForceClose()
+    {
+	    CloseTextbox();
     }
 }

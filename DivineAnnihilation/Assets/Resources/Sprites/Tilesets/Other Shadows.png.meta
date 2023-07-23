@@ -101,11 +101,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -144,6 +145,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -184,6 +186,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -547,22 +561,21 @@ TextureImporter:
       Other Shadows_0: -7218682707633793549
       Other Shadows_1: -8641930154583671100
       Other Shadows_10: -5908892946677303790
-      Other Shadows_6: -7166785483291438618
       Other Shadows_11: 4091047540821108052
-      Other Shadows_7: 730576017203482889
-      Other Shadows_4: 8833437524193543253
-      Other Shadows_2: 5378581414908656700
-      Other Shadows_3: 8594342786678636871
-      Other Shadows_5: -8474058596140040713
-      Other Shadows_14: 3746164405390705645
       Other Shadows_12: -2972982355041948721
       Other Shadows_13: -2392596377054322795
+      Other Shadows_14: 3746164405390705645
       Other Shadows_15: 7797054600995916127
-      Other Shadows_9: 3242678803481683851
+      Other Shadows_2: 5378581414908656700
+      Other Shadows_3: 8594342786678636871
+      Other Shadows_4: 8833437524193543253
+      Other Shadows_5: -8474058596140040713
+      Other Shadows_6: -7166785483291438618
+      Other Shadows_7: 730576017203482889
       Other Shadows_8: -3933735703068179298
-  spritePackingTag: 
+      Other Shadows_9: 3242678803481683851
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

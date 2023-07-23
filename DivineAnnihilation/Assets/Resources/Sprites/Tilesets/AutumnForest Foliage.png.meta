@@ -530,11 +530,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -573,6 +574,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -613,6 +615,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -1393,45 +1407,44 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      AutumnForest Foliage_2: 6802640947922868115
-      AutumnForest Foliage_18: 7960174459886749271
-      AutumnForest Foliage_22: 7597675939762470489
+      AutumnForest Foliage_0: 3822530322721808469
+      AutumnForest Foliage_1: 1266535330685579233
+      AutumnForest Foliage_10: -4736699526030531242
+      AutumnForest Foliage_11: -7097604501601150886
       AutumnForest Foliage_12: -1719454539110962662
-      AutumnForest Foliage_25: 6828736945062445996
       AutumnForest Foliage_13: 1159412046283240647
-      AutumnForest Foliage_5: 4988770409640325383
       AutumnForest Foliage_14: 8358847267729798896
-      AutumnForest Foliage_19: -6943117843544128368
-      AutumnForest Foliage_20: 3232463557811310023
-      AutumnForest Foliage_17: 2181409290349432833
+      AutumnForest Foliage_15: -8752513650049661504
       AutumnForest Foliage_16: -3673258438316129879
-      AutumnForest Foliage_34: -8309997974195060405
+      AutumnForest Foliage_17: 2181409290349432833
+      AutumnForest Foliage_18: 7960174459886749271
+      AutumnForest Foliage_19: -6943117843544128368
+      AutumnForest Foliage_2: 6802640947922868115
+      AutumnForest Foliage_20: 3232463557811310023
+      AutumnForest Foliage_21: 7841833703445379161
+      AutumnForest Foliage_22: 7597675939762470489
+      AutumnForest Foliage_23: 4790571300041282493
+      AutumnForest Foliage_24: 8595245449356220876
+      AutumnForest Foliage_25: 6828736945062445996
+      AutumnForest Foliage_26: -6535191292858184202
+      AutumnForest Foliage_27: -3750126096803341429
+      AutumnForest Foliage_28: 7608872363569810735
+      AutumnForest Foliage_29: 7415934210313720836
+      AutumnForest Foliage_3: -8931469494366049406
       AutumnForest Foliage_30: -4225442052073537385
       AutumnForest Foliage_31: -7016289668304122870
-      AutumnForest Foliage_35: 7172269872200749028
-      AutumnForest Foliage_6: 6751663424368166897
-      AutumnForest Foliage_27: -3750126096803341429
-      AutumnForest Foliage_24: 8595245449356220876
-      AutumnForest Foliage_26: -6535191292858184202
       AutumnForest Foliage_32: 7515253636444006552
+      AutumnForest Foliage_33: -5132621112834283846
+      AutumnForest Foliage_34: -8309997974195060405
+      AutumnForest Foliage_35: 7172269872200749028
       AutumnForest Foliage_4: 6468107747542914639
+      AutumnForest Foliage_5: 4988770409640325383
+      AutumnForest Foliage_6: 6751663424368166897
       AutumnForest Foliage_7: -419288062537223583
       AutumnForest Foliage_8: -5125717946945407139
       AutumnForest Foliage_9: -42386238870511382
-      AutumnForest Foliage_0: 3822530322721808469
-      AutumnForest Foliage_3: -8931469494366049406
-      AutumnForest Foliage_15: -8752513650049661504
-      AutumnForest Foliage_10: -4736699526030531242
-      AutumnForest Foliage_21: 7841833703445379161
-      AutumnForest Foliage_11: -7097604501601150886
-      AutumnForest Foliage_28: 7608872363569810735
-      AutumnForest Foliage_23: 4790571300041282493
-      AutumnForest Foliage_33: -5132621112834283846
-      AutumnForest Foliage_29: 7415934210313720836
-      AutumnForest Foliage_1: 1266535330685579233
-  spritePackingTag: 
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

@@ -263,11 +263,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -306,6 +307,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -346,6 +348,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -1000,39 +1014,38 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Other Developer_14: -8331234736505048733
-      Other Developer_5: -1504902432084804978
       Other Developer_0: 1364172977507820824
-      Other Developer_16: -6852947404791417854
-      Other Developer_13: 3330743957949440819
-      Other Developer_11: 9113581739695179407
-      Other Developer_4: 7805810326517030237
-      Other Developer_25: 6931513187240933372
-      Other Developer_21: -1804927695401828669
-      Other Developer_6: 1707142687736450150
-      Other Developer_12: -5709326348786572917
-      Other Developer_2: 4263535647787850355
-      Other Developer_26: -3813186345487829163
-      Other Developer_23: -7864621007105350473
-      Other Developer_28: 4052623653106803765
-      Other Developer_18: 7765706910176576613
       Other Developer_1: -5902467599109078452
+      Other Developer_10: -6542202927072472273
+      Other Developer_11: 9113581739695179407
+      Other Developer_12: -5709326348786572917
+      Other Developer_13: 3330743957949440819
+      Other Developer_14: -8331234736505048733
       Other Developer_15: 2559351662904375775
+      Other Developer_16: -6852947404791417854
+      Other Developer_17: 6771637272547568387
+      Other Developer_18: 7765706910176576613
+      Other Developer_19: -8537289185437793100
+      Other Developer_2: 4263535647787850355
+      Other Developer_20: -3944069471291229398
+      Other Developer_21: -1804927695401828669
+      Other Developer_22: 1168928857025857010
+      Other Developer_23: -7864621007105350473
+      Other Developer_24: -1638455408939513022
+      Other Developer_25: 6931513187240933372
+      Other Developer_26: -3813186345487829163
+      Other Developer_27: -1620307359414074138
+      Other Developer_28: 4052623653106803765
+      Other Developer_29: -695421641
+      Other Developer_3: -3953793631810540088
+      Other Developer_4: 7805810326517030237
+      Other Developer_5: -1504902432084804978
+      Other Developer_6: 1707142687736450150
+      Other Developer_7: -8679639609052043618
       Other Developer_8: 8110995114219062803
       Other Developer_9: 2127927488128681247
-      Other Developer_20: -3944069471291229398
-      Other Developer_22: 1168928857025857010
-      Other Developer_29: -695421641
-      Other Developer_19: -8537289185437793100
-      Other Developer_27: -1620307359414074138
-      Other Developer_17: 6771637272547568387
-      Other Developer_10: -6542202927072472273
-      Other Developer_24: -1638455408939513022
-      Other Developer_3: -3953793631810540088
-      Other Developer_7: -8679639609052043618
-  spritePackingTag: 
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

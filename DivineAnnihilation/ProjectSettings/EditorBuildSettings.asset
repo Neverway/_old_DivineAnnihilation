@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Resources/Scenes/DemoBanner.unity
-    guid: 150da388c9601a98292516bd9007faba
+    path: Assets/Resources/Scenes/Splash.unity
+    guid: 862199dea5321e3eda8ff030caf59411
+  - enabled: 1
+    path: Assets/Resources/Scenes/Title.unity
+    guid: b57fc98d88e3217708c19094343994b2
+  - enabled: 1
+    path: Assets/Resources/Scenes/Loading.unity
+    guid: b4834179f3041a1529b466a1fe7ed903
+  - enabled: 1
+    path: Assets/Resources/Scenes/Error.unity
+    guid: 850e6ab0bfb240546bdba0d93d99eef8
+  - enabled: 1
+    path: Assets/Resources/Scenes/ow_c1s1_howelfen.unity
+    guid: 36be201358e6e9c00b04fcfa3adc4f9a
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}

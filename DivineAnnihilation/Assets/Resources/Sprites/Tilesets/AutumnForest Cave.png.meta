@@ -146,11 +146,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -189,6 +190,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
@@ -229,6 +231,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
     buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: 4
@@ -1135,51 +1149,50 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      AutumnForest Cave_17: 6040034489129689303
-      AutumnForest Cave_12: 6057757667128416046
-      AutumnForest Cave_26: 1153888787249442987
-      AutumnForest Cave_19: 2966583777585296104
-      AutumnForest Cave_29: 6813610320366611690
-      AutumnForest Cave_39: -851405589827453573
       AutumnForest Cave_0: 6028803870097529585
+      AutumnForest Cave_1: 6153347244275219539
+      AutumnForest Cave_10: -7452981326623311023
+      AutumnForest Cave_11: -4936234199073191406
+      AutumnForest Cave_12: 6057757667128416046
+      AutumnForest Cave_13: -7939081320577742463
+      AutumnForest Cave_14: 1866767821298397323
       AutumnForest Cave_15: 2521707244479665290
-      AutumnForest Cave_27: 5098177150359740669
-      AutumnForest Cave_5: -907651102719974478
-      AutumnForest Cave_40: 8430407045346133369
+      AutumnForest Cave_16: -7514695370079770136
+      AutumnForest Cave_17: 6040034489129689303
+      AutumnForest Cave_18: 435728054387584838
+      AutumnForest Cave_19: 2966583777585296104
+      AutumnForest Cave_2: -480697408311587867
       AutumnForest Cave_20: 7441706186545088260
-      AutumnForest Cave_4: 6401998955208176105
-      AutumnForest Cave_25: -2188236677468001191
-      AutumnForest Cave_28: 3867299448864551154
-      AutumnForest Cave_33: -529798395985905299
-      AutumnForest Cave_37: -4359054279389492552
-      AutumnForest Cave_41: -5128904298194839194
+      AutumnForest Cave_21: 357206844486051094
       AutumnForest Cave_22: -482955477246634513
+      AutumnForest Cave_23: -8595884641316983625
+      AutumnForest Cave_24: 8937203793223532468
+      AutumnForest Cave_25: -2188236677468001191
+      AutumnForest Cave_26: 1153888787249442987
+      AutumnForest Cave_27: 5098177150359740669
+      AutumnForest Cave_28: 3867299448864551154
+      AutumnForest Cave_29: 6813610320366611690
+      AutumnForest Cave_3: 6984776710110543651
+      AutumnForest Cave_30: -7998234813535644601
+      AutumnForest Cave_31: 1491713256673890640
+      AutumnForest Cave_32: -4447076173045797914
+      AutumnForest Cave_33: -529798395985905299
+      AutumnForest Cave_34: 4876562782401284231
       AutumnForest Cave_35: -6080411379478048927
       AutumnForest Cave_36: 7173671364935714287
-      AutumnForest Cave_8: 3537263695226016072
-      AutumnForest Cave_11: -4936234199073191406
-      AutumnForest Cave_30: -7998234813535644601
-      AutumnForest Cave_14: 1866767821298397323
-      AutumnForest Cave_34: 4876562782401284231
+      AutumnForest Cave_37: -4359054279389492552
       AutumnForest Cave_38: 8632448736209534449
-      AutumnForest Cave_18: 435728054387584838
-      AutumnForest Cave_10: -7452981326623311023
-      AutumnForest Cave_23: -8595884641316983625
-      AutumnForest Cave_9: 7423579817749714948
-      AutumnForest Cave_13: -7939081320577742463
-      AutumnForest Cave_24: 8937203793223532468
-      AutumnForest Cave_32: -4447076173045797914
-      AutumnForest Cave_21: 357206844486051094
-      AutumnForest Cave_3: 6984776710110543651
-      AutumnForest Cave_7: 7899120026926354349
-      AutumnForest Cave_31: 1491713256673890640
+      AutumnForest Cave_39: -851405589827453573
+      AutumnForest Cave_4: 6401998955208176105
+      AutumnForest Cave_40: 8430407045346133369
+      AutumnForest Cave_41: -5128904298194839194
+      AutumnForest Cave_5: -907651102719974478
       AutumnForest Cave_6: 1764039689340930218
-      AutumnForest Cave_1: 6153347244275219539
-      AutumnForest Cave_16: -7514695370079770136
-      AutumnForest Cave_2: -480697408311587867
-  spritePackingTag: 
+      AutumnForest Cave_7: 7899120026926354349
+      AutumnForest Cave_8: 3537263695226016072
+      AutumnForest Cave_9: 7423579817749714948
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

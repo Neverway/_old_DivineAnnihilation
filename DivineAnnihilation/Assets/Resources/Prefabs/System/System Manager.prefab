@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8496858018866982840
+--- !u!1 &3017608758143960806
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,22 +8,19 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5674957493231413282}
-  - component: {fileID: 8080323805160662116}
-  - component: {fileID: 8876537136480042181}
-  - component: {fileID: 8340646900853259623}
-  - component: {fileID: 3027842336610363764}
-  - component: {fileID: 3900236737179811378}
-  - component: {fileID: 310564235518930889}
-  - component: {fileID: -1771157740334978262}
-  - component: {fileID: 7956667752907146439}
-  - component: {fileID: 1206565139840824837}
-  - component: {fileID: 4577983926121321919}
-  - component: {fileID: 4140285918894988889}
-  - component: {fileID: 2266412469851611688}
-  - component: {fileID: 477770513838998462}
-  - component: {fileID: 5627664991357981042}
-  - component: {fileID: 2026948701647747892}
+  - component: {fileID: 7820195121856922434}
+  - component: {fileID: 992310204436744107}
+  - component: {fileID: 5139955068946314815}
+  - component: {fileID: 8648901600088560574}
+  - component: {fileID: 8970304791853146874}
+  - component: {fileID: 884378244709768987}
+  - component: {fileID: 1707083978032364970}
+  - component: {fileID: 4840343074323312620}
+  - component: {fileID: 3904104963977446980}
+  - component: {fileID: 1654958710522622188}
+  - component: {fileID: 5919710238217702532}
+  - component: {fileID: 5059316686172032853}
+  - component: {fileID: 8640085767805850131}
   m_Layer: 3
   m_Name: System Manager
   m_TagString: Untagged
@@ -31,28 +28,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5674957493231413282
+--- !u!4 &7820195121856922434
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8080323805160662116
+--- !u!114 &992310204436744107
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
@@ -61,13 +58,13 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
---- !u!114 &8876537136480042181
+--- !u!114 &5139955068946314815
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
@@ -91,25 +88,25 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
---- !u!114 &8340646900853259623
+--- !u!114 &8648901600088560574
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93c91a148cf625f2eaa367aed660d096, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3027842336610363764
+--- !u!114 &8970304791853146874
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ee0c401fd5bde035bc87e3cb9271d21, type: 3}
@@ -118,13 +115,13 @@ MonoBehaviour:
   delayBeforeSceneChange: 0.25
   minRequiredLoadTime: 2
   loadingScreenSceneID: Loading
---- !u!114 &3900236737179811378
+--- !u!114 &884378244709768987
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f70bbcc36f7188398a9aa900b9dbab6e, type: 3}
@@ -309,13 +306,13 @@ MonoBehaviour:
   - bindingID: <Mouse>/rightAlt
     bindingIcon: {fileID: 21300000, guid: 96946f943817626eaafb49d4de2b3a22, type: 3}
   rebindingSprite: {fileID: 21300000, guid: b6b2d36d5ea172fe9802758d37f8d3f0, type: 3}
---- !u!114 &310564235518930889
+--- !u!114 &1707083978032364970
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00ddcf610f78b1c0e9ee9ae87621fbc1, type: 3}
@@ -325,7 +322,7 @@ MonoBehaviour:
   OnPausingMenusOpen:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: -1771157740334978262}
+      - m_Target: {fileID: 4840343074323312620}
         m_TargetAssemblyTypeName: System_Pause, Assembly-CSharp
         m_MethodName: PauseGame
         m_Mode: 1
@@ -340,7 +337,7 @@ MonoBehaviour:
   OnPausingMenusClosed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: -1771157740334978262}
+      - m_Target: {fileID: 4840343074323312620}
         m_TargetAssemblyTypeName: System_Pause, Assembly-CSharp
         m_MethodName: UnpauseGame
         m_Mode: 1
@@ -353,26 +350,26 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   focusedMenu: {fileID: 0}
---- !u!114 &-1771157740334978262
+--- !u!114 &4840343074323312620
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6edb337af27a4536bd9e9bf21ec683e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   entities: []
---- !u!114 &7956667752907146439
+--- !u!114 &3904104963977446980
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 468a012cfd641fc9a8e2f14d28cc5e38, type: 3}
@@ -434,13 +431,13 @@ MonoBehaviour:
     buttonHints: 1
     gameChat: 1
   overlayProfile: {fileID: 11400000, guid: c1c3f383da3dc972ea8d48db1f13aae9, type: 2}
---- !u!114 &1206565139840824837
+--- !u!114 &1654958710522622188
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
@@ -451,113 +448,28 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   priority: 0
---- !u!114 &4577983926121321919
+--- !u!114 &5919710238217702532
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 593a2fe42fa9d37498c96f9a383b6521, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  RunInBackground: 1
-  LogLevel: 1
-  NetworkConfig:
-    ProtocolVersion: 0
-    NetworkTransport: {fileID: 4140285918894988889}
-    PlayerPrefab: {fileID: 1510579760127793837, guid: 1cc3ccf74b921a57d884947e5b22f0ea, type: 3}
-    NetworkPrefabs:
-    - Override: 0
-      Prefab: {fileID: 1510579760127793837, guid: 1cc3ccf74b921a57d884947e5b22f0ea, type: 3}
-      SourcePrefabToOverride: {fileID: 0}
-      SourceHashToOverride: 0
-      OverridingTargetPrefab: {fileID: 0}
-    TickRate: 30
-    ClientConnectionBufferTimeout: 10
-    ConnectionApproval: 0
-    ConnectionData: 
-    EnableTimeResync: 0
-    TimeResyncInterval: 30
-    EnsureNetworkVariableLengthSafety: 0
-    EnableSceneManagement: 1
-    ForceSamePrefabs: 1
-    RecycleNetworkIds: 1
-    NetworkIdRecycleDelay: 120
-    RpcHashSize: 0
-    LoadSceneTimeOut: 120
-    SpawnTimeout: 1
-    EnableNetworkLogs: 1
---- !u!114 &4140285918894988889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6960e84d07fb87f47956e7a81d71c4e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_ProtocolType: 0
-  m_MaxPacketQueueSize: 128
-  m_MaxPayloadSize: 6144
-  m_HeartbeatTimeoutMS: 500
-  m_ConnectTimeoutMS: 1000
-  m_MaxConnectAttempts: 60
-  m_DisconnectTimeoutMS: 30000
-  ConnectionData:
-    Address: 127.0.0.1
-    Port: 7777
-    ServerListenAddress: 
-  DebugSimulator:
-    PacketDelayMS: 0
-    PacketJitterMS: 0
-    PacketDropRate: 0
---- !u!114 &2266412469851611688
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f89eab447aa8eaa692bc803836f5c3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  netUsername: 
-  netCharacter: 0
-  characters:
-  - characterStats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
-    characterAnimator: {fileID: 9100000, guid: 3e75189684fc1a4b3a190287119ceaba, type: 2}
-  - characterStats: {fileID: 11400000, guid: b3628328e57b292728ab71765252837b, type: 2}
-    characterAnimator: {fileID: 9100000, guid: 89ad8ef3336ee59f1983f6a47cf341e1, type: 2}
---- !u!114 &477770513838998462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1b88ff5bc43975f96aa7bead19c8cd29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  primaryChannel: {fileID: 5627664991357981042}
-  secondaryChannel: {fileID: 2026948701647747892}
   fadeDuration: 1
---- !u!82 &5627664991357981042
+  primaryChannel: {fileID: 5059316686172032853}
+  secondaryChannel: {fileID: 8640085767805850131}
+--- !u!82 &5059316686172032853
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4314411522786588536, guid: 549b84953554a157688e4ed0cb77d9a7, type: 2}
@@ -647,13 +559,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!82 &2026948701647747892
+--- !u!82 &8640085767805850131
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496858018866982840}
+  m_GameObject: {fileID: 3017608758143960806}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4314411522786588536, guid: 549b84953554a157688e4ed0cb77d9a7, type: 2}

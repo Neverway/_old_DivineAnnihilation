@@ -26,6 +26,7 @@ public class Trigger_Textbox : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private Menu_Textbox textboxManager;
+    private Title_Opening titleOpening;
 
 
     //=-----------------=
@@ -51,4 +52,3 @@ public class Trigger_Textbox : MonoBehaviour
         textboxManager.PrintText(textboxData);
     }
 }
-
