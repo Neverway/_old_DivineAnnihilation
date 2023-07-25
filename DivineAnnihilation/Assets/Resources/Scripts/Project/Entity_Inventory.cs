@@ -16,10 +16,7 @@ public class Entity_Inventory : MonoBehaviour
     // Public Variables
     //=-----------------=
     public List<Item> items = new List<Item>(10);
-    public Item equippedUtility;
-    public Item_Weapon equippedWeapon;
-    public Item equippedMagic;
-    public Item_Defense equippedDefense;
+    public List<Item> equippedItems = new List<Item>(4);
 
 
     //=-----------------=

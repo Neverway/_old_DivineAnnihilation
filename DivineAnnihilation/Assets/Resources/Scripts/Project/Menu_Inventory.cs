@@ -27,7 +27,8 @@ public class Menu_Inventory : MonoBehaviour
     private bool initialized;
     private int selectedItemSlot;
     [SerializeField] private List<Textbox_Data> description;
-
+    private Item storedItem;
+    
 
     //=-----------------=
     // Reference Variables
@@ -35,11 +36,12 @@ public class Menu_Inventory : MonoBehaviour
     private UI_Menu menu;
     private Input_Actions.Player2DActions action;
     private System_MenuManager menuManager;
-    public List<Image> itemImages = new List<Image>();
-    public List<TMP_Text> itemNames = new List<TMP_Text>();
+    private List<TMP_Text> itemNames = new List<TMP_Text>();
+    private List<Image> itemImages = new List<Image>();
+    private List<Image> equippedItemImages = new List<Image>();
     [SerializeField] private Entity_Inventory targetEntityInventory;
     [SerializeField] private GameObject itemsContainer;
-    [SerializeField] private GameObject keyItemsContainer;
+    [SerializeField] private GameObject equippedItemsContainer;
     [SerializeField] private Sprite blankItemSprite;
     [SerializeField] private UI_Menu itemInspectMenu;
 
@@ -100,6 +102,15 @@ public class Menu_Inventory : MonoBehaviour
             if (targetEntityInventory.items[i] == null) itemImages[i].sprite = blankItemSprite;
             else itemImages[i].sprite = targetEntityInventory.items[i].inventoryIcon;
         }
+        for (int i = 0; i < equippedItemImages.Count; i++)
+        {
+            if (targetEntityInventory.equippedItems[i] == null) equippedItemImages[i].enabled = false;
+            else
+            {
+                equippedItemImages[i].enabled = true; 
+                equippedItemImages[i].sprite = targetEntityInventory.equippedItems[i].inventoryIcon;
+            }
+        }
     }
 
     private void GetInitialReferences()
@@ -112,6 +123,10 @@ public class Menu_Inventory : MonoBehaviour
         foreach (UnityEngine.UI.Image _item in itemsContainer.GetComponentsInChildren<UnityEngine.UI.Image>())
         {
             itemImages.Add(_item);
+        }
+        foreach (UnityEngine.UI.Image _item in equippedItemsContainer.GetComponentsInChildren<UnityEngine.UI.Image>())
+        {
+            equippedItemImages.Add(_item);
         }
 
         initialized = true;
@@ -150,8 +165,20 @@ public class Menu_Inventory : MonoBehaviour
     public void EquipItem()
     {
         // Check if the equip slot for the items category is empty
-            // If not => store the item that is equipped, assign the current item to that slot, and set the current item to the stored item
-            // Else => assign the current item to that slot and clear the current item
+        var selectedItemCategory = targetEntityInventory.items[selectedItemSlot].category;
+        // If not => store the item that is equipped, assign the current item to that slot, and set the current item to the stored item
+        if (!targetEntityInventory.equippedItems[selectedItemCategory])
+        {
+            targetEntityInventory.equippedItems[selectedItemCategory] = targetEntityInventory.items[selectedItemSlot];
+            targetEntityInventory.items[selectedItemSlot] = null;
+        }
+        // Else => assign the current item to that slot and clear the current item
+        else
+        {
+            storedItem = targetEntityInventory.equippedItems[selectedItemCategory];
+            targetEntityInventory.equippedItems[selectedItemCategory] = targetEntityInventory.items[selectedItemSlot];
+            targetEntityInventory.items[selectedItemSlot] = storedItem;
+        }
     }
 
     public void InspectItem()

@@ -18,8 +18,10 @@ public class Item : ScriptableObject
     //=-----------------=
     public string itemName;
     public string description;
-    public Sprite inventoryIcon;
     public bool isDiscardable = true;
+    public Sprite inventoryIcon;
+    [Header("0 - Utility, 1 - Weapon, 2 - Magic, 3 - Defense")]
+    [Range(0,3)] public int category;
 
 
     //=-----------------=

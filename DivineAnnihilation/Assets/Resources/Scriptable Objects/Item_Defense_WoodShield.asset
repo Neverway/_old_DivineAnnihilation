@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Wood Shield
   description: 5 DEF. | 2x RES. | 0.5x CRIT. | A standard wooden shield
+  isDiscardable: 1
   inventoryIcon: {fileID: 21300000, guid: 15dbbbe5bc3df807392b60fa542d38e2, type: 3}
+  category: 3
   baseDefense: 5
   resistantMultiplier: 1.5
   criticalMultiplier: 0.5
