@@ -25,8 +25,10 @@ public class Menu_Inventory : MonoBehaviour
     //=-----------------=
     private bool menuIsOpen;
     private bool initialized;
-    
-    
+    private int selectedItemSlot;
+    [SerializeField] private List<Textbox_Data> description;
+
+
     //=-----------------=
     // Reference Variables
     //=-----------------=
@@ -39,6 +41,7 @@ public class Menu_Inventory : MonoBehaviour
     [SerializeField] private GameObject itemsContainer;
     [SerializeField] private GameObject keyItemsContainer;
     [SerializeField] private Sprite blankItemSprite;
+    [SerializeField] private UI_Menu itemInspectMenu;
 
 
     //=-----------------=
@@ -62,9 +65,17 @@ public class Menu_Inventory : MonoBehaviour
         if (action.Action2.WasPressedThisFrame())
         {
             print("test");
-            if (!menuIsOpen && !menuManager.menuOpen) menu.OpenMenu();
-            if (menuIsOpen) menu.CloseMenu();
-            menuIsOpen = !menuIsOpen;
+            if (!menuIsOpen && !menuManager.menuOpen)
+            {
+                menu.OpenMenu();
+                menuIsOpen = true;
+            }
+
+            else if (menuIsOpen)
+            {
+                menu.CloseMenu();
+                menuIsOpen = false;
+            }
         }
     }
 
@@ -110,5 +121,53 @@ public class Menu_Inventory : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public void ResetMenuIsOpenState()
+    {
+        menuIsOpen = false;
+    }
+    public void ItemInspectMenu(int _itemSlot)
+    {
+        if (!targetEntityInventory.items[_itemSlot]) return;
+        selectedItemSlot = _itemSlot;
+        itemInspectMenu.OpenMenu();
+        var menuContainer = itemInspectMenu.gameObject.transform.GetChild(0);
+        menuContainer.GetComponent<RectTransform>().anchoredPosition = _itemSlot switch
+        {
+            0 => new Vector3(-617.25f, -572.5f, 0),
+            1 => new Vector3(-617.25f, -572.5f-62.96f, 0),
+            2 => new Vector3(-617.25f, -572.5f-(62.96f*2), 0),
+            3 => new Vector3(-617.25f, -572.5f-(62.96f*3), 0),
+            4 => new Vector3(-617.25f, -572.5f-(62.96f*4), 0),
+            5 => new Vector3(-617.25f+279f, -572.5F, 0),
+            6 => new Vector3(-617.25f+279f, -572.5f-62.96f, 0),
+            7 => new Vector3(-617.25f+279f, -572.5f-(62.96f*2), 0),
+            8 => new Vector3(-617.25f+279f, -572.5f-(62.96f*3), 0),
+            9 => new Vector3(-617.25f+279f, -572.5f-(62.96f*4), 0),
+            _ => menuContainer.transform.localPosition
+        };
+    }
+
+    public void EquipItem()
+    {
+        // Check if the equip slot for the items category is empty
+            // If not => store the item that is equipped, assign the current item to that slot, and set the current item to the stored item
+            // Else => assign the current item to that slot and clear the current item
+    }
+
+    public void InspectItem()
+    {
+        description[0].textLine = targetEntityInventory.items[selectedItemSlot].description;
+        FindObjectOfType<Menu_Textbox>().PrintText(description);
+    }
+
+    public void SwapItem()
+    {
+        
+    }
+
+    public void DiscardItem()
+    {
+        if (targetEntityInventory.items[selectedItemSlot].isDiscardable) targetEntityInventory.items[selectedItemSlot] = null;
+    }
 }
 
