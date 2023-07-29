@@ -31,6 +31,7 @@ public class Menu_Textbox : MonoBehaviour
     private bool onCooldown;
     private string textCurrent;
     private bool printing;
+    private bool enteringMarkup;
 
 
     //=-----------------=
@@ -76,8 +77,11 @@ public class Menu_Textbox : MonoBehaviour
 	    
 	    for (int i = 0; i < textboxData[currentLineIndex].textLine.Length + 1; i++)
 	    {
+		    if (textboxData[currentLineIndex].textLine.Substring(i) == "<") enteringMarkup = true;
+		    else if (textboxData[currentLineIndex].textLine.Substring(i) == ">") enteringMarkup = false;
 		    textCurrent = textboxData[currentLineIndex].textLine.Substring(0, i);
-		    yield return new WaitForSeconds(textPrintSpeed);
+		    if (enteringMarkup) yield return new WaitForSeconds(0);
+		    else yield return new WaitForSeconds(textPrintSpeed);
 	    }
 
 	    printing = false;

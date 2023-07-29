@@ -42,5 +42,18 @@ public class Entity_Inventory : MonoBehaviour
     //=-----------------=
     // External Functions
     //=-----------------=
+    public bool AddItem(Item _item)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i] == null)
+            {
+                items[i] = _item;
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
 
