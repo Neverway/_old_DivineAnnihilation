@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 3868990419151571133}
   - component: {fileID: 8992608783075186251}
   - component: {fileID: 886603968182363830}
-  - component: {fileID: 2422307156011480531}
-  - component: {fileID: 8745382473989924666}
   m_Layer: 6
   m_Name: '[Trigger]'
   m_TagString: Untagged
@@ -132,52 +130,3 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2, y: 2}
   m_EdgeRadius: 0
---- !u!114 &2422307156011480531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7987794875285296272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7763c4a92af9c6961891e245dcbdca62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  toggled: 0
-  OnInteract:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Trigger_Pickup, Assembly-CSharp
-        m_MethodName: activate
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnUntoggled:
-    m_PersistentCalls:
-      m_Calls: []
-  OnToggled:
-    m_PersistentCalls:
-      m_Calls: []
-  targetEntity: {fileID: 0}
---- !u!114 &8745382473989924666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7987794875285296272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 823c576bee7002d5aa308855bc27a419, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
-  itemRenderer: {fileID: 0}

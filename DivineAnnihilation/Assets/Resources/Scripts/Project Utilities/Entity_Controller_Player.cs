@@ -30,6 +30,7 @@ public class Entity_Controller_Player : Entity_Controller
     private Input_Actions.Player2DActions player2DActions;
     private Input_Actions.Player3DActions player3DActions;
     private Entity_Interact entityInteract;
+    private Entity_Inventory entityInventory;
     private Entity_Look3D entityLook;
     
     
@@ -40,6 +41,7 @@ public class Entity_Controller_Player : Entity_Controller
     {
         GetEntityDimensionType(entity);
         entityInteract = entity.GetComponent<Entity_Interact>();
+        entityInventory = entity.GetComponent<Entity_Inventory>();
         entityLook = entity.GetComponent<Entity_Look3D>();
     }
     
@@ -67,6 +69,17 @@ public class Entity_Controller_Player : Entity_Controller
         if (entityInteract)
             if (player2DActions.Interact.WasPressedThisFrame() || player3DActions.Interact.WasPressedThisFrame())
                 entityInteract.Interact();
+        
+        // Cycle Actions
+        if (entityInventory)
+        {
+            if (player2DActions.L1.WasPressedThisFrame())
+                entityInventory.CycleAction(-1);
+            else if (player2DActions.L2.WasPressedThisFrame())
+                entityInventory.CycleAction(1);
+            if (player2DActions.Interact.WasPressedThisFrame())
+                entityInventory.UseItem();
+        }
         
         // Look (3D only)
         if (entityLook)

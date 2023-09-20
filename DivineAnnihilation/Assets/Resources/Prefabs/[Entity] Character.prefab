@@ -167,6 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1585d53b101977459a291351a28f1239, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentAction: 1
   items:
   - {fileID: 0}
   - {fileID: 0}

@@ -11885,7 +11885,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 256387290}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Title_Opening, Assembly-CSharp
         m_MethodName: ReenableStartScreen
         m_Mode: 1
