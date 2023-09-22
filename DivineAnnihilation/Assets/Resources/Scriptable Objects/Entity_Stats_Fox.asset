@@ -18,7 +18,7 @@ MonoBehaviour:
   runSpeed: 7
   maxHealth: 100
   invulnerabilityDuration: 1
-  entityGroups:
+  teamGroups:
   - Friendly
   groundDrag: 6
   airDrag: 2

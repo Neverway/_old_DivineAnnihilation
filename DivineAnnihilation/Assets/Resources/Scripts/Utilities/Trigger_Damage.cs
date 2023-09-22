@@ -8,6 +8,7 @@
 //=============================================================================
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Trigger_Damage : MonoBehaviour
@@ -15,7 +16,8 @@ public class Trigger_Damage : MonoBehaviour
     //=-----------------=
     // Public Variables
     //=-----------------=
-    [SerializeField] private float damageAmount;
+    public float damageAmount;
+    public List<string> teamGroups;
 
 
     //=-----------------=
@@ -27,7 +29,7 @@ public class Trigger_Damage : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private List<Entity> entitiesInTrigger = new List<Entity>();
+    public List<Entity> entitiesInTrigger = new List<Entity>();
 
 
     //=-----------------=
@@ -46,7 +48,7 @@ public class Trigger_Damage : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity")) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if(!entitiesInTrigger.Contains(targetEnt))
+	    if(!entitiesInTrigger.Contains(targetEnt) && !teamGroups.Intersect(targetEnt.stats.teamGroups).Any())
 	    {
 		    entitiesInTrigger.Add(targetEnt);
 	    }
@@ -66,7 +68,7 @@ public class Trigger_Damage : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity")) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if(!entitiesInTrigger.Contains(targetEnt))
+	    if(!entitiesInTrigger.Contains(targetEnt) && !teamGroups.Intersect(targetEnt.stats.teamGroups).Any())
 	    {
 		    entitiesInTrigger.Add(targetEnt);
 	    }

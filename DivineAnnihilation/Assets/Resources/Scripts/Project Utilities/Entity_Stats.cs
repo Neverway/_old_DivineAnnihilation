@@ -23,7 +23,7 @@ public class Entity_Stats : ScriptableObject
     public float runSpeed=7;
     public float maxHealth=100;
     public float invulnerabilityDuration=1;
-    public List<string> entityGroups;
+    public List<string> teamGroups; // This probably shouldn't be part of a ScriptableObject since we may want to change the values
     [Header("3D Entity Values")] 
     public float groundDrag=6;
     public float airDrag=2;

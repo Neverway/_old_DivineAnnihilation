@@ -8,6 +8,8 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Entity_Inventory : MonoBehaviour
@@ -29,6 +31,7 @@ public class Entity_Inventory : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
+    public GameObject bladedWeaponPrefab;
 
 
     //=-----------------=
@@ -80,14 +83,22 @@ public class Entity_Inventory : MonoBehaviour
     public void UseItem()
     {
         if (equippedItems[currentAction] == null) return;
-        print(equippedItems[currentAction].GetType());
+        
+        
         // For a bladed weapon,
-        // spawn a generic bladed weapon,
-        //Instantiate(equippedItems[currentAction])
-        // set the team,
-        // set the graphic,
-        // set the base damage,
-        // set the damage type,
+        if (equippedItems[currentAction] is Item_Weapon itemWeapon)
+        {
+            // spawn a generic bladed weapon,
+            var liveItem = Instantiate(bladedWeaponPrefab, this.transform.position, new quaternion(0, 0, 0, 0));
+            // set the graphic,
+            liveItem.transform.GetChild(1).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
+            // set the team,
+            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = gameObject.GetComponent<Entity>().stats.teamGroups;
+            // set the base damage,
+            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().damageAmount = itemWeapon.baseDamage;
+            // set the damage type,
+                // Damage trigger does not accept damage type yet
+        }
         
         // For a throwable item,
         // spawn a target retical 
