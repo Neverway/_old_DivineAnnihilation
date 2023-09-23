@@ -99550,7 +99550,7 @@ Transform:
   - {fileID: 604634411}
   - {fileID: 507533611}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &573743320
 GameObject:
@@ -106227,10 +106227,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7865177261444766692, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 900e85bf2230b688ebbbc1a96f96b19d, type: 3}
+    - target: {fileID: 8991494206197688087, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991494206197688087, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991494206197688087, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -201844,7 +201852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7820195121856922434, guid: 5b722722517d138edb6687ef6e233dce, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7820195121856922434, guid: 5b722722517d138edb6687ef6e233dce, type: 3}
       propertyPath: m_LocalPosition.x
@@ -236823,6 +236831,10 @@ PrefabInstance:
     - target: {fileID: 2856134288831609658, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
       propertyPath: m_TagString
       value: Entity
+      objectReference: {fileID: 0}
+    - target: {fileID: 3999462000643463911, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
+      propertyPath: currentAction
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3999462000643463911, guid: 7ed7bd9151ef9656b991ee2022e6e834, type: 3}
       propertyPath: bladedWeaponPrefab

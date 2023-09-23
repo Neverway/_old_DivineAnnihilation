@@ -17,6 +17,8 @@ public class Item_Weapon : Item
     // Public Variables
     //=-----------------=
     public float baseDamage;
+    public Vector2 forceStrength;
+    public float removeForceDelay;
     public string damageType;
 
 

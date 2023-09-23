@@ -83,21 +83,28 @@ public class Entity_Inventory : MonoBehaviour
     public void UseItem()
     {
         if (equippedItems[currentAction] == null) return;
-        
-        
+
+        var entity = gameObject.GetComponent<Entity>();
+
         // For a bladed weapon,
         if (equippedItems[currentAction] is Item_Weapon itemWeapon)
         {
             // spawn a generic bladed weapon,
-            var liveItem = Instantiate(bladedWeaponPrefab, this.transform.position, new quaternion(0, 0, 0, 0));
+            var liveItem = Instantiate(bladedWeaponPrefab, this.transform.position, entity.GetFaceDirection(-90), this.transform);
             // set the graphic,
             liveItem.transform.GetChild(1).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
-            // set the team,
-            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = gameObject.GetComponent<Entity>().stats.teamGroups;
+            // set the damage team,
+            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
             // set the base damage,
             liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().damageAmount = itemWeapon.baseDamage;
             // set the damage type,
                 // Damage trigger does not accept damage type yet
+            // set the knock back force,
+            liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().forceStrength = itemWeapon.forceStrength;
+            // set the knock back delay,
+            liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().removeEffectDelay = itemWeapon.removeForceDelay;
+            // set the object's life time
+            Destroy(liveItem, 0.5f);
         }
         
         // For a throwable item,

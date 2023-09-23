@@ -248,5 +248,27 @@ public class Entity : MonoBehaviour
         animator.speed = storedAnimationSpeed;
         animator.enabled = animatorWasEnabled;
     }
+
+    public Quaternion GetFaceDirection()
+    {
+        // Calculate the angle based on the facingDirection vector
+        float angle = Mathf.Atan2(facingDirection.y, facingDirection.x) * Mathf.Rad2Deg;
+    
+        // Create a Quaternion representing the rotation
+        Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+
+        return rotation;
+    }
+
+    public Quaternion GetFaceDirection(int zRotationOffset)
+    {
+        // Calculate the angle based on the facingDirection vector
+        float angle = Mathf.Atan2(facingDirection.y, facingDirection.x) * Mathf.Rad2Deg;
+    
+        // Create a Quaternion representing the rotation
+        Quaternion rotation = Quaternion.Euler(new Vector3(0, 0, angle+zRotationOffset));
+
+        return rotation;
+    }
 }
 
