@@ -18,7 +18,7 @@ MonoBehaviour:
   runSpeed: 0
   maxHealth: 100
   invulnerabilityDuration: 1
-  entityGroups: []
+  teamGroups: []
   groundDrag: 6
   airDrag: 2
   aerialControlMultiplier: 0.6

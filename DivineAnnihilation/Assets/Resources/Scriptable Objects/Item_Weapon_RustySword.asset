@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Item_Weapon_RustySword
   m_EditorClassIdentifier: 
   itemName: Rusty Sword
-  description: 20 DMG. | Your trusty rusty sword
+  description: Ol' reliable. Has grown dull with age but still gets the job done.
+    Maybe it can be sharpened again...?
   isDiscardable: 1
   inventoryIcon: {fileID: 21300000, guid: a50740383fbdc55ae804917636f06fac, type: 3}
   category: 1

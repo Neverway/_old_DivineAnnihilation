@@ -10,6 +10,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -183,7 +184,23 @@ public class Menu_Inventory : MonoBehaviour
 
     public void InspectItem()
     {
-        description[0].textLine = targetEntityInventory.items[selectedItemSlot].description;
+        switch (targetEntityInventory.items[selectedItemSlot])
+        {
+            case Item_Weapon _:
+                Item_Weapon weapon = targetEntityInventory.items[selectedItemSlot] as Item_Weapon;
+                string damageTypes = string.Join(", ", weapon.damageType);
+                description[0].textLine = $"<color=red>{weapon.baseDamage} DMG | {(string.IsNullOrEmpty(damageTypes) ? "" : $"<color=yellow>{damageTypes} TYPE | ")} <color=white>{weapon.description}";
+                break;
+            case Item_Defense _:
+                Item_Defense defense = targetEntityInventory.items[selectedItemSlot] as Item_Defense;
+                string resistantTypes = string.Join(", ", defense.resistantTypes);
+                string criticalTypes = string.Join(", ", defense.criticalTypes);
+                description[0].textLine = $"<color=orange>{defense.baseDefense}  DEF | {(string.IsNullOrEmpty(resistantTypes) ? "" : $"<color=yellow>{resistantTypes} RES | ")} {(string.IsNullOrEmpty(criticalTypes) ? "" : $"<color=red>{criticalTypes} CRIT |")} <color=white>{defense.description}";
+                break;
+            default:
+                description[0].textLine = targetEntityInventory.items[selectedItemSlot].description;
+                break;
+        }
         FindObjectOfType<Menu_Textbox>().PrintText(description);
     }
 

@@ -74,19 +74,43 @@ public class Menu_Textbox : MonoBehaviour
     IEnumerator TypeText()
     {
 	    printing = true;
-	    
-	    for (int i = 0; i < textboxData[currentLineIndex].textLine.Length + 1; i++)
+    
+	    bool enteringMarkup = false;
+	    string richTextBuffer = ""; // Buffer to store the rich text markup
+	    textCurrent = ""; // Clear the text when starting to type a new line
+    
+	    for (int i = 0; i < textboxData[currentLineIndex].textLine.Length; i++)
 	    {
-		    if (textboxData[currentLineIndex].textLine.Substring(i) == "<") enteringMarkup = true;
-		    else if (textboxData[currentLineIndex].textLine.Substring(i) == ">") enteringMarkup = false;
-		    textCurrent = textboxData[currentLineIndex].textLine.Substring(0, i);
-		    if (enteringMarkup) yield return new WaitForSeconds(0);
-		    else yield return new WaitForSeconds(textPrintSpeed);
+		    char currentChar = textboxData[currentLineIndex].textLine[i];
+        
+		    if (currentChar == '<')
+		    {
+			    enteringMarkup = true;
+			    richTextBuffer = "<"; // Start capturing the markup
+		    }
+		    else if (currentChar == '>')
+		    {
+			    enteringMarkup = false;
+			    richTextBuffer += ">";
+			    textCurrent += richTextBuffer; // Add the markup to the displayed text
+			    richTextBuffer = ""; // Reset the buffer
+		    }
+		    else if (enteringMarkup)
+		    {
+			    richTextBuffer += currentChar; // Capture the markup text
+		    }
+		    else
+		    {
+			    textCurrent += currentChar; // Add normal text
+		    }
+        
+		    yield return new WaitForSeconds(enteringMarkup ? 0 : textPrintSpeed);
 	    }
 
 	    printing = false;
 	    if (autoProgress) NextLine();
     }
+    
 
     //=-----------------=
     // Internal Functions

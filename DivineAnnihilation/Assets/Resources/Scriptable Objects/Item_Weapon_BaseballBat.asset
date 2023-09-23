@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Item_Weapon_BaseballBat
   m_EditorClassIdentifier: 
   itemName: Baseball Bat
-  description: 
+  description: You're here to score home-runs with your enemies and eat bagels, and
+    you're all out of bagels. Incredible knockback but lackluster strength.
   isDiscardable: 1
   inventoryIcon: {fileID: 21300000, guid: f847febe3779591288985b6d084fe4ea, type: 3}
   category: 1
