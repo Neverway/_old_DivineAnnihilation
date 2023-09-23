@@ -33,6 +33,7 @@ public class Entity_Inventory : MonoBehaviour
     // Reference Variables
     //=-----------------=
     public GameObject bladedWeaponPrefab;
+    public GameObject throwableUtilityPrefab;
 
 
     //=-----------------=
@@ -99,13 +100,13 @@ public class Entity_Inventory : MonoBehaviour
             // spawn a generic bladed weapon,
             var liveItem = Instantiate(bladedWeaponPrefab, this.transform.position, entity.GetFaceDirection(-90), this.transform);
             // set the graphic,
-            liveItem.transform.GetChild(1).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
+            liveItem.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
             // set the damage team,
-            //liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
+            liveItem.transform.GetChild(1).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
             // set the base damage,
-            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().damageAmount = itemWeapon.baseDamage;
+            liveItem.transform.GetChild(1).GetComponent<Trigger_Damage>().damageAmount = itemWeapon.baseDamage;
             // set the damage type,
-                // Damage trigger does not accept damage type yet
+            // Damage trigger does not accept damage type yet
             // set the knock back force,
             liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().forceStrength = itemWeapon.forceStrength;
             // set the knock back delay,
@@ -115,13 +116,56 @@ public class Entity_Inventory : MonoBehaviour
             StartCoroutine(UseDelay(0.75f));
         }
         
-        // For a throwable item,
-        // spawn a target retical 
-        // once key is released spawn generic projectile
-        // set the team,
-        // set the graphic,
-        // set the base damage,
-        // set the damage type,
-    }
+        // For a consumable utility,
+        else if (equippedItems[currentAction] is Item_Utility_Consumable itemUtilityConsumable)
+        {
+            // Check the status effect
+            switch (itemUtilityConsumable.effect)
+            {
+                case "health":
+                    entity.AddHealth(itemUtilityConsumable.amount);
+                    break;
+                default:
+                    break;
+            }
+            StartCoroutine(UseDelay(0.75f));
+        }
+        
+        // For a throwable utility,
+        else if (equippedItems[currentAction] is Item_Utility_Throwable itemUtilityThrowable)
+        {
+            // spawn a generic bladed weapon,
+            var liveItem = Instantiate(throwableUtilityPrefab, this.transform.position, entity.GetFaceDirection(-90), this.transform);
+            // set the graphic,
+            liveItem.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
+            // set the damage team,
+            liveItem.transform.GetChild(1).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
+            // set the base damage,
+            liveItem.transform.GetChild(1).GetComponent<Trigger_Damage>().damageAmount = itemUtilityThrowable.baseDamage;
+            // set the damage type,
+            // Damage trigger does not accept damage type yet
+            // set the knock back force,
+            liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().forceStrength = itemUtilityThrowable.forceStrength;
+            // set the knock back delay,
+            liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().removeEffectDelay = itemUtilityThrowable.removeForceDelay;
+            // set the knock back team,
+            liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().teamGroups = entity.stats.teamGroups;
+            // set the speed of the object
+            liveItem.GetComponent<Rigidbody2D>().AddForce(liveItem.transform.up*itemUtilityThrowable.speed, ForceMode2D.Impulse);
+            // set the drag of the object
+            liveItem.GetComponent<Rigidbody2D>().drag = itemUtilityThrowable.drag;
+            // set the object's life time
+            Destroy(liveItem, itemUtilityThrowable.lifetime);
+            StartCoroutine(UseDelay(0.25f));
+}
+
+// For a throwable item,
+// spawn a target retical 
+// once key is released spawn generic projectile
+// set the team,
+// set the graphic,
+// set the base damage,
+// set the damage type,
+}
 }
 

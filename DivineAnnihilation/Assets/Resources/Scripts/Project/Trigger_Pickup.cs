@@ -53,7 +53,7 @@ public class Trigger_Pickup : MonoBehaviour
     {
         if (GetComponent<Trigger_Interactable>().targetEntity.gameObject.GetComponent<Entity_Inventory>().AddItem(item))
         {
-            Destroy(gameObject.transform.parent.gameObject);
+            Destroy(gameObject);
         }
     }
 }

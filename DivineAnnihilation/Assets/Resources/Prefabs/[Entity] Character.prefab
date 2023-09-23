@@ -189,4 +189,5 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  bladedWeaponPrefab: {fileID: 0}
+  bladedWeaponPrefab: {fileID: 6010782263961690142, guid: 177747e0882bed6a7856011456582798, type: 3}
+  throwableUtilityPrefab: {fileID: 6010782263961690142, guid: e5177e5c8e117c16fab3bc273841713b, type: 3}
