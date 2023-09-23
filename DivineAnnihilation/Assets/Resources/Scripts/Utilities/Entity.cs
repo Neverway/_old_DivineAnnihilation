@@ -222,7 +222,8 @@ public class Entity : MonoBehaviour
                     if (currentController == playerController)
                     {
                         animator.Play("Knockout");
-                        audioSource.PlaySound(stats.sounds.die);
+                        FindObjectOfType<System_MusicManager>().SetSecondaryChannel(stats.sounds.die);
+                        FindObjectOfType<System_MusicManager>().CrossFadeTracks();
                         FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
                     }
                     else
@@ -252,7 +253,8 @@ public class Entity : MonoBehaviour
             if (currentController == playerController)
             {
                 animator.Play("Knockout");
-                audioSource.PlaySound(stats.sounds.die);
+                FindObjectOfType<System_MusicManager>().SetSecondaryChannel(stats.sounds.die);
+                FindObjectOfType<System_MusicManager>().CrossFadeTracks();
                 FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
             }
             else

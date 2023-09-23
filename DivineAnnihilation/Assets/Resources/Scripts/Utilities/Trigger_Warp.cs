@@ -40,13 +40,13 @@ public class Trigger_Warp : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-	    if (!other.CompareTag("Entity")) return;
+	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    other.gameObject.transform.parent.transform.position = exitPosition.position+exitOffset;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-	    if (!other.CompareTag("Entity")) return;
+	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    other.gameObject.transform.parent.transform.position = exitPosition.position+exitOffset;
     }
     

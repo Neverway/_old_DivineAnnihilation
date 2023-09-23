@@ -83,5 +83,27 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1527868422072351530}
   m_SourcePrefab: {fileID: 100100000, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+--- !u!1 &2695634554696722354 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+  m_PrefabInstance: {fileID: 5454571934486868770}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1527868422072351530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2695634554696722354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fa6fdc827bbf4d3af116464ad5894a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  disableAfterUse: 0
+  targetTrack: {fileID: 0}
