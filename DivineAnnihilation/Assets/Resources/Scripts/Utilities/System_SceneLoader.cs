@@ -56,6 +56,12 @@ public class System_SceneLoader : MonoBehaviour
 	    yield return new WaitForSeconds(minRequiredLoadTime);
 	    StartCoroutine(LoadAsyncOperation());
     }
+    
+    private IEnumerator ForceLoad(float loadDelay)
+    {
+	    yield return new WaitForSeconds(loadDelay);
+	    SceneManager.LoadScene(targetSceneID);
+    }
 
     private IEnumerator LoadAsyncOperation()
     {
@@ -83,6 +89,17 @@ public class System_SceneLoader : MonoBehaviour
 		    targetSceneID = "Error";
 	    }
 	    StartCoroutine(Load());
+    }
+    
+    public void ForceLoadScene(string _targetSceneID, float delay)
+    {
+	    targetSceneID = _targetSceneID;
+	    if (!DoesSceneExist(_targetSceneID))
+	    {
+		    Debug.LogWarning(_targetSceneID + " Is not a valid level! Loading fallback scene...");
+		    targetSceneID = "Error";
+	    }
+	    StartCoroutine(ForceLoad(delay));
     }
     
     [Tooltip("Load a scene using the network manager (Skips over the loading scene as well to avoid desync)")]

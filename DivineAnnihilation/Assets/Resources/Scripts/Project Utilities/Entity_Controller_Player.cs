@@ -8,6 +8,7 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [CreateAssetMenu(fileName="Entity_Controller_Player", menuName="Neverway/ScriptableObjects/Entity/Controller/Player")]
 public class Entity_Controller_Player : Entity_Controller

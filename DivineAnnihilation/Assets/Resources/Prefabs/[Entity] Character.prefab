@@ -146,6 +146,7 @@ MonoBehaviour:
   invulnerable: 0
   isGrounded: 0
   currentDoubleJumps: 0
+  playerController: {fileID: 11400000, guid: e0a2c84ec3f790d708f07795917072fc, type: 2}
 --- !u!114 &1295747076676182345
 MonoBehaviour:
   m_ObjectHideFlags: 0

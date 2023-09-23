@@ -49,6 +49,7 @@ public class Entity : MonoBehaviour
     private Rigidbody2D entityRigidbody2D;
     private Rigidbody entityRigidbody;
     private Animator animator;
+    [SerializeField] private Entity_Controller_Player playerController; // This is used to test to see if the current entity is controlled by a player
 
     
     //=-----------------=
@@ -213,7 +214,24 @@ public class Entity : MonoBehaviour
         switch (_value)
         {
             case < 0 when animator:
-                animator.Play("Hurt");
+                // Check if entity is dead
+                if (currentHealth <= 0)
+                {
+                    if (currentController == playerController)
+                    {
+                        animator.Play("Knockout");
+                        FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
+                    }
+                    else
+                    {
+                        animator.Play("Knockout");
+                        Destroy(gameObject, 1);
+                    }
+                }
+                else
+                {
+                    animator.Play("Hurt");
+                }
                 break;
             case > 0 when animator:
                 animator.Play("Heal");

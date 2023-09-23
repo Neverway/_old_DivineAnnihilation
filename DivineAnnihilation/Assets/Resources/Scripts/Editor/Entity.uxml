@@ -9,7 +9,7 @@
     <ui:Button text="Create New Stats" display-tooltip-when-elided="true" />
     <ui:VisualElement style="height: 5px; border-top-width: 2px; border-top-color: rgba(0, 0, 0, 0.3); margin-top: 5px;" />
     <uie:PropertyField binding-path="groundMask" label="Ground Mask" />
-    <ui:Foldout text="Debuging" name="Foldout" value="false">
+    <ui:Foldout text="Debuging" name="Foldout" value="false" focusable="false">
         <ui:FloatField label="Current Health" name="FloatField" readonly="true" binding-path="currentHealth" />
         <ui:FloatField label="Current Movement Speed" binding-path="currentMovementSpeed" readonly="true" />
         <ui:Vector2Field label="Movement Direction" binding-path="movementDirection" name="Vector2Field" />
@@ -18,5 +18,6 @@
         <ui:Toggle label="Invulnerable" name="Toggle" binding-path="invulnerable" />
         <ui:Toggle label="Grounded" name="Toggle" binding-path="isGrounded" />
         <ui:IntegerField label="Double Jumps" value="0" readonly="true" binding-path="currentDoubleJumps" />
+        <uie:ObjectField label="Player Controller" tooltip="This is the player controller type used to see if the current controller is controlled by a player" type="Entity_Controller_Player, Assembly-CSharp" binding-path="playerController" style="border-left-color: rgb(0, 153, 255); border-left-width: 5px;" />
     </ui:Foldout>
 </ui:UXML>
