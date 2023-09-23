@@ -76,7 +76,7 @@ public class Entity_Controller_Player : Entity_Controller
         {
             if (player2DActions.L1.WasPressedThisFrame())
                 entityInventory.CycleAction(-1);
-            else if (player2DActions.L2.WasPressedThisFrame())
+            else if (player2DActions.R1.WasPressedThisFrame())
                 entityInventory.CycleAction(1);
             if (player2DActions.Interact.WasPressedThisFrame())
                 entityInventory.UseItem();

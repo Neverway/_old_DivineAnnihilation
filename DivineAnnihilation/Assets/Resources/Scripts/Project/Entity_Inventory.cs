@@ -101,7 +101,7 @@ public class Entity_Inventory : MonoBehaviour
             // set the graphic,
             liveItem.transform.GetChild(1).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
             // set the damage team,
-            liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
+            //liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().teamGroups = entity.stats.teamGroups;
             // set the base damage,
             liveItem.transform.GetChild(0).GetComponent<Trigger_Damage>().damageAmount = itemWeapon.baseDamage;
             // set the damage type,

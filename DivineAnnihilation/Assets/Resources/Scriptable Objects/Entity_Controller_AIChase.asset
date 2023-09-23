@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetedEntityGroups:
   - Friendly
-  stoppingDistance: 1.5
+  stoppingDistance: 1.25
   awarenessDistance: 8
