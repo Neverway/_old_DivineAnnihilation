@@ -76,6 +76,10 @@ public class Entity_Controller_AI_Follow : Entity_Controller
         }
         else
         {
+            if (target)
+            {
+                entity.GetComponent<Entity_Inventory>().UseItem();
+            }
             movement = new Vector2(0, 0);
         }
 

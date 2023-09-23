@@ -26,6 +26,7 @@ public class Entity_Inventory : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
+    private bool currentlyUsingItem;
 
 
     //=-----------------=
@@ -42,6 +43,12 @@ public class Entity_Inventory : MonoBehaviour
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private IEnumerator UseDelay(float time)
+    {
+        currentlyUsingItem = true;
+        yield return new WaitForSeconds(time);
+        currentlyUsingItem = false;
+    }
 
 
     //=-----------------=
@@ -82,7 +89,7 @@ public class Entity_Inventory : MonoBehaviour
 
     public void UseItem()
     {
-        if (equippedItems[currentAction] == null) return;
+        if (equippedItems[currentAction] == null || currentlyUsingItem) return;
 
         var entity = gameObject.GetComponent<Entity>();
 
@@ -105,6 +112,7 @@ public class Entity_Inventory : MonoBehaviour
             liveItem.transform.GetChild(2).GetComponent<Trigger_Force>().removeEffectDelay = itemWeapon.removeForceDelay;
             // set the object's life time
             Destroy(liveItem, 0.5f);
+            StartCoroutine(UseDelay(0.75f));
         }
         
         // For a throwable item,
