@@ -58,7 +58,7 @@ public class Trigger_Music : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-	    if (!other.CompareTag("Entity")) return;
+	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
 	    if (!targetEnt || !musicManager) return;
@@ -67,7 +67,7 @@ public class Trigger_Music : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-	    if (!other.CompareTag("Entity")) return;
+	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
 	    if (!targetEnt || !musicManager) return;
@@ -76,7 +76,7 @@ public class Trigger_Music : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-	    if (!other.CompareTag("Entity")) return;
+	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
 	    if (!targetEnt || !musicManager) return;

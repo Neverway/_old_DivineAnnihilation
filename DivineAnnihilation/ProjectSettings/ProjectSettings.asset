@@ -133,7 +133,7 @@ PlayerSettings:
   vulkanEnableLateAcquireNextImage: 0
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
-  bundleVersion: PAV1.0.5
+  bundleVersion: PAV1.1.1
   preloadedAssets:
   - {fileID: 11400000, guid: 420cadfa014b166fc8439ddd1d12c2ce, type: 2}
   metroInputSource: 0
