@@ -49,6 +49,7 @@ public class Entity : MonoBehaviour
     private Rigidbody2D entityRigidbody2D;
     private Rigidbody entityRigidbody;
     private Animator animator;
+    private Audio_VarienceModulator audioSource;
     [SerializeField] private Entity_Controller_Player playerController; // This is used to test to see if the current entity is controlled by a player
 
     
@@ -91,6 +92,7 @@ public class Entity : MonoBehaviour
         entityRigidbody = GetComponent<Rigidbody>();
         entityRigidbody2D = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        audioSource = GetComponent<Audio_VarienceModulator>();
     }
     
     private void InitializeStats()
@@ -220,21 +222,25 @@ public class Entity : MonoBehaviour
                     if (currentController == playerController)
                     {
                         animator.Play("Knockout");
+                        audioSource.PlaySound(stats.sounds.die);
                         FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
                     }
                     else
                     {
                         animator.Play("Knockout");
+                        audioSource.PlaySound(stats.sounds.die);
                         Destroy(gameObject, 1);
                     }
                 }
                 else
                 {
                     animator.Play("Hurt");
+                    audioSource.PlaySound(stats.sounds.hurt);
                 }
                 break;
             case > 0 when animator:
                 animator.Play("Heal");
+                audioSource.PlaySound(stats.sounds.heal);
                 break;
         }
         // Modify the health value, then clamp the result to the health range
@@ -246,11 +252,13 @@ public class Entity : MonoBehaviour
             if (currentController == playerController)
             {
                 animator.Play("Knockout");
+                audioSource.PlaySound(stats.sounds.die);
                 FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
             }
             else
             {
                 animator.Play("Knockout");
+                audioSource.PlaySound(stats.sounds.die);
                 Destroy(gameObject, 1);
             }
         }

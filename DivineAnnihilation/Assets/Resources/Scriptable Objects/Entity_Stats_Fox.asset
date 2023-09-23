@@ -29,3 +29,8 @@ MonoBehaviour:
   fallRate: 32
   doubleJumpForce: 25
   doubleJumps: 0
+  sounds:
+    heal: {fileID: 8300000, guid: 5fd660c51eb444ccf82166b9ab8aaa98, type: 3}
+    hurt: {fileID: 8300000, guid: 2abe9bcb3484e3f35b03bf4a7cbfd951, type: 3}
+    step: {fileID: 0}
+    die: {fileID: 8300000, guid: 5cd00de725e0ffd64ab90dcfb5ce5a8d, type: 3}

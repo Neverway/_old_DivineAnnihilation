@@ -7,6 +7,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,6 +35,8 @@ public class Entity_Stats : ScriptableObject
     public float fallRate=32;
     public float doubleJumpForce=25;
     public int doubleJumps=0;
+    [Header("Sounds")] 
+    public Sounds sounds;
 
 
     //=-----------------=
@@ -49,6 +52,13 @@ public class Entity_Stats : ScriptableObject
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    [Serializable] public class Sounds
+    {
+        public AudioClip heal;
+        public AudioClip hurt;
+        public AudioClip step;
+        public AudioClip die;
+    }
 
 
     //=-----------------=
