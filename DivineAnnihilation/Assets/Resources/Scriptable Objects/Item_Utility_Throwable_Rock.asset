@@ -24,4 +24,4 @@ MonoBehaviour:
   speed: 25
   drag: 2
   hitObject: {fileID: 0}
-  lifetime: 3
+  lifetime: 1

@@ -214,7 +214,7 @@ public class Entity : MonoBehaviour
         switch (_value)
         {
             case < 0 when animator:
-                // Check if entity is dead
+                // Double-Check if entity is dead
                 if (currentHealth <= 0)
                 {
                     if (currentController == playerController)
@@ -240,6 +240,20 @@ public class Entity : MonoBehaviour
         // Modify the health value, then clamp the result to the health range
         currentHealth += _value;
         currentHealth = Mathf.Clamp(currentHealth, 0f, stats.maxHealth);
+        // Kill entity if their health reaches 0
+        if (currentHealth <= 0)
+        {
+            if (currentController == playerController)
+            {
+                animator.Play("Knockout");
+                FindObjectOfType<System_SceneLoader>().ForceLoadScene("Game Over", 1);
+            }
+            else
+            {
+                animator.Play("Knockout");
+                Destroy(gameObject, 1);
+            }
+        }
         StartCoroutine(nameof(DamageCooldown));
     }
     

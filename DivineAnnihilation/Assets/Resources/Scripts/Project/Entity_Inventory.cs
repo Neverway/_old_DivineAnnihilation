@@ -6,6 +6,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
@@ -135,7 +136,7 @@ public class Entity_Inventory : MonoBehaviour
         else if (equippedItems[currentAction] is Item_Utility_Throwable itemUtilityThrowable)
         {
             // spawn a generic bladed weapon,
-            var liveItem = Instantiate(throwableUtilityPrefab, this.transform.position, entity.GetFaceDirection(-90), this.transform);
+            var liveItem = Instantiate(throwableUtilityPrefab, this.transform.position, entity.GetFaceDirection(-90));
             // set the graphic,
             liveItem.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = equippedItems[currentAction].inventoryIcon;
             // set the damage team,
@@ -155,17 +156,10 @@ public class Entity_Inventory : MonoBehaviour
             // set the drag of the object
             liveItem.GetComponent<Rigidbody2D>().drag = itemUtilityThrowable.drag;
             // set the object's life time
-            Destroy(liveItem, itemUtilityThrowable.lifetime);
+            liveItem.GetComponent<Object_LiveThrowable>().throwable = equippedItems[currentAction] as Item_Utility_Throwable;
+            StartCoroutine(liveItem.GetComponent<Object_LiveThrowable>().ActivateSubAction(itemUtilityThrowable.lifetime));
             StartCoroutine(UseDelay(0.25f));
-}
-
-// For a throwable item,
-// spawn a target retical 
-// once key is released spawn generic projectile
-// set the team,
-// set the graphic,
-// set the base damage,
-// set the damage type,
-}
+        }
+    }
 }
 

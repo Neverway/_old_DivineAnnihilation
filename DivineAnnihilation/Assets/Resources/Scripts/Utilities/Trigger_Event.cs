@@ -35,7 +35,7 @@ public class Trigger_Event : MonoBehaviour
     // Reference Variables
     //=-----------------=
     private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
-    private readonly List<Entity> entitiesInTrigger = new List<Entity>();
+    public List<Entity> entitiesInTrigger = new List<Entity>();
 
 
     //=-----------------=

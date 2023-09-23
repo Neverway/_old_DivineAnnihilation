@@ -21,7 +21,7 @@ MonoBehaviour:
   forceStrength: {x: 0, y: 0}
   removeForceDelay: 0
   damageType: 
-  speed: 10
+  speed: 15
   drag: 2
-  hitObject: {fileID: 0}
-  lifetime: 5
+  hitObject: {fileID: 6010782263961690142, guid: b2c2bdf0594b924e4861c48d1448cb15, type: 3}
+  lifetime: 3
