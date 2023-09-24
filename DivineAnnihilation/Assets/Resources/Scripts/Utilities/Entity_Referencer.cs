@@ -7,6 +7,7 @@
 //=============================================================================
 
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -68,7 +69,10 @@ public class Entity_Referencer
     /// <returns>The list of entities that meet the specified criteria.</returns>
     public List<Entity> GetEntities(List<string> _withinGroups=null, float _withinDistance=0, Vector3? _fromPosition=default, bool _includeInactive=false)
     {
+        // Clear return value
         var targetEntities = new List<Entity>();
+        
+        // For every entity
         foreach (var entity in Entity.FindObjectsOfType<Entity>(_includeInactive))
         {
             if (_fromPosition == null) _fromPosition = entity.transform.position;
@@ -77,29 +81,40 @@ public class Entity_Referencer
             if (_withinDistance != 0 && Vector3.Distance(_fromPosition.Value, entity.transform.position) <= _withinDistance)
             {
                 // If using groups
-                if (_withinDistance == 0 && _withinGroups != null)
+                if (_withinGroups != null)
                 {
-                    foreach (var group in _withinGroups)
-                    {
-                        if (!targetEntities.Contains(entity)) targetEntities.Add(entity);
-                    }
+                    if (!targetEntities.Contains(entity) && _withinGroups.Intersect(entity.stats.teamGroups).Any()) targetEntities.Add(entity);
                 }
 
                 // If not using groups
-                if (!targetEntities.Contains(entity)) targetEntities.Add(entity);
+                else if (!targetEntities.Contains(entity)) targetEntities.Add(entity);
             }
 
             // If not using range & using groups
-            if (_withinDistance == 0 && _withinGroups != null)
+            else if (_withinDistance == 0 && _withinGroups != null)
             {
-                foreach (var group in _withinGroups)
-                {
-                    if (!targetEntities.Contains(entity)) targetEntities.Add(entity);
-                }
+                if (!targetEntities.Contains(entity) && _withinGroups.Intersect(entity.stats.teamGroups).Any()) targetEntities.Add(entity);
             }
         }
 
         return targetEntities;
+    }
+    
+    public Entity FindClosestEntity(Entity _entity, List<Entity> _inRangeEntities)
+    {
+        Entity closestEntity = null;
+        float closestDistance = float.MaxValue;
+        foreach (var targetEntity in _inRangeEntities)
+        {
+            if (targetEntity == _entity) continue;
+            float distanceToEntity = Vector3.Distance(_entity.transform.position, targetEntity.transform.position);
+            if (distanceToEntity < closestDistance)
+            {
+                closestEntity = targetEntity;
+                closestDistance = distanceToEntity;
+            }
+        }
+        return closestEntity;
     }
 
 }

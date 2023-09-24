@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bdb60c40fcedf462a970b9a1c9cca2ff, type: 3}
-  m_Name: Entity_Controller_AIChase
+  m_Name: Entity_Controller_AI_BasicChaser
   m_EditorClassIdentifier: 
-  targetedEntityGroups:
+  teamGroups:
+  - Enemy
+  enemyTeamGroups:
   - Friendly
   stoppingDistance: 1.25
   awarenessDistance: 8
