@@ -42,9 +42,9 @@ public class Object_LiveThrowable : MonoBehaviour
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    public IEnumerator ActivateEntityTriggeredExplosions()
+    private IEnumerator ActivateEntityTriggeredExplosions()
     {
-        yield return new WaitForSeconds(0.15f);
+        yield return new WaitForSeconds(0.05f);
         explodesWhenTouchingEntity = true;
     }
 
@@ -52,8 +52,7 @@ public class Object_LiveThrowable : MonoBehaviour
     {
         if (!throwable.hitObject)
         {
-            print("No hit");
-            Destroy(gameObject, throwable.lifetime);
+            Destroy(gameObject,0.1f); // wait a small fraction of a second so that the damage trigger hits the target before being destroyed
         }
         else
         {
@@ -77,7 +76,6 @@ public class Object_LiveThrowable : MonoBehaviour
     public void EntityContactExplode()
     {
         if (!explodesWhenTouchingEntity) return;
-        print("LKAM");
         StopAllCoroutines();
         Explode();
     }
