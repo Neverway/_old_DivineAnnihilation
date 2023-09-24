@@ -201,14 +201,14 @@ public class Menu_Inventory : MonoBehaviour
                 Item_Utility_Consumable consumable = targetEntityInventory.items[selectedItemSlot] as Item_Utility_Consumable;
                 description[0].textLine = consumable.effect switch
                 {
-                    "health" => $"<color=orange>{consumable.amount}  HP | <color=white>{consumable.description}",
-                    "speed" => $"<color=orange>{consumable.amount}  SPD | <color=white>{consumable.description}",
+                    "health" => $"<color=green>{consumable.amount}  HP | <color=white>{consumable.description}",
+                    "speed" => $"<color=blue>{consumable.amount}  SPD | <color=white>{consumable.description}",
                     _ => $"<color=orange>{consumable.amount}  ??? | <color=white>{consumable.description}"
                 };
                 break;
             case Item_Utility_Throwable _:
                 Item_Utility_Throwable throwable = targetEntityInventory.items[selectedItemSlot] as Item_Utility_Throwable;
-                description[0].textLine = $"<color=red>{throwable.speed} SPD | <color=red>{throwable.lifetime} TIME | <color=white>{throwable.description}";
+                description[0].textLine = $"<color=blue>{throwable.speed} SPD | <color=green>{throwable.lifetime} TIME | <color=white>{throwable.description}";
                 break;
             default:
                 description[0].textLine = targetEntityInventory.items[selectedItemSlot].description;

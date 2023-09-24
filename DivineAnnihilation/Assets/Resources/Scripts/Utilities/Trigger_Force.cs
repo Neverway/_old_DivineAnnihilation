@@ -42,8 +42,8 @@ public class Trigger_Force : MonoBehaviour
     {
 	    foreach (var entity in entitiesInTrigger)
 	    {
-		    entity.GetComponent<Rigidbody2D>().AddForce(transform.right*forceStrength.x, ForceMode2D.Force);
-		    entity.GetComponent<Rigidbody2D>().AddForce(transform.up*forceStrength.y, ForceMode2D.Force);
+		    if (entity) entity.GetComponent<Rigidbody2D>().AddForce(transform.right*forceStrength.x, ForceMode2D.Force);
+		    if (entity) entity.GetComponent<Rigidbody2D>().AddForce(transform.up*forceStrength.y, ForceMode2D.Force);
 	    }
     }
 
