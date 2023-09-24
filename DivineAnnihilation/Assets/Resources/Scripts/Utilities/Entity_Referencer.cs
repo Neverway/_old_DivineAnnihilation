@@ -116,6 +116,44 @@ public class Entity_Referencer
         }
         return closestEntity;
     }
+    
+    public Entity GetNextMemberInParty(List<string> _withinGroups, Entity _requestingEntity)
+    {
+        // Clear return value
+        Entity targetEntity = null;
+        // Clear party value
+        List<Entity> partyMembers = new List<Entity>();
+        var closestValue=-404;
+        
+        // For every entity
+        foreach (var entity in Entity.FindObjectsOfType<Entity>(false))
+        {
+            // If in group
+            if (!partyMembers.Contains(entity) && _withinGroups.Intersect(entity.stats.teamGroups).Any())
+            {
+                partyMembers.Add(entity);
+            }
+        }
+
+        // For every party member
+        foreach (var entity in partyMembers)
+        {
+            if (entity.stats.partyPriority >= _requestingEntity.stats.partyPriority && entity != _requestingEntity)
+            {                
+                // Ignore priority for first check (first check is true when closest value is set to it's default of -404) there is no significance to that number other than that it will never be used normally
+                if (closestValue == -404) closestValue = entity.stats.partyPriority;
+                
+                
+                if (entity.stats.partyPriority <= closestValue)
+                {
+                    closestValue = entity.stats.partyPriority;
+                    targetEntity = entity;
+                }
+            }
+        }
+
+        return targetEntity;
+    }
 
 }
 

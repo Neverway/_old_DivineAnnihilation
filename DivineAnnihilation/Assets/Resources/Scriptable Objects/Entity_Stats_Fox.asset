@@ -20,6 +20,7 @@ MonoBehaviour:
   invulnerabilityDuration: 1
   teamGroups:
   - Friendly
+  partyPriority: 99
   groundDrag: 6
   airDrag: 2
   aerialControlMultiplier: 0.6

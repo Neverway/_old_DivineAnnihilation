@@ -49,7 +49,7 @@ public class Entity_Controller_AI_BasicChaser : Entity_Controller
     
     public override void Think(Entity entity)
     {
-        // Find nearby enemies
+        // Find nearby enemies in range
         var inRangeEntities = entityReferencer.GetEntities(
             _withinGroups:enemyTeamGroups, 
             _withinDistance:awarenessDistance, 
