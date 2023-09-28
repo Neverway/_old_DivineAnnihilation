@@ -75,17 +75,14 @@ public class Entity_Inventory : MonoBehaviour
         if ((currentAction + direction) > 2)
         {
             currentAction = 0;
-            print("1");
         }
         else if ((currentAction + direction) < 0)
         {
             currentAction = 2;
-            print("2");
         }
         else
         {
             currentAction += direction;
-            print("3");
         }
     }
 

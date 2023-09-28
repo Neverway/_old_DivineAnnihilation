@@ -22,6 +22,7 @@ public class Object_LiveThrowable : MonoBehaviour
     // Private Variables
     //=-----------------=
     private bool explodesWhenTouchingEntity;
+    private bool alreadyExploded; // This is a failsafe to keep the object from exploding twice (which seems to happen if an entity contact-explodes the object before it's lifetime expires)
     
     
     //=-----------------=
@@ -50,6 +51,8 @@ public class Object_LiveThrowable : MonoBehaviour
 
     private void Explode()
     {
+        if (alreadyExploded) return;
+        alreadyExploded = true;
         if (!throwable.hitObject)
         {
             Destroy(gameObject,0.1f); // wait a small fraction of a second so that the damage trigger hits the target before being destroyed
@@ -70,7 +73,7 @@ public class Object_LiveThrowable : MonoBehaviour
     public IEnumerator ActivateSubAction(float time)
     {
         yield return new WaitForSeconds(time);
-        Explode();
+        Explode(); // This is called, but the object is destroyed
     }
 
     public void EntityContactExplode()

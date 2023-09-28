@@ -61,10 +61,8 @@ public class Trigger_Force : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity")) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if(entitiesInTrigger.Contains(targetEnt))
-	    {
-		    StartCoroutine(RemoveEntity(targetEnt));
-	    }
+	    if (!entitiesInTrigger.Contains(targetEnt)) return;
+	    if (gameObject.activeInHierarchy) StartCoroutine(RemoveEntity(targetEnt));
     }
 
     //=-----------------=

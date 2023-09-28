@@ -67,7 +67,6 @@ public class Menu_Inventory : MonoBehaviour
         if (!menuManager) return;
         if (action.Action2.WasPressedThisFrame())
         {
-            print("test");
             if (!menuIsOpen && !menuManager.menuOpen)
             {
                 menu.OpenMenu();

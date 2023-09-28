@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: b268cab24b763e692ba467471d7bbeba, type: 3}
+    - target: {fileID: 7457222792638931591, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8544434352269876852, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -141,8 +145,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4ea665601d991e4a8551c38a9c74bb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentController: {fileID: 11400000, guid: e0a2c84ec3f790d708f07795917072fc, type: 2}
-  fallbackController: {fileID: 11400000, guid: ed7b3e86cde46cdc996f2358746e4a25, type: 2}
+  currentController: {fileID: 0}
+  fallbackController: {fileID: 11400000, guid: 26f1dea760718506cb2bc6d9b8a07365, type: 2}
   stats: {fileID: 11400000, guid: 0973f192a65cb1765ba778bffae4cbec, type: 2}
   movementMultiplier: 1
   groundMask:

@@ -60,7 +60,6 @@ public class UI_Menu : MonoBehaviour
 	    if (initialInputDelay) return;
 	    if (action.Apply.WasPressedThisFrame())
 	    {
-		    print("apply");
 		    OnMenuApply.Invoke();
 	    }
 	    if (action.Close.WasPressedThisFrame() && !disableCloseMenuAction) { CloseMenu(); }

@@ -60,14 +60,15 @@ public class Entity : MonoBehaviour
     {
         GetReferences();
         VerifyCurrentController();
-        currentController.EntityAwake(this);
+        if (currentController) currentController.EntityAwake(this);
         InitializeStats();
     }
     
     private void Update()
     {
         VerifyCurrentController();
-        if (!paused) currentController.Think(this);
+        if (paused) return;
+        if (currentController) currentController.Think(this);
     }
     
     private void FixedUpdate()
