@@ -127,6 +127,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3839776479881876944, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6328661815184367648}
+    - targetCorrespondingSourceObject: {fileID: 3839776479881876944, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8395146253362273639}
   m_SourcePrefab: {fileID: 100100000, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
 --- !u!1 &4544828907586055347 stripped
 GameObject:
@@ -316,3 +319,16 @@ MonoBehaviour:
   pitchVariance: {x: 0.5, y: 1.3}
   delayedPlayOnAwake: 0
   playOnAwakeDelay: 0
+--- !u!114 &8395146253362273639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4544828907586055347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364a48b693c0344dcabaf21288f87750, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uniqueID: 0

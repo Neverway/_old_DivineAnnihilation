@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class System_SaveManager : MonoBehaviour
@@ -82,6 +83,24 @@ public class System_SaveManager : MonoBehaviour
 
         return null;
     }
+
+    private SceneEntityData GetDataEntityInSceneData(SceneLevelData sceneData, int targetID)
+    {
+        if (sceneData == null || sceneData.entityData == null)
+        {
+            return null;
+        }
+
+        foreach (var savedEntity in sceneData.entityData)
+        {
+            if (savedEntity.uniqueID == targetID)
+            {
+                return savedEntity;
+            }
+        }
+
+        return null;
+    }
     
     /*******************************************/
     /****** Saving - Writing data to file ******/
@@ -102,6 +121,7 @@ public class System_SaveManager : MonoBehaviour
 
         // Update the existing scene data
         WriteFlagData(existingSceneData);
+        WriteEntityData(existingSceneData);
     }
 
     private void WriteFlagData(SceneLevelData sceneData)
@@ -112,7 +132,7 @@ public class System_SaveManager : MonoBehaviour
             sceneData.flagData = new List<SceneFlagData>();
         }
 
-        foreach (var dataFlagTrigger in FindObjectsOfType<Trigger_DataFlag>())
+        foreach (var dataFlagTrigger in FindObjectsOfType<SaveData_Flag>())
         {
             // If the flag is already in the scene data, overwrite the value
             SceneFlagData flagData = GetDataFlagInSceneData(sceneData, dataFlagTrigger.uniqueID);
@@ -129,6 +149,45 @@ public class System_SaveManager : MonoBehaviour
                 newFlag.purpose = dataFlagTrigger.purpose;
                 newFlag.intDataFlag = dataFlagTrigger.intDataFlag;
                 sceneData.flagData.Add(newFlag);
+            }
+        }
+    }
+    
+    private void WriteEntityData(SceneLevelData sceneData)
+    {
+        if (sceneData.entityData == null)
+        {
+            Debug.Log("No entity data was found for the current scene, creating new entity data...");
+            sceneData.entityData = new List<SceneEntityData>();
+        }
+        
+        foreach (var dataEntityTrigger in FindObjectsOfType<SaveData_Entity>())
+        {
+            // If the entity is already in the scene data, overwrite the value
+            SceneEntityData entityData = GetDataEntityInSceneData(sceneData, dataEntityTrigger.uniqueID);
+            if (entityData != null)
+            {
+                entityData.characterName = dataEntityTrigger.GetComponent<Entity>().stats.characterName;
+                entityData.position = dataEntityTrigger.transform.position;
+                entityData.currentHealth = dataEntityTrigger.GetComponent<Entity>().currentHealth;
+                entityData.currentController = dataEntityTrigger.GetComponent<Entity>().currentController;
+                entityData.currentAction = dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction;
+                entityData.items = dataEntityTrigger.GetComponent<Entity_Inventory>().items;
+                entityData.equippedItems = dataEntityTrigger.GetComponent<Entity_Inventory>().equippedItems;
+            }
+            // Else write the data and add it to the scene data
+            else
+            {
+                var newEntity = new SceneEntityData();
+                newEntity.uniqueID = dataEntityTrigger.uniqueID;
+                newEntity.characterName = dataEntityTrigger.GetComponent<Entity>().stats.characterName;
+                newEntity.position = dataEntityTrigger.transform.position;
+                newEntity.currentHealth = dataEntityTrigger.GetComponent<Entity>().currentHealth;
+                newEntity.currentController = dataEntityTrigger.GetComponent<Entity>().currentController;
+                newEntity.currentAction = dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction;
+                newEntity.items = dataEntityTrigger.GetComponent<Entity_Inventory>().items;
+                newEntity.equippedItems = dataEntityTrigger.GetComponent<Entity_Inventory>().equippedItems;
+                sceneData.entityData.Add(newEntity);
             }
         }
     }
@@ -164,6 +223,7 @@ public class System_SaveManager : MonoBehaviour
     private void OnSceneFinishedLoaded() 
     {
         LoadFlagData();
+        LoadEntityData();
     }
 
     private void LoadFlagData()
@@ -177,7 +237,7 @@ public class System_SaveManager : MonoBehaviour
             return;
         }
 
-        foreach (var dataFlagTrigger in FindObjectsOfType<Trigger_DataFlag>())
+        foreach (var dataFlagTrigger in FindObjectsOfType<SaveData_Flag>())
         {
             SceneFlagData flagData = GetDataFlagInSceneData(sceneData, dataFlagTrigger.uniqueID);
 
@@ -193,6 +253,45 @@ public class System_SaveManager : MonoBehaviour
                 Debug.LogWarning($"Unable to locate flag {dataFlagTrigger.uniqueID} " +
                                  $"in the save file's scene data! " +
                                  $"If this data flag was created during testing, you can ignore this warning.");
+            }
+        }
+    }
+
+    private void LoadEntityData()
+    {
+        Debug.Log("Loading entity data...");
+        SceneLevelData sceneData = GetCurrentSceneData();
+
+        if (sceneData == null)
+        {
+            Debug.Log("Scene data not present, skipping...");
+            return;
+        }
+
+        foreach (var dataEntityTrigger in FindObjectsOfType<SaveData_Entity>())
+        {
+            SceneEntityData entityData = GetDataEntityInSceneData(sceneData, dataEntityTrigger.uniqueID);
+
+            if (entityData != null)
+            {
+                dataEntityTrigger.transform.position = entityData.position;
+                dataEntityTrigger.GetComponent<Entity>().currentHealth = entityData.currentHealth;
+                dataEntityTrigger.GetComponent<Entity>().currentController = entityData.currentController;
+                dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction = entityData.currentAction;
+                dataEntityTrigger.GetComponent<Entity_Inventory>().items = entityData.items;
+                dataEntityTrigger.GetComponent<Entity_Inventory>().equippedItems = entityData.equippedItems;
+                if (entityData.currentHealth <= 0)
+                {
+                    Debug.Log($"{entityData.characterName} {entityData.uniqueID} is dead! Destroying entity...");
+                    Destroy(dataEntityTrigger.GameObject());
+                }
+                Debug.Log($"Loaded and executed entity {dataEntityTrigger.uniqueID}");
+            }
+            else
+            {
+                Debug.LogWarning($"Unable to locate entity {dataEntityTrigger.uniqueID} " +
+                                 $"in the save file's scene data! " +
+                                 $"If this data entity was created during testing, you can ignore this warning.");
             }
         }
     }

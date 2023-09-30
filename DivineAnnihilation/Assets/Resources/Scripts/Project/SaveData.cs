@@ -16,8 +16,6 @@ using UnityEngine;
 public class SaveGameData
 {
     public string lastScene;
-    public EntityData playerData;
-    public List<EntityData> partyData;
     public List<SceneLevelData> sceneLevelData;
 }
 
@@ -26,6 +24,7 @@ public class SceneLevelData
 {
     public string sceneID;
     public List<SceneFlagData> flagData;
+    public List<SceneEntityData> entityData;
 }
 
 [Serializable]
@@ -37,11 +36,13 @@ public class SceneFlagData
 }
 
 [Serializable]
-public class EntityData
+public class SceneEntityData
 {
     public int uniqueID;
+    public string characterName;
     public Vector2 position;
     public float currentHealth;
+    public Entity_Controller currentController;
     [Range(0,2)] public int currentAction = 1;
     public List<Item> items = new List<Item>(10);
     public List<Item> equippedItems = new List<Item>(4);

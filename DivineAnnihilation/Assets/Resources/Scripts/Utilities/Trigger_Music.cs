@@ -18,6 +18,7 @@ public class Trigger_Music : MonoBehaviour
     // Public Variables
     //=-----------------=
     [SerializeField] private bool disableAfterUse;
+    [SerializeField] private bool activateOnSceneStart;
 
 
     //=-----------------=
@@ -30,7 +31,7 @@ public class Trigger_Music : MonoBehaviour
     //=-----------------=
     // Reference Variables
     //=-----------------=
-    private System_MusicManager musicManager;
+    [SerializeField] private System_MusicManager musicManager;
     private readonly Entity_Referencer entityReferencer = new Entity_Referencer();
     [SerializeField] public AudioClip targetTrack;
 
@@ -38,19 +39,17 @@ public class Trigger_Music : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    private void Awake()
+    private void Start()
     {
 	    musicManager = FindObjectOfType<System_MusicManager>();
+	    if (activateOnSceneStart) ActivateMusicTrigger();
     }
 
     private void Update()
     {
 	    if (inTrigger && !activated && musicManager)
 	    {
-		    musicManager.SetSecondaryChannel(targetTrack);
-		    musicManager.CrossFadeTracks();
-		    if (disableAfterUse) Destroy(gameObject, 0.2f);
-		    activated = true;
+		    ActivateMusicTrigger();
 	    }
 
 	    if (!inTrigger) activated = false;
@@ -60,8 +59,7 @@ public class Trigger_Music : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
-	    if (!targetEnt || !musicManager) return;
+	    if (!targetEnt) return;
 	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = true;
     }
 
@@ -69,8 +67,7 @@ public class Trigger_Music : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
-	    if (!targetEnt || !musicManager) return;
+	    if (!targetEnt) return;
 	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = true;
     }
 
@@ -78,14 +75,22 @@ public class Trigger_Music : MonoBehaviour
     {
 	    if (!other.CompareTag("Entity") ||  other.name == "[Trigger] Hurtbox") return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
-	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
-	    if (!targetEnt || !musicManager) return;
+	    if (!targetEnt) return;
 	    if (targetEnt == entityReferencer.GetPlayerEntity()) inTrigger = false;
     }
 
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private IEnumerator ActivateMusicTrigger()
+    {
+	    yield return new WaitForSeconds(1f);
+	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
+	    musicManager.SetSecondaryChannel(targetTrack);
+	    musicManager.CrossFadeTracks();
+	    if (disableAfterUse) Destroy(gameObject, 0.2f);
+	    activated = true;
+    }
 
 
     //=-----------------=

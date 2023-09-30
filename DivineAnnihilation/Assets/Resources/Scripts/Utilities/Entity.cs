@@ -209,6 +209,11 @@ public class Entity : MonoBehaviour
     {
         currentMovementSpeed = _isSprinting ? stats.runSpeed : stats.walkSpeed;
     }
+
+    public void SetCurrentController(Entity_Controller _entityController)
+    {
+        currentController = _entityController;
+    }
     
     public void AddHealth(float _value)
     {

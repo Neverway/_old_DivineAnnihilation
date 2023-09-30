@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Entity_Stats_PurpleCat
   m_EditorClassIdentifier: 
   characterName: Purple Cat
-  animationController: {fileID: 0}
+  animationController: {fileID: 9100000, guid: a92fc611afbb5ad32ba6db4de0219094, type: 2}
   walkSpeed: 2
   runSpeed: 4
   maxHealth: 100
   invulnerabilityDuration: 1
   teamGroups:
   - Enemy
+  partyPriority: 0
   groundDrag: 6
   airDrag: 2
   aerialControlMultiplier: 0.6
