@@ -7,6 +7,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -19,8 +20,9 @@ public class System_SceneLoader : MonoBehaviour
     // Public Variables
     //=-----------------=
     [SerializeField] private float delayBeforeSceneChange = 0.25f;
-    [SerializeField] private float minRequiredLoadTime = 2f;
+    [SerializeField] private float minRequiredLoadTime = 1f;
     [SerializeField] private string loadingScreenSceneID = "Loading";
+    public static event Action SceneLoaded;
 
 
     //=-----------------=
@@ -73,6 +75,11 @@ public class System_SceneLoader : MonoBehaviour
 		    // Set loading bar to reflect async progress
 		    if (loadingBar) loadingBar.fillAmount = targetLevel.progress;
 		    yield return new WaitForEndOfFrame();
+	    }
+	    // Scene has finished loading, trigger the SceneLoaded event
+	    if (SceneLoaded != null)
+	    {
+		    SceneLoaded.Invoke();
 	    }
     }
     

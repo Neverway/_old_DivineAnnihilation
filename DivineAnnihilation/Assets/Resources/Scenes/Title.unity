@@ -11767,6 +11767,7 @@ GameObject:
   - component: {fileID: 1331581155}
   - component: {fileID: 1331581157}
   - component: {fileID: 1331581158}
+  - component: {fileID: 1331581159}
   m_Layer: 5
   m_Name: '[Title]'
   m_TagString: Untagged
@@ -11912,6 +11913,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   titleMusic: {fileID: 8300000, guid: 8c643696748fcd84c95ec911a4e98e65, type: 3}
+--- !u!114 &1331581159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331581153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8598d41bd955cec09a4cece28fc3c6e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1332110779
 GameObject:
   m_ObjectHideFlags: 0
@@ -13464,10 +13477,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1331581158}
-        m_TargetAssemblyTypeName: Menu_Title, Assembly-CSharp
-        m_MethodName: StartGame
-        m_Mode: 5
+      - m_Target: {fileID: 1331581159}
+        m_TargetAssemblyTypeName: Trigger_Save, Assembly-CSharp
+        m_MethodName: LoadFile
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 5919710238217702532}
   - component: {fileID: 5059316686172032853}
   - component: {fileID: 8640085767805850131}
+  - component: {fileID: 8950712203193724994}
   m_Layer: 3
   m_Name: System Manager
   m_TagString: Untagged
@@ -655,3 +656,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8950712203193724994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3017608758143960806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82159789f8ab3e609bf9ed3e2ba6490e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultData:
+    lastScene: ow_c1s1_howelfen
+    sceneLevelData: []
+  currentGameData:
+    lastScene: 
+    sceneLevelData: []

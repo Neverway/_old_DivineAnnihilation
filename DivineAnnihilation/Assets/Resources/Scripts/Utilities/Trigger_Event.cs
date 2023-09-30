@@ -16,8 +16,7 @@ public class Trigger_Event : MonoBehaviour
     // Public Variables
     //=-----------------=
     public bool activated;
-    [Header("0 = Any entity, 1 = Only local player")]
-    [Range(0,1)]public int targetType;
+    public bool detectsPlayersOnly;
     [Tooltip("Invoked when an entity has entered the trigger")]
     public UnityEvent OnTriggered;
     [Tooltip("Invoked when an entity has left the trigger")]
@@ -51,7 +50,7 @@ public class Trigger_Event : MonoBehaviour
 	    if (!other.CompareTag("Entity") || activated) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!targetEnt) return;
-	    if (targetType != 0 && (targetType != 1 || targetEnt != entityReferencer.GetPlayerEntity())) return;
+	    if (detectsPlayersOnly && (!detectsPlayersOnly || targetEnt != entityReferencer.GetPlayerEntity())) return;
 	    if (!entitiesInTrigger.Contains(targetEnt)) entitiesInTrigger.Add(targetEnt);
 	    Interact();
     }
@@ -61,7 +60,7 @@ public class Trigger_Event : MonoBehaviour
 	    if (!other.CompareTag("Entity") || !activated) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!targetEnt) return;
-	    if (targetType != 0 && (targetType != 1 || targetEnt != entityReferencer.GetPlayerEntity())) return;
+	    if (detectsPlayersOnly && (!detectsPlayersOnly || targetEnt != entityReferencer.GetPlayerEntity())) return;
 	    if (!entitiesInTrigger.Contains(targetEnt)) return;
 	    OnExited.Invoke();
 	    entitiesInTrigger.Remove(targetEnt);
@@ -72,7 +71,7 @@ public class Trigger_Event : MonoBehaviour
 	    if (!other.CompareTag("Entity") || activated) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!targetEnt) return;
-	    if (targetType != 0 && (targetType != 1 || targetEnt != entityReferencer.GetPlayerEntity())) return;
+	    if (detectsPlayersOnly && (!detectsPlayersOnly || targetEnt != entityReferencer.GetPlayerEntity())) return;
 	    if (!entitiesInTrigger.Contains(targetEnt)) entitiesInTrigger.Add(targetEnt);
 	    Interact();
     }
@@ -82,7 +81,7 @@ public class Trigger_Event : MonoBehaviour
 	    if (!other.CompareTag("Entity") || !activated) return;
 	    var targetEnt = other.gameObject.transform.parent.GetComponent<Entity>();
 	    if (!targetEnt) return;
-	    if (targetType != 0 && (targetType != 1 || targetEnt != entityReferencer.GetPlayerEntity())) return;
+	    if (detectsPlayersOnly && (!detectsPlayersOnly || targetEnt != entityReferencer.GetPlayerEntity())) return;
 	    if (!entitiesInTrigger.Contains(targetEnt)) return;
 	    OnExited.Invoke();
 	    entitiesInTrigger.Remove(targetEnt);

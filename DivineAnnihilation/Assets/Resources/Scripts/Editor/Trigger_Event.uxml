@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
     <ui:Label tabindex="-1" text="Target Filters" display-tooltip-when-elided="true" style="-unity-font-style: bold; font-size: 20px;" />
-    <ui:DropdownField label="Target Type" index="0" choices="Any Entity, Only Local Player" binding-path="targetType" />
+    <ui:Toggle label="Detects players only" name="Toggle" binding-path="detectsPlayersOnly" />
     <ui:VisualElement style="height: 5px; border-top-width: 4px; border-top-color: rgba(0, 0, 0, 0); margin-top: 5px;" />
     <ui:Label tabindex="-1" text="Events" display-tooltip-when-elided="true" style="-unity-font-style: bold; font-size: 20px;" />
     <uie:PropertyField label="OnTriggered" binding-path="OnTriggered" name="PropertyField" style="height: auto; color: rgb(0, 153, 255);" />
