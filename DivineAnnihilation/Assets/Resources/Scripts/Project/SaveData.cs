@@ -42,6 +42,7 @@ public class SceneEntityData
     public string characterName;
     public Vector2 position;
     public float currentHealth;
+    public int currentGold;
     public Entity_Controller currentController;
     [Range(0,2)] public int currentAction = 1;
     public List<Item> items = new List<Item>(10);

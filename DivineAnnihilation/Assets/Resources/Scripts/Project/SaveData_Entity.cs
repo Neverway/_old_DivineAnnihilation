@@ -6,6 +6,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -33,11 +34,18 @@ public class SaveData_Entity : MonoBehaviour
     //=-----------------=
     // Mono Functions
     //=-----------------=
-    
-    
+
+
     //=-----------------=
     // Internal Functions
     //=-----------------=
+    private void OnEnable()    { GetComponent<Entity>().EntityDeath += OnEntityDeath; }
+    private void OnDisable() { GetComponent<Entity>().EntityDeath -= OnEntityDeath; }
+    
+    private void OnEntityDeath()
+    {
+        FindObjectOfType<System_SaveManager>().ReportEntityDeath(uniqueID);
+    }
     
     
     //=-----------------=

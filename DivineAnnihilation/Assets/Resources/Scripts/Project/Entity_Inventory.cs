@@ -22,6 +22,7 @@ public class Entity_Inventory : MonoBehaviour
     [Range(0,2)] public int currentAction = 1;
     public List<Item> items = new List<Item>(10);
     public List<Item> equippedItems = new List<Item>(4);
+    public List<GameObject> drops;
 
 
     //=-----------------=
@@ -50,6 +51,18 @@ public class Entity_Inventory : MonoBehaviour
         currentlyUsingItem = true;
         yield return new WaitForSeconds(time);
         currentlyUsingItem = false;
+    }
+    
+    private void OnEnable()    { GetComponent<Entity>().EntityDeath += OnEntityDeath; }
+    private void OnDisable() { GetComponent<Entity>().EntityDeath -= OnEntityDeath; }
+    
+    private void OnEntityDeath()
+    {
+        if (drops == null) return;
+        foreach (var _drop in drops)
+        {
+            Instantiate(_drop, gameObject.transform.position, gameObject.transform.rotation, null);
+        }
     }
 
 
@@ -122,6 +135,7 @@ public class Entity_Inventory : MonoBehaviour
             {
                 case "health":
                     entity.AddHealth(itemUtilityConsumable.amount);
+                    equippedItems[currentAction] = null;
                     break;
                 default:
                     break;
@@ -156,6 +170,7 @@ public class Entity_Inventory : MonoBehaviour
             liveItem.GetComponent<Object_LiveThrowable>().throwable = equippedItems[currentAction] as Item_Utility_Throwable;
             StartCoroutine(liveItem.GetComponent<Object_LiveThrowable>().ActivateSubAction(itemUtilityThrowable.lifetime));
             StartCoroutine(UseDelay(0.25f));
+            equippedItems[currentAction] = null;
         }
     }
 }

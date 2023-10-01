@@ -40,7 +40,7 @@ public class UI_Menu : MonoBehaviour
     [SerializeField] private UnityEvent OnMenuOpen;
     [SerializeField] private UnityEvent OnMenuClose;
     [SerializeField] private GameObject targetMenuContainer;
-    [SerializeField] private GameObject selectedButtonWhenOpened;
+    public GameObject selectedButtonWhenOpened;
     private Input_Actions.MenuActions action;
     private System_MenuManager menuManager;
 

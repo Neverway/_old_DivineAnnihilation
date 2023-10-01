@@ -170,6 +170,7 @@ public class System_SaveManager : MonoBehaviour
                 entityData.characterName = dataEntityTrigger.GetComponent<Entity>().stats.characterName;
                 entityData.position = dataEntityTrigger.transform.position;
                 entityData.currentHealth = dataEntityTrigger.GetComponent<Entity>().currentHealth;
+                entityData.currentGold = dataEntityTrigger.GetComponent<Entity>().currentGold;
                 entityData.currentController = dataEntityTrigger.GetComponent<Entity>().currentController;
                 entityData.currentAction = dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction;
                 entityData.items = dataEntityTrigger.GetComponent<Entity_Inventory>().items;
@@ -183,6 +184,7 @@ public class System_SaveManager : MonoBehaviour
                 newEntity.characterName = dataEntityTrigger.GetComponent<Entity>().stats.characterName;
                 newEntity.position = dataEntityTrigger.transform.position;
                 newEntity.currentHealth = dataEntityTrigger.GetComponent<Entity>().currentHealth;
+                newEntity.currentGold = dataEntityTrigger.GetComponent<Entity>().currentGold;
                 newEntity.currentController = dataEntityTrigger.GetComponent<Entity>().currentController;
                 newEntity.currentAction = dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction;
                 newEntity.items = dataEntityTrigger.GetComponent<Entity_Inventory>().items;
@@ -276,6 +278,7 @@ public class System_SaveManager : MonoBehaviour
             {
                 dataEntityTrigger.transform.position = entityData.position;
                 dataEntityTrigger.GetComponent<Entity>().currentHealth = entityData.currentHealth;
+                dataEntityTrigger.GetComponent<Entity>().currentGold = entityData.currentGold;
                 dataEntityTrigger.GetComponent<Entity>().currentController = entityData.currentController;
                 dataEntityTrigger.GetComponent<Entity_Inventory>().currentAction = entityData.currentAction;
                 dataEntityTrigger.GetComponent<Entity_Inventory>().items = entityData.items;
@@ -328,6 +331,15 @@ public class System_SaveManager : MonoBehaviour
         File.WriteAllText(saveFilePath, json);
 
         Debug.Log($"Game data saved to file {saveFilePath}");
+    }
+
+    public void ReportEntityDeath(int _entityUniqueID)
+    {
+        if (GetDataEntityInSceneData(GetCurrentSceneData(), _entityUniqueID) != null)
+        {
+            Debug.Log($"Reporting entity death for ID {_entityUniqueID}");
+            GetDataEntityInSceneData(GetCurrentSceneData(), _entityUniqueID).currentHealth = 0;
+        }
     }
 }
 

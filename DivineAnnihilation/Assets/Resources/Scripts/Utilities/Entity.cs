@@ -6,6 +6,7 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using UnityEditor;
 using UnityEngine;
@@ -20,6 +21,7 @@ public class Entity : MonoBehaviour
     public Entity_Stats stats;
     public float movementMultiplier=1;
     [SerializeField] private LayerMask groundMask;
+    public event Action EntityDeath;
 
     
     //=-----------------=
@@ -28,6 +30,7 @@ public class Entity : MonoBehaviour
     public bool paused;
     public float currentMovementSpeed;
     public float currentHealth;
+    public int currentGold;
     public Vector2 movementDirection;
     public Vector2 facingDirection;
     private static readonly int MoveX = Animator.StringToHash("MoveX");
@@ -151,7 +154,7 @@ public class Entity : MonoBehaviour
     
     private void UpdateAnimator()
     {
-        if (!animator) return;
+        if (!animator || !animator.enabled) return;
         // Set Animator Moving Direction
         animator.SetFloat(MoveX, movementDirection.x);
         animator.SetFloat(MoveY, movementDirection.y);
@@ -225,6 +228,7 @@ public class Entity : MonoBehaviour
                 // Double-Check if entity is dead
                 if (currentHealth <= 0)
                 {
+                    if (EntityDeath != null) EntityDeath.Invoke();
                     if (currentController == playerController)
                     {
                         animator.Play("Knockout");
@@ -256,6 +260,7 @@ public class Entity : MonoBehaviour
         // Kill entity if their health reaches 0
         if (currentHealth <= 0)
         {
+            if (EntityDeath != null) EntityDeath.Invoke();
             if (currentController == playerController)
             {
                 animator.Play("Knockout");

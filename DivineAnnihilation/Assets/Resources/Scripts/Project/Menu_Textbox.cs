@@ -21,6 +21,7 @@ public class Menu_Textbox : MonoBehaviour
     public bool textboxOpen;
     public float textPrintSpeed;
     public bool autoProgress;
+    public static event Action TextboxFinished;
 
 
     //=-----------------=
@@ -181,6 +182,7 @@ public class Menu_Textbox : MonoBehaviour
 	    nameText.GameObject().SetActive(false);
 	    dialogueText.GameObject().SetActive(false);
 	    monologueText.GameObject().SetActive(false);
+	    if (TextboxFinished != null) TextboxFinished.Invoke();
     }
 
 

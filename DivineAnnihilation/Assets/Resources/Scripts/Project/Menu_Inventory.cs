@@ -188,26 +188,26 @@ public class Menu_Inventory : MonoBehaviour
             case Item_Weapon _:
                 Item_Weapon weapon = targetEntityInventory.items[selectedItemSlot] as Item_Weapon;
                 string damageTypes = string.Join(", ", weapon.damageType);
-                description[0].textLine = $"<color=red>{weapon.baseDamage} DMG | {(string.IsNullOrEmpty(damageTypes) ? "" : $"<color=yellow>{damageTypes} TYPE | ")} <color=white>{weapon.description}";
+                description[0].textLine = $"<color=#ff0000>{weapon.baseDamage} DMG | <color=#ff8600>{weapon.forceStrength} FRC | {(string.IsNullOrEmpty(damageTypes) ? "" : $"<color=yellow>{damageTypes} TYPE | ")} <color=white>{weapon.description}";
                 break;
             case Item_Defense _:
                 Item_Defense defense = targetEntityInventory.items[selectedItemSlot] as Item_Defense;
                 string resistantTypes = string.Join(", ", defense.resistantTypes);
                 string criticalTypes = string.Join(", ", defense.criticalTypes);
-                description[0].textLine = $"<color=orange>{defense.baseDefense}  DEF | {(string.IsNullOrEmpty(resistantTypes) ? "" : $"<color=yellow>{resistantTypes} RES | ")} {(string.IsNullOrEmpty(criticalTypes) ? "" : $"<color=red>{criticalTypes} CRIT |")} <color=white>{defense.description}";
+                description[0].textLine = $"<color=#223d81>{defense.baseDefense}  DEF | {(string.IsNullOrEmpty(resistantTypes) ? "" : $"<color=yellow>{resistantTypes} RES | ")} {(string.IsNullOrEmpty(criticalTypes) ? "" : $"<color=#9e0505>{criticalTypes} CRIT |")} <color=white>{defense.description}";
                 break;
             case Item_Utility_Consumable _:
                 Item_Utility_Consumable consumable = targetEntityInventory.items[selectedItemSlot] as Item_Utility_Consumable;
                 description[0].textLine = consumable.effect switch
                 {
-                    "health" => $"<color=green>{consumable.amount}  HP | <color=white>{consumable.description}",
-                    "speed" => $"<color=blue>{consumable.amount}  SPD | <color=white>{consumable.description}",
+                    "health" => $"<color=#19ea88>{consumable.amount}  HP | <color=white>{consumable.description}",
+                    "speed" => $"<color=#ffbd23>{consumable.amount}  SPD | <color=white>{consumable.description}",
                     _ => $"<color=orange>{consumable.amount}  ??? | <color=white>{consumable.description}"
                 };
                 break;
             case Item_Utility_Throwable _:
                 Item_Utility_Throwable throwable = targetEntityInventory.items[selectedItemSlot] as Item_Utility_Throwable;
-                description[0].textLine = $"<color=blue>{throwable.speed} SPD | <color=green>{throwable.lifetime} TIME | <color=white>{throwable.description}";
+                description[0].textLine = $"<color=#ffbd23>{throwable.speed} SPD | <color=#af48c0>{throwable.lifetime} TIME | <color=white>{throwable.description}";
                 break;
             default:
                 description[0].textLine = targetEntityInventory.items[selectedItemSlot].description;
