@@ -39,14 +39,14 @@ public class Menu_Title : MonoBehaviour
     {
         sceneLoader = FindObjectOfType<System_SceneLoader>();
         musicManager = FindObjectOfType<System_MusicManager>();
-        musicManager.FadeIn(0);
+        /*musicManager.FadeIn(0);
         musicManager.ResetChannels();
-        musicManager.SetPrimaryChannel(titleMusic);
+        musicManager.SetPrimaryChannel(titleMusic);*/
     }
 
     private void Start()
     {
-        musicManager.ResetChannels();
+        //musicManager.ResetChannels();
     }
 
 

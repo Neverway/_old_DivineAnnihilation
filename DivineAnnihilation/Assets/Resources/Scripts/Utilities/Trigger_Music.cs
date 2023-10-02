@@ -42,14 +42,14 @@ public class Trigger_Music : MonoBehaviour
     private void Start()
     {
 	    musicManager = FindObjectOfType<System_MusicManager>();
-	    if (activateOnSceneStart) ActivateMusicTrigger();
+	    if (activateOnSceneStart) StartCoroutine(ActivateMusicTrigger(0.5f));
     }
 
     private void Update()
     {
 	    if (inTrigger && !activated && musicManager)
 	    {
-		    ActivateMusicTrigger();
+		    StartCoroutine(ActivateMusicTrigger(0));
 	    }
 
 	    if (!inTrigger) activated = false;
@@ -82,9 +82,9 @@ public class Trigger_Music : MonoBehaviour
     //=-----------------=
     // Internal Functions
     //=-----------------=
-    private IEnumerator ActivateMusicTrigger()
+    private IEnumerator ActivateMusicTrigger(float _delay)
     {
-	    yield return new WaitForSeconds(1f);
+	    yield return new WaitForSeconds(_delay);
 	    if (!musicManager) musicManager = FindObjectOfType<System_MusicManager>();
 	    musicManager.SetSecondaryChannel(targetTrack);
 	    musicManager.CrossFadeTracks();

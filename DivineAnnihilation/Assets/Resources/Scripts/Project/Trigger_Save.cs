@@ -48,11 +48,20 @@ public class Trigger_Save : MonoBehaviour
     //=-----------------=
     public void SaveGameData()
     {
+        saveManager = FindObjectOfType<System_SaveManager>();
+        var targetEntity = GetComponent<Trigger_Interactable>().targetEntity;
+        if (targetEntity) targetEntity.currentHealth = targetEntity.stats.maxHealth;
         saveManager.SaveGameData();
     }
     public void LoadFile()
     {
+        saveManager = FindObjectOfType<System_SaveManager>();
         saveManager.CheckForSaveFile();
+    }
+    public void EraseFile()
+    {
+        saveManager = FindObjectOfType<System_SaveManager>();
+        saveManager.EraseGameData();
     }
 }
 

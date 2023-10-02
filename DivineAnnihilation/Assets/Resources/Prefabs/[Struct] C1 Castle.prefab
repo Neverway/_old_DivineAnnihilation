@@ -462,7 +462,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3137582914222740374, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_Name
-      value: Object Hwlfn Castle
+      value: '[Struct] C1 Castle'
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_RootOrder
@@ -506,6 +506,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3721211403009073764, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3855464089056822072, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4993537020824951303, guid: af5b05b797766796dab7a3cc7991c9ab, type: 3}

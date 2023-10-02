@@ -29,7 +29,6 @@ public class Menu_Shop : MonoBehaviour
     //=-----------------=
     // Private Variables
     //=-----------------=
-    private bool menuIsOpen;
     private bool buyMenuIsOpen;
     
     
@@ -100,9 +99,6 @@ public class Menu_Shop : MonoBehaviour
 	    buyMenuIsOpen = false;
     }
     
-    private void OnEnable()    { Menu_Textbox.TextboxFinished += OnTextboxFinished; }
-    private void OnDisable() { Menu_Textbox.TextboxFinished -= OnTextboxFinished; }
-    
     private void OnTextboxFinished() 
     {
 	    StartCoroutine(currentTrigger.Reactivate());
@@ -114,9 +110,11 @@ public class Menu_Shop : MonoBehaviour
     public void Talk()
     {
 	    menu.CloseMenu();
-	    menuIsOpen = false;
+	    //menuIsOpen = false;
 	    FindObjectOfType<Menu_Textbox>().PrintText(talkDialogue);
+	    Menu_Textbox.TextboxFinished += OnTextboxFinished;
 	    OnTextboxFinished();
+	    Menu_Textbox.TextboxFinished -= OnTextboxFinished;
     }
     
     public void OpenBuyMenu()
@@ -147,7 +145,7 @@ public class Menu_Shop : MonoBehaviour
     {
 	    menu.CloseMenu();
 	    StartCoroutine(currentTrigger.Reactivate());
-	    menuIsOpen = false;
+	    //menuIsOpen = false;
     }
 }
 

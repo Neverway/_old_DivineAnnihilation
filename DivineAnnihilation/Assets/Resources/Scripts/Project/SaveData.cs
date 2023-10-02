@@ -8,8 +8,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.IO;
-using UnityEditor.Build.Reporting;
 using UnityEngine;
 
 [Serializable]

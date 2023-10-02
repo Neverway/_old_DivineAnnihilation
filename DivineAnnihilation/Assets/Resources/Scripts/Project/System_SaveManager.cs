@@ -326,6 +326,9 @@ public class System_SaveManager : MonoBehaviour
         
         // Serialize the game data to JSON
         string json = JsonUtility.ToJson(currentGameData);
+        
+        // Re-establish the save file path here to patch a bug where saving sometimes throws a null path error
+        saveFilePath = Application.persistentDataPath + "/savedGameData.json";
 
         // Write the JSON data to the file
         File.WriteAllText(saveFilePath, json);
@@ -340,6 +343,11 @@ public class System_SaveManager : MonoBehaviour
             Debug.Log($"Reporting entity death for ID {_entityUniqueID}");
             GetDataEntityInSceneData(GetCurrentSceneData(), _entityUniqueID).currentHealth = 0;
         }
+    }
+
+    public void EraseGameData()
+    {
+        if (File.Exists(saveFilePath)) File.Delete(saveFilePath);
     }
 }
 
