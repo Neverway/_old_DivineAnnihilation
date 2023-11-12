@@ -8,6 +8,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2314091252006658574, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2314091252006658574, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2314091252006658574, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -2139376161
+      objectReference: {fileID: 0}
+    - target: {fileID: 3312642245673042521, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_Layer
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 3312642245673042521, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_TagString
       value: Entity
@@ -15,6 +31,14 @@ PrefabInstance:
     - target: {fileID: 3839776479881876944, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_Name
       value: '[Entity] Character'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3839776479881876944, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976930868779043188, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 4133148024183252382, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_LocalScale.x
@@ -81,6 +105,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: b268cab24b763e692ba467471d7bbeba, type: 3}
     - target: {fileID: 7457222792638931591, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457222792638931591, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457222792638931591, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -2139376161
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457222792638931591, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
@@ -99,6 +135,10 @@ PrefabInstance:
     - target: {fileID: 8544434352269876852, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8747707405162573786, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
+      propertyPath: m_Layer
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 8747707405162573786, guid: eb370b5c49844fe8c99a14f2504469de, type: 3}
       propertyPath: m_IsActive
@@ -158,6 +198,7 @@ MonoBehaviour:
   paused: 0
   currentMovementSpeed: 0
   currentHealth: 0
+  currentGold: 0
   movementDirection: {x: 0, y: 0}
   facingDirection: {x: 0, y: 0}
   invulnerable: 0
@@ -206,6 +247,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  drops: []
   bladedWeaponPrefab: {fileID: 6010782263961690142, guid: 177747e0882bed6a7856011456582798, type: 3}
   throwableUtilityPrefab: {fileID: 6010782263961690142, guid: e5177e5c8e117c16fab3bc273841713b, type: 3}
 --- !u!82 &721680558002793183

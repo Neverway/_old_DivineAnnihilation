@@ -18,20 +18,20 @@ TagManager:
   - Post Processing
   - Water
   - UI
-  - Trigger
-  - Grounded Collider
-  - Collider
-  - Aerial Collider
-  - Entity
-  - Interaction
-  - Entity Collider
-  - Anti-Entity Collider
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - '[X]Trigger'
+  - '[X]Grounded Collider'
+  - '[X]Collider'
+  - '[X]Aerial Collider'
+  - '[X]Entity'
+  - '[X]Interaction'
+  - '[X]Entity Collider'
+  - '[X]Anti-Entity Collider'
+  - Layer 0
+  - Layer 1
+  - Layer 2
+  - Layer 0-Nodraw
+  - Layer 1-Nodraw
+  - Layer 2-Nodraw
   - 
   - 
   - 
@@ -50,6 +50,15 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Layer 0
+    uniqueID: 2155591135
+    locked: 0
+  - name: Layer 1
+    uniqueID: 1494368061
+    locked: 0
+  - name: Layer 2
+    uniqueID: 3060097819
     locked: 0
   - name: Entity
     uniqueID: 1882530071

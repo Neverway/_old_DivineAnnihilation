@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 2805166f9582a5a4aa310a73e934f33a, type: 3}
     - target: {fileID: 5423494589699740140, guid: e41181c5aa5738a438feaf4e81f7acb6, type: 3}
       propertyPath: m_RootOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5423494589699740140, guid: e41181c5aa5738a438feaf4e81f7acb6, type: 3}
       propertyPath: m_LocalScale.x
@@ -78,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6010782263961690142, guid: e41181c5aa5738a438feaf4e81f7acb6, type: 3}
       propertyPath: m_Name
-      value: Object Variant
+      value: '[Object] C1 Bed'
       objectReference: {fileID: 0}
     - target: {fileID: 6016690456282379299, guid: e41181c5aa5738a438feaf4e81f7acb6, type: 3}
       propertyPath: m_IsActive

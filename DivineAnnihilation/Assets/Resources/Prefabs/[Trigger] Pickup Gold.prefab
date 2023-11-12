@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8162924094742467289}
   - component: {fileID: 676436777642300564}
   - component: {fileID: 2912426674115151014}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Item Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1882530071
-  m_SortingLayer: 1
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: fa53d920f391c0b92819eb0808c2596b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -116,7 +116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3610911292594192339}
   - component: {fileID: 7379368732841634556}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -265,6 +265,10 @@ PrefabInstance:
     - target: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
       propertyPath: m_Name
       value: '[Trigger] Pickup Gold'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+      propertyPath: m_Layer
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 8992608783075186251, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
       propertyPath: m_Sprite

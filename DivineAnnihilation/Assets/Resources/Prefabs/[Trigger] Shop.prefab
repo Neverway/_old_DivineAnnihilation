@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Trigger] Shop'
       objectReference: {fileID: 0}
+    - target: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+      propertyPath: m_Layer
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 8992608783075186251, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -131,9 +135,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1880fd3720a53934bb9cd3418e200279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  activated: 0
   talkDialogue: []
   buyables:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  buyablesCost: 

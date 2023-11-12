@@ -38,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4066540317572958564, guid: e49d40620295370fdaa3d4d4d61c8c0a, type: 3}
       propertyPath: m_Name
-      value: '[Trigger] Interactable Variant'
+      value: '[Trigger] Interactable (Textbox)'
       objectReference: {fileID: 0}
     - target: {fileID: 7134954738441131337, guid: e49d40620295370fdaa3d4d4d61c8c0a, type: 3}
       propertyPath: m_RootOrder

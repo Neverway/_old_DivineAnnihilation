@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Trigger] Warp'
       objectReference: {fileID: 0}
+    - target: {fileID: 7987794875285296272, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
+      propertyPath: m_Layer
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 8992608783075186251, guid: fd79a7b6fb9c54b48aed6ab9ba60ae6c, type: 3}
       propertyPath: m_Sprite
       value: 

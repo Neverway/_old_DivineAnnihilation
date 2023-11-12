@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5363595526533881785}
   - component: {fileID: 8986347722985842153}
   - component: {fileID: 1342869307405099286}
-  m_Layer: 6
+  m_Layer: 17
   m_Name: '[Trigger] DataFlag'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1566509075
-  m_SortingLayer: 3
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: d085c9317fe8f73569324ef86d782648, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -97,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e57a89c5b1d40ead9b60f58f3cb2712f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectInstanceID: 0
+  uniqueID: 0
   purpose: 
   intDataFlag: 0
   OnIntReturnValue:
